@@ -21,7 +21,8 @@ Also follow [*Principles of Scientific Computing*](https://morrison-lab.github.i
 qwx is the Quarto extension that the lab's notes sites (built from
 [qwt](https://github.com/Morrison-Lab/qwt)) install with `quarto add Morrison-Lab/qwx`.
 It is to be the canonical source of their shared Lua filters and Racket engine,
-which have not moved here yet; for now the extension is a scaffold with a no-op entry filter.
+which have not moved here yet.
+For now the extension is a scaffold with a no-op entry filter.
 `quarto add` vendors a copy into each site at `_extensions/Morrison-Lab/qwx/`,
 and the site commits that copy.
 Fix a shared filter here and update the sites' copies with `quarto update`;

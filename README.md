@@ -18,7 +18,8 @@ From the root of a Quarto project:
 quarto add Morrison-Lab/qwx
 ```
 
-This copies the extension into `_extensions/Morrison-Lab/qwx/`; commit that folder.
+This copies the extension into `_extensions/Morrison-Lab/qwx/`.
+Commit that folder.
 To pick up a newer version later, run:
 
 ```bash
