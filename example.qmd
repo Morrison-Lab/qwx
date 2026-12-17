@@ -10,5 +10,5 @@ filters:
 This page renders with the `qwx` extension's filters.
 
 - `cross-site-xrefs.lua` turns `@mcs:def-function` into a link to the page of the Math for Computer Science notes that defines it: @mcs:def-function.
-- `cross-page-refs.lua` leaves a reference to an id on this page alone and links one that is defined on another page; this site has one page, so it only has to pass through without changing the text.
-- `label-first.lua` is not listed in `_extension.yml`; a site lists it by path for PDF output.
+- `cross-page-refs.lua` links an id defined on another page of this site: @def-widget is defined on [the other page](other.qmd).
+- `label-first.lua` is not listed in `_extension.yml`; a site lists it by path for PDF output, and it has no example here.

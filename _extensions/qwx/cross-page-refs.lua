@@ -191,8 +191,9 @@ function Pandoc(doc)
   end
   root = path.normalize(root)
   -- Pages are named with "/" in links, whatever the platform.
+  local separator = path.separator:gsub("%p", "%%%0")
   local current = path.make_relative(path.normalize(input), root)
-    :gsub(path.separator, "/")
+    :gsub(separator, "/")
   local index = build_index(root, PAGE_DIRS)
   -- The lab sites this one includes subfiles from, each a submodule of
   -- this repository, in the order they are tried. A submodule that is not

@@ -36,7 +36,7 @@ filters:
 ```
 
 That runs `cross-site-xrefs.lua` and then `cross-page-refs.lua`.
-`label-first.lua` runs after Quarto's own filters and only in PDF output, which an extension's `_extension.yml` cannot request in a form older Quarto accepts, so a site lists it by path:
+`label-first.lua` runs after Quarto's own filters and only in PDF output, which an extension's `_extension.yml` can request only in an object form that Quarto before 1.10 rejects (the extension supports `>=1.4.0`), so a site lists it by path:
 
 ```yaml
 filters:
@@ -82,3 +82,8 @@ filters:
 - [Quarto extensions](https://quarto.org/docs/extensions/)
 - [Quarto filters](https://quarto.org/docs/extensions/filters.html)
 - [Quarto Lua API](https://quarto.org/docs/extensions/lua-api.html)
+
+## Examples
+
+`example.qmd` and `other.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`.
+`label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
