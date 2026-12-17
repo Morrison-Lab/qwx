@@ -6,7 +6,7 @@ format:
     output-file: docx-name.docx
 ---
 
-::: {#def-pdfonly}
+::: {#def-otherformat}
 
 A page whose `output-file` sits under `docx:` keeps its HTML name.
 
