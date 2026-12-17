@@ -1,8 +1,7 @@
 # Runs gha's standard repository-hygiene check suite in one job: junk files,
 # committed secrets, non-standard characters, new line breaks, typos, and
-# YAML, workflow (actionlint, zizmor) and Markdown lint. An extension made
-# from this template gets every check gha adds to the suite through the @v3
-# tag.
+# YAML, workflow (actionlint, zizmor) and Markdown lint. qwx gets every
+# check gha adds to the suite through the @v3 tag.
 #
 # See https://github.com/Morrison-Lab/gha#readme for every input.
 name: Check repository hygiene

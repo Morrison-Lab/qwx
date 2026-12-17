@@ -5,7 +5,7 @@
 # line, and already skips drafts, Dependabot bumps, fork PRs, and PRs that
 # edit this workflow file itself (the action can't review its own diff --
 # see gha's own comments on the App-token validation 401). This caller only
-# supplies qet's Quarto-extension review guidance on top. Modeled on
+# supplies qwx's Quarto-extension review guidance on top. Modeled on
 # Morrison-Lab/qwt's caller.
 # See https://github.com/Morrison-Lab/gha for inputs and versioning.
 #
@@ -58,9 +58,12 @@ jobs:
       # "non-human actor".
       allowed-bots: 'github-actions[bot],claude'
       prompt-addendum: |
-        In addition to the standard checks above, this is qet, the
-        Quarto extension template -- small, and re-used as a template for
-        downstream extensions -- so also prioritize:
+        In addition to the standard checks above, this is qwx, the
+        Quarto extension meant to hold the lab's shared Lua filters and
+        Racket engine for every notes site built from qwt (it starts as a
+        scaffold, and they move here in later PRs) -- a change here
+        reaches each site that runs `quarto add Morrison-Lab/qwx` -- so
+        also prioritize:
 
         1. **Extension correctness**
            - Lua filters and shortcodes under `_extensions/` follow the
@@ -70,12 +73,12 @@ jobs:
              match the files that exist.
            - `example.qmd` exercises each behavior the extension adds.
 
-        2. **Template impact**
-           - Placeholder names (`myextension`) stay consistent across the
-             directory name, `_extension.yml`, the Lua file and the README,
-             so a downstream repo can rename them in one pass.
+        2. **Impact on the notes sites**
+           - A change to what `_extensions/qwx/` installs bumps `version`
+             in `_extension.yml`, and the README and AGENTS.md still
+             describe what a site gets.
            - No new dependencies without justification -- every one added
-             here lands in every downstream extension.
+             here lands in every notes site.
 
         3. **Build hygiene**
            - No accidental commits of `_site/` or `.quarto/`.
