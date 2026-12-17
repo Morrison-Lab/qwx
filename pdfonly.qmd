@@ -1,13 +1,13 @@
 ---
-title: qwx pdf-only output file
+title: qwx docx-only output file
 format:
   html: default
-  pdf:
-    output-file: pdf-name.pdf
+  docx:
+    output-file: docx-name.docx
 ---
 
 ::: {#def-pdfonly}
 
-A page whose `output-file` sits under `pdf:` keeps its HTML name.
+A page whose `output-file` sits under `docx:` keeps its HTML name.
 
 :::
