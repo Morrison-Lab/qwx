@@ -1,0 +1,13 @@
+---
+title: qwx docx-only output file
+format:
+  html: default
+  docx:
+    output-file: docx-name.docx
+---
+
+::: {#def-otherformat}
+
+A page whose `output-file` sits under `docx:` keeps its HTML name.
+
+:::

@@ -3,6 +3,7 @@ title: qwx example
 format:
   html:
     output-file: index.html
+bibliography: refs.bib
 filters:
   - qwx
 ---
@@ -12,3 +13,11 @@ This page renders with the `qwx` extension's filters.
 - `cross-site-xrefs.lua` turns `@mcs:def-function` into a link to the page of the Math for Computer Science notes that defines it: @mcs:def-function.
 - `cross-page-refs.lua` links an id defined on another page of this site: @def-widget is defined on [the other page](other.qmd).
 - `label-first.lua` is not listed in `_extension.yml`; a site lists it by path for PDF output, and it has no example here.
+
+Cases for each cross-page rule (`tests/check.sh` asserts them):
+
+- A page that names its `output-file` is linked by that name: @def-renamed.
+- A link to an id on a page the project excludes stays as written: [hidden](#def-hidden).
+- A link to an id that only a fenced example defines stays as written: [ghost](#def-ghost).
+- A bibliography key that is also an id on another page stays a citation: [@lee-2020].
+- An `output-file` under `docx:` does not rename the HTML page: @def-otherformat.

@@ -1,0 +1,12 @@
+---
+title: qwx renamed page
+format:
+  html:
+    output-file: custom-name.html
+---
+
+::: {#def-renamed}
+
+A **renamed** page names its own output file.
+
+:::
