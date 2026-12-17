@@ -62,6 +62,31 @@ local function read_file(file)
   return text
 end
 
+-- The `output-file` a page names for its HTML output in its front matter: a
+-- top-level key, or the one under `format: html:`. One under `pdf:` or any
+-- other format does not rename the HTML page.
+local function html_output_file(front)
+  local section, format_name, format_indent
+  for line in front:gmatch("[^\n]+") do
+    local indent = #line:match("^ *")
+    local key, value = line:match("^%s*([%w%-]+):%s*(.-)%s*$")
+    if key then
+      if indent == 0 then
+        section, format_name = key, nil
+        if key == "output-file" and value ~= "" then
+          return (value:gsub("^[\"']", ""):gsub("[\"']$", ""))
+        end
+      elseif section == "format" and (format_name == nil or indent <= format_indent) then
+        format_name, format_indent = key, indent
+      elseif section == "format" and format_name == "html" and key == "output-file"
+        and value ~= "" then
+        return (value:gsub("^[\"']", ""):gsub("[\"']$", ""))
+      end
+    end
+  end
+  return nil
+end
+
 local function exists(file)
   local f = io.open(file, "r")
   if f then
@@ -179,7 +204,7 @@ local function build_index(root, dirs)
         scan(file, page, found, {}, nil, root)
         -- A page may name its own output file in its front matter.
         local front = (read_file(file) or ""):match("^%-%-%-\n(.-)\n%-%-%-")
-        local out = front and ("\n" .. front):match("\n%s*output%-file:%s*[\"']?([^%s\"']+)")
+        local out = front and html_output_file(front)
         for id, title in pairs(found) do
           index[id] = index[id] or {}
           table.insert(index[id], { page = page, title = title, out = out })
