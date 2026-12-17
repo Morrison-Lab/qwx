@@ -1,0 +1,9 @@
+---
+title: qwx other page
+---
+
+::: {#def-widget}
+
+A **widget** is the thing that `example.qmd` links to across pages.
+
+:::
