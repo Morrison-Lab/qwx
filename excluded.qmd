@@ -1,0 +1,9 @@
+---
+title: qwx excluded page
+---
+
+::: {#def-hidden}
+
+This page is excluded from the render, so no link may point at it.
+
+:::

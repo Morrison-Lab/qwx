@@ -35,3 +35,4 @@ an edit made only in a site's copy is lost at its next update.
 - Build and test: `quarto render` from the repository root renders `example.qmd` to `_site/index.html`.
   Check the rendered page, not only the exit code.
 - Bump `version` in `_extension.yml` in any PR that changes what a site installs.
+- `tests/check.sh` renders the example site and asserts what `cross-page-refs.lua` did; add an assertion for each rule you change, and run it before pushing.
