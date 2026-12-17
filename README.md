@@ -1,11 +1,14 @@
 # qwx
 
-qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension that holds what the lab's notes sites share:
-the Lua filters, and the engine that runs Racket code chunks.
-Later it will also hold the shared theme and page scripts
+qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
+that will hold what the lab's notes sites share:
+the Lua filters, and the engine that runs Racket code chunks,
+and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template install it
-instead of each keeping its own copy.
+None of these has moved here yet;
+for now the extension is a scaffold whose entry filter changes nothing.
+Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
+instead of each maintaining its own version.
 
 ## Installation
 
@@ -15,8 +18,12 @@ From the root of a Quarto project:
 quarto add Morrison-Lab/qwx
 ```
 
-This copies the extension into `_extensions/qwx/`; commit that folder.
-Run the same command again to update it.
+This copies the extension into `_extensions/Morrison-Lab/qwx/`; commit that folder.
+To pick up a newer version later, run:
+
+```bash
+quarto update Morrison-Lab/qwx
+```
 
 ## Usage
 

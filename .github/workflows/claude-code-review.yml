@@ -59,8 +59,9 @@ jobs:
       allowed-bots: 'github-actions[bot],claude'
       prompt-addendum: |
         In addition to the standard checks above, this is qwx, the
-        Quarto extension that holds the lab's shared Lua filters and
-        Racket engine for every notes site built from qwt -- a change here
+        Quarto extension meant to hold the lab's shared Lua filters and
+        Racket engine for every notes site built from qwt (it starts as a
+        scaffold, and they move here in later PRs) -- a change here
         reaches each site that runs `quarto add Morrison-Lab/qwx` -- so
         also prioritize:
 
