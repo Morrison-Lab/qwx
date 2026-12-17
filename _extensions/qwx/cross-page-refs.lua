@@ -151,7 +151,8 @@ local function excluded_pages(root)
   local out = {}
   for _, config in ipairs({ "_quarto.yml", "_quarto-website.yml" }) do
     local text = read_file(path.join({ root, config })) or ""
-    for name in text:gmatch("\n%s*%-%s*[\"']?!([^\"'%s]+%.qmd)") do
+    -- A block list entry (`- "!x.qmd"`) or an item of a flow list (`["*.qmd", "!x.qmd"]`).
+    for name in text:gmatch("[%-%[,]%s*[\"']?!([^\"'%s,%]]+%.qmd)") do
       out[name] = true
     end
   end
@@ -178,7 +179,7 @@ local function build_index(root, dirs)
         scan(file, page, found, {}, nil, root)
         -- A page may name its own output file in its front matter.
         local front = (read_file(file) or ""):match("^%-%-%-\n(.-)\n%-%-%-")
-        local out = front and front:match("\n?%s+output%-file:%s*[\"']?([^%s\"']+)")
+        local out = front and ("\n" .. front):match("\n%s*output%-file:%s*[\"']?([^%s\"']+)")
         for id, title in pairs(found) do
           index[id] = index[id] or {}
           table.insert(index[id], { page = page, title = title, out = out })

@@ -85,5 +85,5 @@ filters:
 
 ## Examples
 
-`example.qmd`, `other.qmd` and `renamed.qmd` exercise (`tests/check.sh` asserts the cross-page cases) `cross-site-xrefs.lua` and `cross-page-refs.lua`.
+`example.qmd`, `other.qmd` and `renamed.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`, and `tests/check.sh` asserts the cross-page cases.
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
