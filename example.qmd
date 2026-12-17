@@ -8,6 +8,7 @@ filters:
 ---
 
 This page renders with the `qwx` extension's filters.
-The extension contains only a no-op entry filter so far,
-so the page shows nothing extra.
-Each shared filter that moves here adds a case to this page.
+
+- `cross-site-xrefs.lua` turns `@mcs:def-function` into a link to the page of the Math for Computer Science notes that defines it: @mcs:def-function.
+- `cross-page-refs.lua` links an id defined on another page of this site: @def-widget is defined on [the other page](other.qmd).
+- `label-first.lua` is not listed in `_extension.yml`; a site lists it by path for PDF output, and it has no example here.

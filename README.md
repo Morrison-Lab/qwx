@@ -5,8 +5,8 @@ that will hold what the lab's notes sites share:
 the Lua filters, and the engine that runs Racket code chunks,
 and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-None of these has moved here yet;
-for now the extension is a scaffold whose entry filter changes nothing.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua` and `label-first.lua`;
+the Racket engine has not moved here yet.
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
 
@@ -35,6 +35,15 @@ filters:
   - qwx
 ```
 
+That runs `cross-site-xrefs.lua` and then `cross-page-refs.lua`.
+`label-first.lua` runs after Quarto's own filters and only in PDF output, which an extension's `_extension.yml` can request only in an object form that Quarto before 1.10 rejects (the extension supports `>=1.4.0`), so a site lists it by path:
+
+```yaml
+filters:
+  - at: post-render
+    path: _extensions/Morrison-Lab/qwx/label-first.lua
+```
+
 `example.qmd` renders with the extension and is published as this repository's site.
 
 ## Repository structure
@@ -44,7 +53,9 @@ filters:
 ├── _extensions/
 │   └── qwx/
 │       ├── _extension.yml    # Extension metadata
-│       └── qwx.lua           # Entry filter
+│       ├── cross-site-xrefs.lua  # @mcs:id links to other notes sites
+│       ├── cross-page-refs.lua   # @id links across pages of one site
+│       └── label-first.lua       # PDF only; listed by path, not here
 ├── example.qmd               # Example page rendered with the extension
 ├── _quarto.yml               # Quarto project settings
 ├── AGENTS.md                 # Instructions for agents working here
@@ -71,3 +82,8 @@ filters:
 - [Quarto extensions](https://quarto.org/docs/extensions/)
 - [Quarto filters](https://quarto.org/docs/extensions/filters.html)
 - [Quarto Lua API](https://quarto.org/docs/extensions/lua-api.html)
+
+## Examples
+
+`example.qmd` and `other.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`.
+`label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
