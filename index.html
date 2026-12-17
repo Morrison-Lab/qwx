@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="example_files/libs/clipboard/clipboard.min.js"></script>
@@ -76,8 +95,21 @@ ul.task-list li input[type="checkbox"] {
 <li><code>cross-page-refs.lua</code> links an id defined on another page of this site: <a href="other.html#def-widget">Definition</a> is defined on <a href="other.qmd">the other page</a>.</li>
 <li><code>label-first.lua</code> is not listed in <code>_extension.yml</code>; a site lists it by path for PDF output, and it has no example here.</li>
 </ul>
+<p>Cases for each cross-page rule (<code>tests/check.sh</code> asserts them):</p>
+<ul>
+<li>A page that names its <code>output-file</code> is linked by that name: <a href="custom-name.html#def-renamed">Definition</a>.</li>
+<li>A link to an id on a page the project excludes stays as written: <a href="#def-hidden">hidden</a>.</li>
+<li>A link to an id that only a fenced example defines stays as written: <a href="#def-ghost">ghost</a>.</li>
+<li>A bibliography key that is also an id on another page stays a citation: <span class="citation" data-cites="lee-2020">(<a href="#ref-lee-2020" role="doc-biblioref">Lee 2020</a>)</span>.</li>
+<li>An <code>output-file</code> under <code>docx:</code> does not rename the HTML page: <a href="otherformat.html#def-otherformat">Definition</a>.</li>
+</ul>
 
-</main>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-lee-2020" class="csl-entry" role="listitem">
+Lee, Ann. 2020. <em>A Book Whose Key Looks Like a Theorem Id</em>. Example Press.
+</div>
+</div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
