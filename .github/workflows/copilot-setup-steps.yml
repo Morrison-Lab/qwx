@@ -1,4 +1,4 @@
-# GitHub Copilot Setup Steps for Quarto Extension Template
+# GitHub Copilot Setup Steps for qwx
 #
 # This workflow configures the GitHub Copilot coding agent's environment
 # by preinstalling Quarto.
