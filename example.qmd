@@ -8,6 +8,6 @@ filters:
 ---
 
 This page renders with the `qwx` extension's filters.
-The extension has no filters yet,
+The extension contains only a no-op entry filter so far,
 so the page shows nothing extra.
 Each shared filter that moves here adds a case to this page.
