@@ -58,4 +58,4 @@ jobs:
       WORKFLOW_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}       # optional; for editing .github/workflows
     with:
       install-quarto: true  # Claude may need to render example.qmd to test the extension
-      setup-r: false        # the extension template has no R code
+      setup-r: false        # qwx has no R code
