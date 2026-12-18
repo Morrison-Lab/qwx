@@ -5,7 +5,7 @@ that will hold what the lab's notes sites share:
 the Lua filters, and the engine that runs Racket code chunks,
 and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua` and `label-first.lua`;
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `a11y.lua` and `label-first.lua`;
 the Racket engine has not moved here yet.
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
@@ -35,7 +35,16 @@ filters:
   - qwx
 ```
 
-That runs `cross-site-xrefs.lua` and then `cross-page-refs.lua`.
+That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, then `a11y.lua`.
+A site that lists the filters by path instead adds `_extensions/Morrison-Lab/qwx/a11y.lua`.
+
+`a11y.lua` attaches `a11y.css` and `a11y.js` to HTML output.
+They fix the WCAG 2.1 AA failures that axe-core found on the lab's notes sites
+([csci201#203](https://github.com/Morrison-Lab/csci201/issues/203)):
+collapsible callout headers that a keyboard cannot open,
+links that only colour sets apart from running text,
+and page labels, breadcrumbs, the active contents entry and reference links below 4.5:1 contrast.
+Set `qwx-a11y: false` in a page's front matter to turn them off.
 `label-first.lua` runs after Quarto's own filters and only in PDF output, which an extension's `_extension.yml` can request only in an object form that Quarto before 1.10 rejects (the extension supports `>=1.4.0`), so a site lists it by path:
 
 ```yaml
@@ -55,6 +64,7 @@ filters:
 │       ├── _extension.yml    # Extension metadata
 │       ├── cross-site-xrefs.lua  # @mcs:id links to other notes sites
 │       ├── cross-page-refs.lua   # @id links across pages of one site
+│       ├── a11y.lua              # attaches a11y.css and a11y.js (HTML)
 │       └── label-first.lua       # PDF only; listed by path, not here
 ├── example.qmd               # Example page rendered with the extension
 ├── _quarto.yml               # Quarto project settings
@@ -86,4 +96,5 @@ filters:
 ## Examples
 
 `example.qmd`, `other.qmd`, `renamed.qmd`, `otherformat.qmd` and `excluded.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`, and `tests/check.sh` asserts the cross-page cases.
+The accessibility cases at the end of `example.qmd` are asserted by `tests/check-a11y.js`, which `tests/check.sh` runs and which needs Node and Playwright.
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.

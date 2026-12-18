@@ -21,7 +21,7 @@ Also follow [*Principles of Scientific Computing*](https://morrison-lab.github.i
 qwx is the Quarto extension that the lab's notes sites (built from
 [qwt](https://github.com/Morrison-Lab/qwt)) install with `quarto add Morrison-Lab/qwx`.
 It is the canonical source of their shared Lua filters:
-`cross-site-xrefs.lua`, `cross-page-refs.lua` and `label-first.lua`.
+`cross-site-xrefs.lua`, `cross-page-refs.lua`, `a11y.lua` (with `a11y.css` and `a11y.js`) and `label-first.lua`.
 The Racket engine has not moved here yet.
 `quarto add` vendors a copy into each site at `_extensions/Morrison-Lab/qwx/`,
 and the site commits that copy.
@@ -37,3 +37,5 @@ an edit made only in a site's copy is lost at its next update.
 - Bump `version` in `_extension.yml` in any PR that changes what a site installs.
 - `tests/check.sh` renders the example site and asserts what `cross-page-refs.lua` did.
   Add an assertion for each rule you change, and run it before pushing.
+  It also runs `tests/check-a11y.js` (Node and Playwright) on the accessibility cases;
+  add a case there for each accessibility fix, and check the fix with axe-core on a live site in all four themes.
