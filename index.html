@@ -59,7 +59,9 @@ div.csl-indent {
 <link href="example_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="example_files/libs/bootstrap/bootstrap-b018ad56c4e41ccdb8c9b41ad8c0cb4f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.2.0/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.2.0/a11y.css" rel="stylesheet">
 
 
 </head>
@@ -93,6 +95,7 @@ div.csl-indent {
 <ul>
 <li><code>cross-site-xrefs.lua</code> turns <code>@mcs:def-function</code> into a link to the page of the Math for Computer Science notes that defines it: <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">Definition&nbsp;1 in Functions (Math for Computer Science)</a>.</li>
 <li><code>cross-page-refs.lua</code> links an id defined on another page of this site: <a href="other.html#def-widget">Definition</a> is defined on <a href="other.qmd">the other page</a>.</li>
+<li><code>a11y.lua</code> attaches <code>a11y.css</code> and <code>a11y.js</code>, which fix the accessibility failures in the last list.</li>
 <li><code>label-first.lua</code> is not listed in <code>_extension.yml</code>; a site lists it by path for PDF output, and it has no example here.</li>
 </ul>
 <p>Cases for each cross-page rule (<code>tests/check.sh</code> asserts them):</p>
@@ -103,6 +106,40 @@ div.csl-indent {
 <li>A bibliography key that is also an id on another page stays a citation: <span class="citation" data-cites="lee-2020">(<a href="#ref-lee-2020" role="doc-biblioref">Lee 2020</a>)</span>.</li>
 <li>An <code>output-file</code> under <code>docx:</code> does not rename the HTML page: <a href="otherformat.html#def-otherformat">Definition</a>.</li>
 </ul>
+<p>Cases for the accessibility fixes (<code>tests/check-a11y.js</code> asserts them):</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A collapsible callout
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A keyboard user opens this callout with Enter or Space on its header.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>A callout whose title holds <a href="other.qmd">a link</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Its header holds a link, so the toggle icon is the button.</p>
+</div>
+</div>
+</div>
+<p>A link in running text, such as <a href="other.qmd">the other page</a>, is underlined.</p>
 
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
