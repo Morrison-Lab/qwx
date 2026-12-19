@@ -95,6 +95,6 @@ filters:
 
 ## Examples
 
-`example.qmd`, `other.qmd`, `renamed.qmd`, `otherformat.qmd` and `excluded.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`, and `tests/check.sh` asserts the cross-page cases.
+`example.qmd`, `other.qmd`, `renamed.qmd`, `otherformat.qmd` and `excluded.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`, and `tests/check.sh` asserts the cross-page cases and the cross-site link to an id that moved to a `fallback-sites` site.
 The accessibility cases at the end of `example.qmd` are asserted by `tests/check-a11y.js`, which `tests/check.sh` runs and which needs Node and Playwright.
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
