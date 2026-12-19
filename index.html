@@ -94,6 +94,7 @@ div.csl-indent {
 <p>This page renders with the <code>qwx</code> extension’s filters.</p>
 <ul>
 <li><code>cross-site-xrefs.lua</code> turns <code>@mcs:def-function</code> into a link to the page of the Math for Computer Science notes that defines it: <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">Definition&nbsp;1 in Functions (Math for Computer Science)</a>.</li>
+<li>An id that moved from the named site to one of its <code>fallback-sites</code> links to the site that holds it now, with a warning: <a href="https://morrison-lab.github.io/dsc/chapters/relation-properties.html#def-antisymmetric" class="cross-site-xref">Definition&nbsp;3 in Properties of Relations (Discrete Structures for Computing)</a>.</li>
 <li><code>cross-page-refs.lua</code> links an id defined on another page of this site: <a href="other.html#def-widget">Definition</a> is defined on <a href="other.qmd">the other page</a>.</li>
 <li><code>a11y.lua</code> attaches <code>a11y.css</code> and <code>a11y.js</code>, which fix the accessibility failures in the last list.</li>
 <li><code>label-first.lua</code> is not listed in <code>_extension.yml</code>; a site lists it by path for PDF output, and it has no example here.</li>
