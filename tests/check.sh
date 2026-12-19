@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render the example site and assert what cross-page-refs.lua and a11y.lua did to it.
+# Render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it.
 # The a11y half runs tests/check-a11y.js, which needs Node and Playwright.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -15,6 +15,7 @@ grep -q 'href="#def-hidden"' "$html" || fail "link to an excluded page was rewri
 grep -q 'href="#def-ghost"' "$html" || fail "link to an id in a code fence was rewritten"
 if grep -q 'href="other.html#lee-2020"' "$html"; then fail "bibliography key became a cross-page link"; fi
 grep -q 'Lee' "$html" || fail "bibliography citation did not render"
+grep -q 'dsc/chapters/relation-properties.html#def-antisymmetric"' "$html" || fail "an id that moved to a fallback site was not followed"
 grep -q 'qwx-a11y' "$html" || fail "a11y.css and a11y.js were not attached"
 node tests/check-a11y.js "$html" || fail "accessibility fixes (tests/check-a11y.js)"
 
