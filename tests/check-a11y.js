@@ -42,6 +42,25 @@ function fail(message) {
   await page.waitForTimeout(500);
   if ((await toggle.getAttribute("aria-expanded")) !== "true") fail("Space did not open the linked callout");
 
+  // A click on the title text, outside the link, still toggles the callout,
+  // even though an ancestor such as Quarto's <main tabindex="-1"> matches the
+  // control selector (Morrison-Lab/csci201#231).
+  // The example page's <main> has no tabindex, while the published sites' does,
+  // so give it one here, as the sites have it.
+  await page.evaluate(() => document.querySelector("main").setAttribute("tabindex", "-1"));
+  const tabbedAncestor = await linked.evaluate((h) => !!h.parentElement.closest("[tabindex]"));
+  if (!tabbedAncestor) fail("the linked callout has no ancestor with a tabindex, so this case tests nothing");
+  await linked.locator(".callout-title-container").click({ position: { x: 2, y: 5 } });
+  await page.waitForTimeout(500);
+  if ((await toggle.getAttribute("aria-expanded")) !== "false") fail("a click on the title did not close the linked callout");
+  // A click on the link itself leaves the callout alone. The link's navigation is
+  // cancelled so the page stays, but the click still bubbles to the header.
+  const link = linked.locator(".callout-title-container a").first();
+  await link.evaluate((a) => a.addEventListener("click", (e) => e.preventDefault()));
+  await link.click();
+  await page.waitForTimeout(500);
+  if ((await toggle.getAttribute("aria-expanded")) !== "false") fail("a click on the title's link toggled the callout");
+
   // A link in running text is underlined.
   const decoration = await page
     .locator("main.content p a", { hasText: "the other page" })
