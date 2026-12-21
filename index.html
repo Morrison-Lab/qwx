@@ -98,6 +98,7 @@ div.csl-indent {
 <li><code>cross-page-refs.lua</code> links an id defined on another page of this site: <a href="other.html#def-widget">Definition</a> is defined on <a href="other.qmd">the other page</a>.</li>
 <li><code>a11y.lua</code> attaches <code>a11y.css</code> and <code>a11y.js</code>, which fix the accessibility failures in the last list.</li>
 <li><code>label-first.lua</code> is not listed in <code>_extension.yml</code>; a site lists it by path for PDF output, and it has no example here.</li>
+<li><code>watch-callouts.lua</code> is not listed in <code>_extension.yml</code> either, because a site must run it before coatless-quarto/custom-callout; this page lists it by path, and the Watch box at the end shows it.</li>
 </ul>
 <p>Cases for each cross-page rule (<code>tests/check.sh</code> asserts them):</p>
 <ul>
@@ -141,6 +142,27 @@ div.csl-indent {
 </div>
 </div>
 <p>A link in running text, such as <a href="other.qmd">the other page</a>, is underlined.</p>
+<p>Cases for <code>watch-callouts.lua</code> (<code>tests/check.sh</code> asserts them):</p>
+<div id="watch-example-lecture" class="watch-anchor">
+<div class="videos" data-collapse="false">
+<p><a href="https://www.youtube.com/watch?v=abc123">Example lecture</a> explains the idea.</p>
+</div>
+</div>
+<div id="watch-example-lecture-2" class="watch-anchor">
+<div class="videos" data-collapse="false">
+<p><a href="https://www.youtube.com/watch?v=def456">Example lecture</a> explains it again.</p>
+</div>
+</div>
+<div id="watch-kept" class="watch-anchor">
+<div class="reading" data-collapse="false">
+<p>A Read box whose author gave it an id keeps that id.</p>
+</div>
+</div>
+<div id="read-unfolded-reading" class="watch-anchor">
+<div class="reading">
+<p><a href="https://example.org/unfolded">Unfolded reading</a> stays open, with an anchor.</p>
+</div>
+</div>
 
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
