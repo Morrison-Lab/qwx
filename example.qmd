@@ -6,6 +6,7 @@ format:
 bibliography: refs.bib
 filters:
   - qwx
+  - _extensions/qwx/watch-callouts.lua
 ---
 
 This page renders with the `qwx` extension's filters.
@@ -15,6 +16,7 @@ This page renders with the `qwx` extension's filters.
 - `cross-page-refs.lua` links an id defined on another page of this site: @def-widget is defined on [the other page](other.qmd).
 - `a11y.lua` attaches `a11y.css` and `a11y.js`, which fix the accessibility failures in the last list.
 - `label-first.lua` is not listed in `_extension.yml`; a site lists it by path for PDF output, and it has no example here.
+- `watch-callouts.lua` is not listed in `_extension.yml` either, because a site must run it before coatless-quarto/custom-callout; this page lists it by path, and the Watch box at the end shows it.
 
 Cases for each cross-page rule (`tests/check.sh` asserts them):
 
@@ -39,3 +41,21 @@ Its header holds a link, so the toggle icon is the button.
 :::
 
 A link in running text, such as [the other page](other.qmd), is underlined.
+
+Cases for `watch-callouts.lua` (`tests/check.sh` asserts them):
+
+::: {.videos}
+[Example lecture](https://www.youtube.com/watch?v=abc123) explains the idea.
+:::
+
+::: {.videos}
+[Example lecture](https://www.youtube.com/watch?v=def456) explains it again.
+:::
+
+::: {#watch-kept .reading}
+A Read box whose author gave it an id keeps that id.
+:::
+
+::: {.reading collapse="none"}
+[Unfolded reading](https://example.org/unfolded) stays open, with an anchor.
+:::

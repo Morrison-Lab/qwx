@@ -18,6 +18,12 @@ grep -q 'Lee' "$html" || fail "bibliography citation did not render"
 grep -q 'dsc/chapters/relation-properties.html#def-antisymmetric"' "$html" || fail "an id that moved to a fallback site was not followed"
 grep -q 'qwx-a11y' "$html" || fail "a11y.css and a11y.js were not attached"
 node tests/check-a11y.js "$html" || fail "accessibility fixes (tests/check-a11y.js)"
+grep -q 'id="watch-example-lecture" class="watch-anchor"' "$html" || fail "a Watch box was not anchored from its first link"
+grep -q 'id="watch-example-lecture-2" class="watch-anchor"' "$html" || fail "a repeated Watch anchor was not made unique"
+grep -q 'id="watch-kept" class="watch-anchor"' "$html" || fail "an author-written Read box id was not moved to its anchor"
+[ "$(grep -c 'class="videos" data-collapse="false"' "$html")" -eq 2 ] || fail "not every Watch box was made foldable"
+grep -q 'id="read-unfolded-reading" class="watch-anchor"' "$html" || fail "a collapse=none Read box lost its anchor"
+grep -A1 'id="read-unfolded-reading"' "$html" | grep -q '<div class="reading">$' || fail "a collapse=none Read box was made foldable"
 
 # The same exclusion written as a flow list.
 cat > _quarto.yml <<'YML'
