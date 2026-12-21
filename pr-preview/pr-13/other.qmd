@@ -1,0 +1,25 @@
+---
+title: qwx other page
+---
+
+::: {#def-widget}
+
+A **widget** is the thing that `example.qmd` links to across pages.
+
+:::
+
+::: {#lee-2020}
+
+A div whose id is also a bibliography key.
+
+:::
+
+A fenced example is not a definition:
+
+````markdown
+::: {#def-ghost}
+
+This div sits in a code block.
+
+:::
+````
