@@ -55,3 +55,7 @@ Cases for `watch-callouts.lua` (`tests/check.sh` asserts them):
 ::: {#watch-kept .reading}
 A Read box whose author gave it an id keeps that id.
 :::
+
+::: {.reading collapse="none"}
+[Unfolded reading](https://example.org/unfolded) stays open, with an anchor.
+:::

@@ -1,4 +1,3 @@
--- decompose: allow one filter file holding its helpers, as the other qwx filters do
 -- watch-callouts.lua
 -- The shared copy for the lab's notes sites (qwx#12): a site lists it by path,
 -- `_extensions/Morrison-Lab/qwx/watch-callouts.lua`, before custom-callout.
