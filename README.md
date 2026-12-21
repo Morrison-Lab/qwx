@@ -2,11 +2,10 @@
 
 qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
 that will hold what the lab's notes sites share:
-the Lua filters, and the engine that runs Racket code chunks,
-and later the shared theme and page scripts
+the Lua filters, and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `a11y.lua` and `label-first.lua`;
-the Racket engine has not moved here yet.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `a11y.lua`, `label-first.lua` and `watch-callouts.lua`.
+The Racket engine lives in the qwt template instead, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
 
@@ -53,6 +52,17 @@ filters:
     path: _extensions/Morrison-Lab/qwx/label-first.lua
 ```
 
+`watch-callouts.lua` makes each Watch (`.videos`) and Read (`.reading`) callout foldable and gives it an anchor id ([qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)).
+It must run before coatless-quarto/custom-callout, which turns the div into a callout and drops its id, so a site lists it by path just before that extension's filters:
+
+```yaml
+format:
+  html:
+    filters:
+      - _extensions/Morrison-Lab/qwx/watch-callouts.lua
+      - _extensions/coatless-quarto/custom-callout/customcallout.lua
+```
+
 `example.qmd` renders with the extension and is published as this repository's site.
 
 ## Repository structure
@@ -65,7 +75,8 @@ filters:
 │       ├── cross-site-xrefs.lua  # @mcs:id links to other notes sites
 │       ├── cross-page-refs.lua   # @id links across pages of one site
 │       ├── a11y.lua              # attaches a11y.css and a11y.js (HTML)
-│       └── label-first.lua       # PDF only; listed by path, not here
+│       ├── label-first.lua       # PDF only; listed by path, not here
+│       └── watch-callouts.lua    # Watch/Read callouts; listed by path, not here
 ├── example.qmd               # Example page rendered with the extension
 ├── _quarto.yml               # Quarto project settings
 ├── AGENTS.md                 # Instructions for agents working here
@@ -98,3 +109,4 @@ filters:
 `example.qmd`, `other.qmd`, `renamed.qmd`, `otherformat.qmd` and `excluded.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`, and `tests/check.sh` asserts the cross-page cases and the cross-site link to an id that moved to a `fallback-sites` site.
 The accessibility cases at the end of `example.qmd` are asserted by `tests/check-a11y.js`, which `tests/check.sh` runs and which needs Node and Playwright.
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
+The Watch and Read boxes at the end of `example.qmd` exercise `watch-callouts.lua`, and `tests/check.sh` asserts their anchors and folding.
