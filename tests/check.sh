@@ -16,6 +16,13 @@ grep -q 'href="#def-ghost"' "$html" || fail "link to an id in a code fence was r
 if grep -q 'href="other.html#lee-2020"' "$html"; then fail "bibliography key became a cross-page link"; fi
 grep -q 'Lee' "$html" || fail "bibliography citation did not render"
 grep -q 'dsc/chapters/relation-properties.html#def-antisymmetric"' "$html" || fail "an id that moved to a fallback site was not followed"
+grep -q 'href="other.html#def-gadget"' "$html" || fail "an alias on another page was not linked to its div"
+if grep -q 'def-old-gadget' "$html"; then fail "an alias on another page was left in a link or citation"; fi
+grep -q 'href="#def-sprocket" class="quarto-xref"' "$html" || fail "an alias on this page did not become a crossref"
+if grep -q '?@def-old-sprocket' "$html"; then fail "an alias on this page rendered as an unresolved crossref"; fi
+grep -q 'id="def-old-sprocket" data-alias-of="def-sprocket"' "$html" || fail "an alias span was not added to its div"
+if grep -q 'aliases=' "$html"; then fail "the aliases attribute was left in the HTML"; fi
+grep -q 'id="def-old-gadget" data-alias-of="def-gadget"' _site/other.html || fail "an alias span was not added on the other page"
 grep -q 'qwx-a11y' "$html" || fail "a11y.css and a11y.js were not attached"
 node tests/check-a11y.js "$html" || fail "accessibility fixes (tests/check-a11y.js)"
 grep -q 'id="watch-example-lecture" class="watch-anchor"' "$html" || fail "a Watch box was not anchored from its first link"
