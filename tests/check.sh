@@ -24,6 +24,8 @@ grep -q 'id="def-old-sprocket" data-alias-of="def-sprocket"' "$html" || fail "an
 if grep -q 'aliases=' "$html"; then fail "the aliases attribute was left in the HTML"; fi
 grep -q 'id="def-old-gadget" data-alias-of="def-gadget"' _site/other.html || fail "an alias span was not added on the other page"
 grep -q 'qwx-a11y' "$html" || fail "a11y.css and a11y.js were not attached"
+qwx_version=$(sed -n 's/^version: *//p' _extensions/qwx/_extension.yml)
+grep -q "qwx-a11y-$qwx_version/" "$html" || fail "a11y.lua's dependency version is not the extension's ($qwx_version)"
 node tests/check-a11y.js "$html" || fail "accessibility fixes (tests/check-a11y.js)"
 grep -q 'id="watch-example-lecture" class="watch-anchor"' "$html" || fail "a Watch box was not anchored from its first link"
 grep -q 'id="watch-example-lecture-2" class="watch-anchor"' "$html" || fail "a repeated Watch anchor was not made unique"
