@@ -25,6 +25,13 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - A link to an id that only a fenced example defines stays as written: [ghost](#def-ghost).
 - A bibliography key that is also an id on another page stays a citation: [@lee-2020].
 - An `output-file` under `docx:` does not rename the HTML page: @def-otherformat.
+- A div's `aliases` attribute makes an old id cite the div, on another page (@def-old-gadget, [old gadget](#def-old-gadget)) and on this one (@def-old-sprocket, [old sprocket](#def-old-sprocket)).
+
+::: {#def-sprocket aliases="def-old-sprocket"}
+
+A **sprocket** is a div on this page that an old id still names.
+
+:::
 
 Cases for the accessibility fixes (`tests/check-a11y.js` asserts them):
 

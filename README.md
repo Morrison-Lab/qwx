@@ -37,6 +37,19 @@ filters:
 That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, then `a11y.lua`.
 A site that lists the filters by path instead adds `_extensions/Morrison-Lab/qwx/a11y.lua`.
 
+A div holds only one id, so `cross-page-refs.lua` lets a div name the old ids it still answers to
+([mcs#463](https://github.com/Morrison-Lab/mcs/issues/463)):
+
+```markdown
+::: {#def-nonnegative-integers aliases="def-natural-numbers"}
+```
+
+A citation of the old id, `@def-natural-numbers`, then becomes a numbered cross-reference to the div on its own page and a link to it from other pages.
+A link to `#def-natural-numbers` is pointed at the div the same way.
+The filter also puts an empty span with the old id inside the div, so an old URL still lands there;
+its `data-alias-of` attribute names the div's own id.
+List several old ids with spaces between them.
+
 `a11y.lua` attaches `a11y.css` and `a11y.js` to HTML output.
 They fix the WCAG 2.1 AA failures that axe-core found on the lab's notes sites
 ([csci201#203](https://github.com/Morrison-Lab/csci201/issues/203)):
