@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -56,7 +56,7 @@ div.csl-indent {
 <script src="example_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="example_files/libs/quarto-html/anchor.min.js"></script>
 <link href="example_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="example_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="example_files/libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -93,7 +93,7 @@ div.csl-indent {
 
 <p>This page renders with the <code>qwx</code> extension’s filters.</p>
 <ul>
-<li><code>cross-site-xrefs.lua</code> turns <code>@mcs:def-function</code> into a link to the page of the Math for Computer Science notes that defines it: <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">Definition&nbsp;1 in Functions (Math for Computer Science)</a>.</li>
+<li><code>cross-site-xrefs.lua</code> turns <code>@mcs:def-function</code> into a link to the page of the Math for Computer Science notes that defines it: <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">Definition&nbsp;1 in Functions (Mathematics for Computational Sciences)</a>.</li>
 <li>An id that moved from the named site to one of its <code>fallback-sites</code> links to the site that holds it now, with a warning: <a href="https://morrison-lab.github.io/dsc/chapters/relation-properties.html#def-antisymmetric" class="cross-site-xref">Definition&nbsp;3 in Properties of Relations (Discrete Structures for Computing)</a>.</li>
 <li><code>cross-page-refs.lua</code> links an id defined on another page of this site: <a href="other.html#def-widget">Definition</a> is defined on <a href="other.qmd">the other page</a>.</li>
 <li><code>a11y.lua</code> attaches <code>a11y.css</code> and <code>a11y.js</code>, which fix the accessibility failures in the last list.</li>
@@ -107,7 +107,13 @@ div.csl-indent {
 <li>A link to an id that only a fenced example defines stays as written: <a href="#def-ghost">ghost</a>.</li>
 <li>A bibliography key that is also an id on another page stays a citation: <span class="citation" data-cites="lee-2020">(<a href="#ref-lee-2020" role="doc-biblioref">Lee 2020</a>)</span>.</li>
 <li>An <code>output-file</code> under <code>docx:</code> does not rename the HTML page: <a href="otherformat.html#def-otherformat">Definition</a>.</li>
+<li>A div’s <code>aliases</code> attribute makes an old id cite the div, on another page (<a href="other.html#def-gadget">Definition</a>, <a href="other.html#def-gadget">old gadget</a>) and on this one (<a href="#def-sprocket" class="quarto-xref">Definition&nbsp;1</a>, <a href="#def-sprocket">old sprocket</a>).</li>
 </ul>
+<div id="def-sprocket" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1</strong></span> &nbsp;</p>
+<span id="def-old-sprocket" data-alias-of="def-sprocket"></span>
+<p>A <strong>sprocket</strong> is a div on this page that an old id still names.</p>
+</div>
 <p>Cases for the accessibility fixes (<code>tests/check-a11y.js</code> asserts them):</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
