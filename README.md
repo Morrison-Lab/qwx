@@ -4,7 +4,7 @@ qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
 that will hold what the lab's notes sites share:
 the Lua filters, and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `a11y.lua`, `label-first.lua`, `breakable-code-figures.lua` and `watch-callouts.lua`.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `a11y.lua`, `fit-equations.lua`, `label-first.lua`, `breakable-code-figures.lua` and `watch-callouts.lua`.
 The Racket engine lives in the qwt template instead, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
@@ -57,6 +57,17 @@ collapsible callout headers that a keyboard cannot open,
 links that only colour sets apart from running text,
 and page labels, breadcrumbs, the active contents entry and reference links below 4.5:1 contrast.
 Set `qwx-a11y: false` in a page's front matter to turn them off.
+
+`fit-equations.lua` keeps a wide display equation on the page in PDF output,
+where the reasons beside the steps of a long derivation are otherwise cut off at the right margin
+([rme#1154](https://github.com/Morrison-Lab/rme/issues/1154)).
+LaTeX measures each display:
+one that fits the line prints as written,
+a wider one prints each reason on its own row under its step,
+and one that is still too wide is also scaled down to the line.
+A display that numbers its own rows, as with `\tag`, or that holds a footnote or `\verb`, is left alone.
+Set `qwx-fit-equations: false` in a page's front matter to turn it off.
+
 `label-first.lua` runs after Quarto's own filters and only in PDF output, which an extension's `_extension.yml` can request only in an object form that Quarto before 1.10 rejects (the extension supports `>=1.4.0`), so a site lists it by path:
 
 ```yaml
@@ -104,6 +115,7 @@ format:
 │       ├── cross-site-xrefs.lua  # @mcs:id links to other notes sites
 │       ├── cross-page-refs.lua   # @id links across pages of one site
 │       ├── a11y.lua              # attaches a11y.css and a11y.js (HTML)
+│       ├── fit-equations.lua     # wide display equations (PDF)
 │       ├── label-first.lua       # PDF only; listed by path, not here
 │       ├── breakable-code-figures.lua  # PDF only; listed by path, not here
 │       └── watch-callouts.lua    # Watch/Read callouts; listed by path, not here
@@ -141,4 +153,6 @@ The accessibility cases at the end of `example.qmd` are asserted by `tests/check
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
 `breakable-code-figures.lua` acts only on PDF output too:
 `tests/check-code-figures.py`, which `tests/check.sh` runs, renders its cases to LaTeX and asserts them.
+`fit-equations.lua` acts only on PDF output as well:
+`tests/check-fit-equations.py`, which `tests/check.sh` runs and which needs LaTeX and `pdftotext`, renders its cases to PDF and asserts them.
 The Watch and Read boxes at the end of `example.qmd` exercise `watch-callouts.lua`, and `tests/check.sh` asserts their anchors and folding.

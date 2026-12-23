@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run tests/check-code-figures.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it.
+# Run tests/check-code-figures.py and tests/check-fit-equations.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it.
 # The a11y half runs tests/check-a11y.js, which needs Node and Playwright.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,6 +9,7 @@ cp _quarto.yml /tmp/qwx-quarto.yml.bak
 trap 'cp /tmp/qwx-quarto.yml.bak _quarto.yml' EXIT
 
 python3 tests/check-code-figures.py || fail "breakable code figures (tests/check-code-figures.py)"
+python3 tests/check-fit-equations.py || fail "wide equations (tests/check-fit-equations.py)"
 
 quarto render --to html > /dev/null
 grep -q 'href="custom-name.html#def-renamed"' "$html" || fail "renamed page not linked by its output-file"
