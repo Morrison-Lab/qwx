@@ -170,9 +170,13 @@ local function scan(file, page, found, seen, page_dir, site_root, aliases)
         aliases[alias] = aliases[alias] or id
       end
       title = line:match('title="([^"]*)"')
-      local nxt = lines[i + 1]
-      if not title and nxt then
-        title = nxt:match("^#+%s+(.-)%s*$")
+      -- The title heading may follow blank lines. Quarto takes no title past anything else.
+      local j = i + 1
+      while lines[j] and lines[j]:match("^%s*$") do
+        j = j + 1
+      end
+      if not title and lines[j] then
+        title = lines[j]:match("^#+%s+(.-)%s*$")
       end
     else
       local text_, hid = line:match("^#+%s+(.-)%s*{#(sec%-[%w%-_]+)")

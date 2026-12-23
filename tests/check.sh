@@ -20,6 +20,7 @@ if grep -q 'href="other.html#lee-2020"' "$html"; then fail "bibliography key bec
 grep -q 'Lee' "$html" || fail "bibliography citation did not render"
 grep -q 'dsc/chapters/relation-properties.html#def-antisymmetric"' "$html" || fail "an id that moved to a fallback site was not followed"
 grep -q 'href="other.html#def-gadget"' "$html" || fail "an alias on another page was not linked to its div"
+grep -q '>Definition: Title after a gap</a>' "$html" || fail "a title after a blank line was not found"
 if grep -q 'def-old-gadget' "$html"; then fail "an alias on another page was left in a link or citation"; fi
 grep -q 'href="#def-sprocket" class="quarto-xref"' "$html" || fail "an alias on this page did not become a crossref"
 if grep -q '?@def-old-sprocket' "$html"; then fail "an alias on this page rendered as an unresolved crossref"; fi
