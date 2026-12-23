@@ -68,3 +68,11 @@ A Read box whose author gave it an id keeps that id.
 ::: {.reading collapse="none"}
 [Unfolded reading](https://example.org/unfolded) stays open, with an anchor.
 :::
+
+Cases for `apostrophes.lua` (`tests/check.sh` asserts them):
+
+[Apostrophe one](https://example.org/one)'s notes and [Apostrophe two](https://example.org/two)'s 'quoted' word.
+
+[Apostrophe three](https://example.org/three)'s students' work.
+
+A quotation after a space, as in [Apostrophe four](https://example.org/four) 'quoted', keeps its marks.

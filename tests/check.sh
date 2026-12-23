@@ -37,6 +37,10 @@ grep -q 'id="watch-kept" class="watch-anchor"' "$html" || fail "an author-writte
 [ "$(grep -c 'class="videos" data-collapse="false"' "$html")" -eq 2 ] || fail "not every Watch box was made foldable"
 grep -q 'id="read-unfolded-reading" class="watch-anchor"' "$html" || fail "a collapse=none Read box lost its anchor"
 grep -A1 'id="read-unfolded-reading"' "$html" | grep -q '<div class="reading">$' || fail "a collapse=none Read box was made foldable"
+# apostrophes.lua: a quote right after a link is an apostrophe, and one after a space still opens a quotation.
+grep -q 'Apostrophe one</a>’s notes' "$html" || fail "an apostrophe after a link printed as an opening quote"
+grep -q 'Apostrophe three</a>’s students’ work' "$html" || fail "an apostrophe after a link started a quotation"
+grep -q 'Apostrophe four</a> ‘quoted’' "$html" || fail "a quotation after a link lost its marks"
 
 # The same exclusion written as a flow list.
 cat > _quarto.yml <<'YML'

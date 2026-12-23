@@ -1,6 +1,6 @@
 title: qwx
 author: Morrison Lab
-version: 0.7.1
+version: 0.8.0
 quarto-required: ">=1.4.0"
 contributes:
   filters:
@@ -8,3 +8,4 @@ contributes:
     - cross-page-refs.lua
     - a11y.lua
     - fit-equations.lua
+    - apostrophes.lua
