@@ -15,7 +15,8 @@ and checks that:
 - a figure with no code keeps its `figure` environment;
 - a data div (a `datasetfloat`) becomes a `codedataset` (Morrison-Lab/lds#3160);
 - each tab heading of a tabset outside a figure, here in a solution box,
-  also gets `\\needspace` (Morrison-Lab/lds#2495).
+  also gets `\\needspace` (Morrison-Lab/lds#2495);
+- each tab heading prints without a section number (Morrison-Lab/sds#765).
 
 The code blocks are plain fences, so no engine runs.
 
@@ -35,6 +36,7 @@ title: "t"
 format:
   latex:
     fig-pos: H
+    number-sections: true
     filters:
       - path: breakable-code-figures.lua
         at: post-render
@@ -143,8 +145,8 @@ def main():
 
     code = body_of(tex, "codefigure")
     assert code.count(r"\begin{Highlighting}") == 2, "the code figure lost its code"
-    headings = re.findall(r"\\needspace\{10\\baselineskip\}\s*\\[a-z]*section", code)
-    assert len(headings) == 2, f"expected \\needspace before 2 headings, got {len(headings)}"
+    headings = re.findall(r"\\needspace\{10\\baselineskip\}\s*\\[a-z]*section\*", code)
+    assert len(headings) == 2, f"expected \\needspace before 2 unnumbered headings, got {len(headings)}"
     assert code.count(r"\needspace") == 2, "a heading in the code figure got more than one \\needspace"
     assert re.search(r"\\nopagebreak\s*\\caption", code), "no \\nopagebreak before the caption"
     assert r"\label{fig-code}" in code, "the code figure lost its label"
@@ -160,8 +162,8 @@ def main():
 
     # The tabset in the solution box, outside any figure (Morrison-Lab/lds#2495).
     after = tex.split(r"\end{codedataset}")[-1].split(r"\end{codefigure}")[-1]
-    tab_headings = re.findall(r"\\needspace\{10\\baselineskip\}\s*\\[a-z]*section", after)
-    assert len(tab_headings) == 2, f"expected \\needspace before the 2 tab headings outside a figure, got {len(tab_headings)}"
+    tab_headings = re.findall(r"\\needspace\{10\\baselineskip\}\s*\\[a-z]*section\*", after)
+    assert len(tab_headings) == 2, f"expected \\needspace before the 2 unnumbered tab headings outside a figure, got {len(tab_headings)}"
 
     print("ok: breakable-code-figures.lua")
     return 0

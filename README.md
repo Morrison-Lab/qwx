@@ -69,6 +69,7 @@ filters:
 where LaTeX would otherwise set it as one box and cut it off at the bottom of the page, caption included
 ([lds#2471](https://github.com/Morrison-Lab/lds/issues/2471), [sds#764](https://github.com/Morrison-Lab/sds/issues/764)).
 It also shades code line by line inside a callout, so a long chunk there can break too,
+leaves section numbers off tab headings such as "Python" ([sds#765](https://github.com/Morrison-Lab/sds/issues/765)),
 and adds the LaTeX definitions it needs to the preamble.
 It runs after Quarto's own filters, so a site lists it by path under its `pdf` format:
 

@@ -17,7 +17,8 @@
 -- keeps its unbreakable `figure` environment, so its caption stays with its image.
 --
 -- It also asks for room before each tab heading of a `.panel-tabset`
--- outside a figure, so a heading stays with its code (Morrison-Lab/lds#2495).
+-- outside a figure, so a heading stays with its code (Morrison-Lab/lds#2495),
+-- and leaves the section number off every tab heading (Morrison-Lab/sds#765).
 --
 -- A data div (`#dat-`) is a custom float, `datasetfloat`,
 -- which a site can declare under `crossref: custom:`.
@@ -117,10 +118,22 @@ end
 -- whose tab headings are its direct children,
 -- so in a tabset outside a figure, such as the R and Python tabs of a solution,
 -- each of those headings asks for the same room.
+-- A tab heading names a language, not a section,
+-- so it also loses the section number that `number-sections` would print,
+-- such as "4.0.0.2 Python" (Morrison-Lab/sds#765).
+local function label_tabs(div)
+  for _, block in ipairs(div.content) do
+    if block.t == 'Header' and not block.classes:includes('unnumbered') then
+      block.classes:insert('unnumbered')
+    end
+  end
+  div.content = keep_heading_with_code(div.content)
+  return div
+end
+
 local function break_div(div)
   if div.classes:includes('panel-tabset') then
-    div.content = keep_heading_with_code(div.content)
-    return div
+    return label_tabs(div)
   end
   local first = div.content[1]
   local last = div.content[#div.content]
