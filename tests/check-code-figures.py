@@ -123,6 +123,8 @@ def body_of(tex, env):
 
 
 def main():
+    if shutil.which("quarto") is None:
+        sys.exit("quarto is not on PATH; install it to run this test")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         shutil.copy(FILTER, work / FILTER.name)
@@ -138,6 +140,11 @@ def main():
     for env in ("codefigure", "codedataset"):
         assert rf"\newenvironment{{{env}}}" in preamble, f"the preamble does not define {env}"
     assert re.search(r"\\usepackage(\[\])?\{needspace\}", preamble), "the preamble does not load needspace"
+
+    # The filter redefines Shaded only where the template has already defined it.
+    defined = preamble.find(r"\newenvironment{Shaded}")
+    redefined = preamble.find(r"\renewenvironment{Shaded}")
+    assert 0 <= defined < redefined, "the preamble does not redefine Shaded after defining it"
 
     assert tex.count(r"\begin{codefigure}") == 1, "the code figure was not converted"
     assert tex.count(r"\end{codefigure}") == 1, "codefigure is not closed"
