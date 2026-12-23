@@ -60,8 +60,8 @@ div.csl-indent {
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="example_files/libs/quarto-contrib/qwx-a11y-0.5.1/a11y.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-a11y-0.5.1/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.6.0/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.6.0/a11y.css" rel="stylesheet">
 
 
 </head>
@@ -98,6 +98,7 @@ div.csl-indent {
 <li><code>cross-page-refs.lua</code> links an id defined on another page of this site: <a href="other.html#def-widget">Definition</a> is defined on <a href="other.qmd">the other page</a>.</li>
 <li><code>a11y.lua</code> attaches <code>a11y.css</code> and <code>a11y.js</code>, which fix the accessibility failures in the last list.</li>
 <li><code>label-first.lua</code> is not listed in <code>_extension.yml</code>; a site lists it by path for PDF output, and it has no example here.</li>
+<li><code>breakable-code-figures.lua</code> is listed by path for PDF output too, and <code>tests/check-code-figures.py</code> holds its cases.</li>
 <li><code>watch-callouts.lua</code> is not listed in <code>_extension.yml</code> either, because a site must run it before coatless-quarto/custom-callout; this page lists it by path, and the Watch box at the end shows it.</li>
 </ul>
 <p>Cases for each cross-page rule (<code>tests/check.sh</code> asserts them):</p>
