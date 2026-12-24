@@ -485,9 +485,10 @@ function Pandoc(doc)
   })
 
   -- "Definition: Title", or the title alone for `[-@id]`. An untitled div has
-  -- only its word to show, so it keeps it.
+  -- only its word to show, so it keeps it. An id with another prefix, such as
+  -- a callout's `nte-`, has no word, so its link says "See".
   local function link_text(id, title, mode)
-    local word = PREFIXES[id:match("^(%a+)%-")]
+    local word = PREFIXES[id:match("^(%a+)%-")] or "See"
     if title == "" then
       return pandoc.Inlines(word)
     end

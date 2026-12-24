@@ -129,6 +129,8 @@ Those steps are in $@eq-example-last$.
 
 A citation of an id that no page defines stays as written, $x \text{ (@thm-nowhere)}$, and so does a citation of a section: $x \text{ (@sec-far)}$, or of a callout: $x \text{ (@nte-far)}$.
 
+A citation of that callout in a sentence, @nte-far, is a link.
+
 Cases for the accessibility fixes (`tests/check-a11y.js` asserts them):
 
 ::: {.callout-note collapse="true"}
