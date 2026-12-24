@@ -31,6 +31,9 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 
 - The text around a citation stays around its link: [see @def-gap, part 2].
 - A minus sign leaves out the word before the title: [-@def-gap].
+- A title that looks like a list prints as text: [-@def-numbered].
+- Text in brackets after a citation is set off: @def-gap [part 3].
+- A bracket before a citation stays against it: [(@def-gap)].
 - An untitled div keeps its word, minus sign or not: [-@def-widget].
 
 ::: {#def-sprocket aliases="def-old-sprocket"}
@@ -51,6 +54,12 @@ A keyboard user opens this callout with Enter or Space on its header.
 ## A callout whose title holds [a link](other.qmd)
 
 Its header holds a link, so the toggle icon is the button.
+:::
+
+::: {.callout-tip collapse="false"}
+## An open callout whose title holds [a link](other.qmd)
+
+It folds like the callout before it.
 :::
 
 A link in running text, such as [the other page](other.qmd), is underlined.
@@ -80,5 +89,8 @@ Cases for `apostrophes.lua` (`tests/check.sh` asserts them):
 [Apostrophe three](https://example.org/three)'s students' work.
 
 [Apostrophe five](https://example.org/five)'s 'two words' and [Apostrophe six](https://example.org/six)'s '90s students' work.
+
+[Apostrophe seven](https://example.org/seven)'s
+'broken' line, [Apostrophe eight](https://example.org/eight)'s ('bracketed') word, and [Apostrophe nine](https://example.org/nine)'s wait 'til the students' exam.
 
 A quotation after a space, as in [Apostrophe four](https://example.org/four) 'quoted', keeps its marks.

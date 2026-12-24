@@ -77,6 +77,13 @@ function fail(message) {
   await page.waitForTimeout(500);
   if ((await toggle.getAttribute("aria-expanded")) !== "false") fail("a click on the title's link toggled the callout");
 
+  // A callout that starts open looks like the others once folded.
+  const open = headers.nth(2);
+  await open.locator(".callout-btn-toggle").click();
+  await page.waitForTimeout(500);
+  const foldedLater = await look(open);
+  if (foldedLater !== expected) fail("a callout that started open looks different once folded: " + foldedLater + " instead of " + expected);
+
   // A link in running text is underlined.
   const decoration = await page
     .locator("main.content p a", { hasText: "the other page" })

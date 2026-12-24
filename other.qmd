@@ -39,3 +39,9 @@ This div sits in a code block.
 A **gap** is a blank line between a div's opening fence and its title.
 
 :::
+
+::: {#def-numbered title="1. A title like a list"}
+
+A **numbered title** starts the way a list does.
+
+:::

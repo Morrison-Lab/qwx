@@ -23,6 +23,9 @@ grep -q 'href="other.html#def-gadget"' "$html" || fail "an alias on another page
 grep -q '>Definition: Title after a gap</a>' "$html" || fail "a title after a blank line was not found"
 grep -q 'see <a href="other.html#def-gap">Definition: Title after a gap</a>, part 2' "$html" || fail "a citation lost the text around its id"
 grep -q 'before the title: <a href="other.html#def-gap">Title after a gap</a>' "$html" || fail "a minus sign did not drop the word before the title"
+grep -q 'prints as text: <a href="other.html#def-numbered">1. A title like a list</a>' "$html" || fail "a title that looks like a list did not print as text"
+grep -q 'Definition: Title after a gap</a> (part 3)' "$html" || fail "the text after an in-text citation was not set off"
+grep -q '(<a href="other.html#def-gap">Definition: Title after a gap</a>)' "$html" || fail "a space came between a bracket and its citation"
 grep -q 'minus sign or not: <a href="other.html#def-widget">Definition</a>' "$html" || fail "an untitled div lost its word"
 if grep -q 'def-old-gadget' "$html"; then fail "an alias on another page was left in a link or citation"; fi
 grep -q 'href="#def-sprocket" class="quarto-xref"' "$html" || fail "an alias on this page did not become a crossref"
@@ -46,6 +49,9 @@ grep -q 'Apostrophe three</a>’s students’ work' "$html" || fail "an apostrop
 grep -q 'Apostrophe two</a>’s ‘quoted’ word' "$html" || fail "a quotation after an apostrophe lost its opening mark"
 grep -q 'Apostrophe five</a>’s ‘two words’ and' "$html" || fail "a two-word quotation after an apostrophe lost its opening mark"
 grep -q 'Apostrophe six</a>’s ’90s students’ work' "$html" || fail "an apostrophe before a year became an opening quote"
+grep -q 'Apostrophe seven</a>’s ‘broken’ line' "$html" || fail "a quotation after a line break lost its opening mark"
+grep -q 'Apostrophe eight</a>’s (‘bracketed’) word' "$html" || fail "a quotation in brackets lost its opening mark"
+grep -q 'wait ’til the students’ exam' "$html" || fail "a clipped word's apostrophe became an opening quote"
 grep -q 'Apostrophe four</a> ‘quoted’' "$html" || fail "a quotation after a link lost its marks"
 
 # The same exclusion written as a flow list.

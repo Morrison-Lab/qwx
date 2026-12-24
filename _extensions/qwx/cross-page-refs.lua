@@ -463,15 +463,47 @@ function Pandoc(doc)
 
   -- "Definition: Title", or the title alone for `[-@id]`. An untitled div has
   -- only its word to show, so it keeps it.
-  local function label_text(id, title, mode)
+  local function link_text(id, title, mode)
     local word = PREFIXES[id:match("^(%a+)%-")] or "See"
     if title == "" then
-      return word
+      return pandoc.Inlines(word)
     end
+    -- A title can hold markup, such as math in "$\sqrt{2}$ is irrational",
+    -- so read the label as Markdown rather than keep it as one string.
+    -- Reading it with its word first keeps a title such as "1. Base case"
+    -- from being read as a list.
+    local parsed = pandoc.read(word .. ": " .. title, "markdown").blocks[1]
+    if not parsed or parsed.t ~= "Para" then
+      return pandoc.Inlines(mode == "SuppressAuthor" and title or word .. ": " .. title)
+    end
+    local text = parsed.content
     if mode == "SuppressAuthor" then
-      return title
+      text:remove(1)
+      text:remove(1)
     end
-    return word .. ": " .. title
+    return text
+  end
+
+  -- `link` with the text that the writer put around the id. In
+  -- `@def-foo [part 2]` the text has no mark of its own to set it off.
+  local function with_affixes(link, citation)
+    local out = pandoc.Inlines({})
+    if #citation.prefix > 0 then
+      out:extend(citation.prefix)
+      if not pandoc.utils.stringify(citation.prefix):match("[%(%[]$") then
+        out:insert(pandoc.Space())
+      end
+    end
+    out:insert(link)
+    if #citation.suffix > 0 and citation.mode == "AuthorInText" then
+      out:insert(pandoc.Space())
+      out:insert(pandoc.Str("("))
+      out:extend(citation.suffix)
+      out:insert(pandoc.Str(")"))
+    else
+      out:extend(citation.suffix)
+    end
+    return out
   end
 
   return doc:walk({
@@ -497,22 +529,8 @@ function Pandoc(doc)
         return nil
       end
       local citation = cite.citations[1]
-      local label = label_text(id, entry.title, citation.mode)
-      -- A title can hold markup, such as math in "$\sqrt{2}$ is irrational",
-      -- so read the label as Markdown rather than keep it as one string.
-      local inlines = { pandoc.Str(label) }
-      local parsed = pandoc.read(label, "markdown").blocks[1]
-      if parsed and parsed.content then
-        inlines = parsed.content
-      end
-      local out = pandoc.Inlines({})
-      if #citation.prefix > 0 then
-        out:extend(citation.prefix)
-        out:insert(pandoc.Space())
-      end
-      out:insert(pandoc.Link(inlines, href))
-      out:extend(citation.suffix)
-      return out
+      local link = pandoc.Link(link_text(id, entry.title, citation.mode), href)
+      return with_affixes(link, citation)
     end,
 
     -- A link to `#id` that this page lacks, or to `page.qmd#id` where

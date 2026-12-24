@@ -24,16 +24,39 @@ local MARKUP = {
   Subscript = true, Superscript = true, Underline = true,
 }
 
--- Reopen the real quotation inside a misread one: the last word that starts
--- with a mark after a space. A mark before a digit, as in '90s, is an apostrophe.
+-- Words that drop their first letters, so the mark before them is an apostrophe.
+local CLIPPED = {
+  bout = true, cause = true, em = true, n = true, round = true,
+  til = true, tis = true, twas = true,
+}
+
+local SPACE = { Space = true, SoftBreak = true, LineBreak = true }
+
+-- Where a quotation could open in a word: at its start, or after an opening
+-- bracket or a dash. Nil when the word has no such place, or when what follows
+-- is a year such as '90s or a clipped word such as 'til.
+local function opening_position(text, after_space)
+  local first, last = text:find(APOSTROPHE, 1, true)
+  if not first then return nil end
+  local before = text:sub(1, first - 1)
+  local opens = (before == "" and after_space) or before:match("[%(%[]$")
+    or before:match("\u{2014}$") or before:match("\u{2013}$")
+  local rest = text:sub(last + 1)
+  if not opens or rest:match("^%d") or CLIPPED[(rest:match("^%a+") or ""):lower()] then
+    return nil
+  end
+  return first, last
+end
+
+-- Reopen the real quotation inside a misread one: the last word that could
+-- open it.
 local function reopen_quotation(content)
   for i = #content, 2, -1 do
     local el = content[i]
-    if el.t == "Str" and content[i - 1].t == "Space"
-      and el.text:sub(1, #APOSTROPHE) == APOSTROPHE then
-      local rest = el.text:sub(#APOSTROPHE + 1)
-      if not rest:match("^%d") then
-        el.text = OPENING .. rest
+    if el.t == "Str" then
+      local first, last = opening_position(el.text, SPACE[content[i - 1].t])
+      if first then
+        el.text = el.text:sub(1, first - 1) .. OPENING .. el.text:sub(last + 1)
         content[i] = el
         return
       end
