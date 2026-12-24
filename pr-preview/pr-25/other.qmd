@@ -1,0 +1,47 @@
+---
+title: qwx other page
+filters:
+  - qwx
+---
+
+::: {#def-widget}
+
+A **widget** is the thing that `example.qmd` links to across pages.
+
+:::
+
+::: {#def-gadget aliases="def-old-gadget"}
+
+A **gadget** is a div that an old id, `def-old-gadget`, still names.
+
+:::
+
+::: {#lee-2020}
+
+A div whose id is also a bibliography key.
+
+:::
+
+A fenced example is not a definition:
+
+````markdown
+::: {#def-ghost}
+
+This div sits in a code block.
+
+:::
+````
+
+::: {#def-gap}
+
+## Title after a gap
+
+A **gap** is a blank line between a div's opening fence and its title.
+
+:::
+
+::: {#def-numbered title="1. A title like a list"}
+
+A **numbered title** starts the way a list does.
+
+:::
