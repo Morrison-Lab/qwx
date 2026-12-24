@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run tests/check-code-figures.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it.
+# Run tests/check-code-figures.py and tests/check-fit-equations.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it.
 # The a11y half runs tests/check-a11y.js, which needs Node and Playwright.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,6 +9,7 @@ cp _quarto.yml /tmp/qwx-quarto.yml.bak
 trap 'cp /tmp/qwx-quarto.yml.bak _quarto.yml' EXIT
 
 python3 tests/check-code-figures.py || fail "breakable code figures (tests/check-code-figures.py)"
+python3 tests/check-fit-equations.py || fail "wide equations (tests/check-fit-equations.py)"
 
 quarto render --to html > /dev/null
 grep -q 'href="custom-name.html#def-renamed"' "$html" || fail "renamed page not linked by its output-file"
@@ -19,6 +20,7 @@ if grep -q 'href="other.html#lee-2020"' "$html"; then fail "bibliography key bec
 grep -q 'Lee' "$html" || fail "bibliography citation did not render"
 grep -q 'dsc/chapters/relation-properties.html#def-antisymmetric"' "$html" || fail "an id that moved to a fallback site was not followed"
 grep -q 'href="other.html#def-gadget"' "$html" || fail "an alias on another page was not linked to its div"
+grep -q '>Definition: Title after a gap</a>' "$html" || fail "a title after a blank line was not found"
 if grep -q 'def-old-gadget' "$html"; then fail "an alias on another page was left in a link or citation"; fi
 grep -q 'href="#def-sprocket" class="quarto-xref"' "$html" || fail "an alias on this page did not become a crossref"
 if grep -q '?@def-old-sprocket' "$html"; then fail "an alias on this page rendered as an unresolved crossref"; fi
@@ -35,6 +37,10 @@ grep -q 'id="watch-kept" class="watch-anchor"' "$html" || fail "an author-writte
 [ "$(grep -c 'class="videos" data-collapse="false"' "$html")" -eq 2 ] || fail "not every Watch box was made foldable"
 grep -q 'id="read-unfolded-reading" class="watch-anchor"' "$html" || fail "a collapse=none Read box lost its anchor"
 grep -A1 'id="read-unfolded-reading"' "$html" | grep -q '<div class="reading">$' || fail "a collapse=none Read box was made foldable"
+# apostrophes.lua: a quote right after a link is an apostrophe, and one after a space still opens a quotation.
+grep -q 'Apostrophe one</a>’s notes' "$html" || fail "an apostrophe after a link printed as an opening quote"
+grep -q 'Apostrophe three</a>’s students’ work' "$html" || fail "an apostrophe after a link started a quotation"
+grep -q 'Apostrophe four</a> ‘quoted’' "$html" || fail "a quotation after a link lost its marks"
 
 # The same exclusion written as a flow list.
 cat > _quarto.yml <<'YML'

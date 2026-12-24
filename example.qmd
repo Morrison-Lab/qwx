@@ -26,6 +26,7 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - A link to an id that only a fenced example defines stays as written: [ghost](#def-ghost).
 - A bibliography key that is also an id on another page stays a citation: [@lee-2020].
 - An `output-file` under `docx:` does not rename the HTML page: @def-otherformat.
+- A div's title is found past a blank line: @def-gap.
 - A div's `aliases` attribute makes an old id cite the div, on another page (@def-old-gadget, [old gadget](#def-old-gadget)) and on this one (@def-old-sprocket, [old sprocket](#def-old-sprocket)).
 
 ::: {#def-sprocket aliases="def-old-sprocket"}
@@ -67,3 +68,11 @@ A Read box whose author gave it an id keeps that id.
 ::: {.reading collapse="none"}
 [Unfolded reading](https://example.org/unfolded) stays open, with an anchor.
 :::
+
+Cases for `apostrophes.lua` (`tests/check.sh` asserts them):
+
+[Apostrophe one](https://example.org/one)'s notes and [Apostrophe two](https://example.org/two)'s 'quoted' word.
+
+[Apostrophe three](https://example.org/three)'s students' work.
+
+A quotation after a space, as in [Apostrophe four](https://example.org/four) 'quoted', keeps its marks.
