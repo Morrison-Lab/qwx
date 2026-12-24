@@ -22,6 +22,14 @@ A div whose id is also a bibliography key.
 
 :::
 
+::: {#nte-far .callout-note}
+
+A callout that a formula cannot cite.
+
+:::
+
+## A section that a formula cannot cite {#sec-far}
+
 A fenced example is not a definition:
 
 ````markdown
