@@ -17,7 +17,9 @@
 -- The included definitions also link to each other as `[text](#def-foo)`,
 -- and to other pages of their own site as `[text](functions.qmd#def-foo)`.
 -- Those links break here too, so the filter points each at the page of this
--- site that defines the id. An id that no page here defines, cited or linked,
+-- site that defines the id. It does the same for a link to a page of this site
+-- that no longer holds the id, so a div can move to another page without an edit
+-- to every link that named its old one. An id that no page here defines, cited or linked,
 -- goes to the published page of the first site in the `fallbacks` list that defines it,
 -- which the filter finds by indexing that site's submodule the same way.
 --
@@ -87,6 +89,24 @@ local function html_output_file(front)
     end
   end
   return nil
+end
+
+-- `file`, as a link on the page `current` writes it, as a path from the site
+-- root: `../a.qmd` on `chapters/b.qmd` is `a.qmd`. nil outside the site.
+local function from_root(file, current)
+  local parts = {}
+  local full = file:match("^/") and file or (current:match("^(.*/)") or "") .. file
+  for part in full:gmatch("[^/]+") do
+    if part == ".." then
+      if #parts == 0 then
+        return nil
+      end
+      table.remove(parts)
+    elseif part ~= "." then
+      table.insert(parts, part)
+    end
+  end
+  return table.concat(parts, "/")
 end
 
 local function exists(file)
@@ -537,7 +557,9 @@ function Pandoc(doc)
 
     -- A link to `#id` that this page lacks, or to `page.qmd#id` where
     -- `page.qmd` does not exist beside the current page: in practice both
-    -- come from another site's text included here. An unresolved `#id` is left alone
+    -- come from another site's text included here. A link to a `page.qmd` that
+    -- does exist changes only when other pages of this site define the id and
+    -- that one does not: the id moved. An unresolved `#id` is left alone
     -- without a warning, since the scan does not see every kind of anchor
     -- (`#refs`, a chunk label).
     Link = function(link)
@@ -552,9 +574,27 @@ function Pandoc(doc)
       elseif not file:match("%.qmd$") or file:match("^%a+:") then
         return nil
       else
-        local dir = path.directory(path.join({ root, current }))
-        if exists(path.join({ dir, file })) then
-          return nil
+        local named = from_root(file, current)
+        if named and exists(path.join({ root, named })) then
+          -- The index holds only pages in PAGE_DIRS, so it cannot say that a
+          -- page in another folder lacks the id.
+          local scanned = false
+          for _, name in ipairs(PAGE_DIRS) do
+            scanned = scanned or name == (named:match("^(.*)/") or "")
+          end
+          if not index[id] or not scanned then
+            return nil
+          end
+          for _, p in ipairs(index[id]) do
+            if p.page == named then
+              return nil
+            end
+          end
+          -- The id moved to the page being rendered, so the link stays on it.
+          if on_this_page(id) then
+            link.target = "#" .. id
+            return link
+          end
         end
       end
       local href = resolve(id, file ~= "" and file or nil)

@@ -50,6 +50,10 @@ The filter also puts an empty span with the old id inside the div, so an old URL
 its `data-alias-of` attribute names the div's own id.
 List several old ids with spaces between them.
 
+A link that names a page, `[text](page.qmd#def-gap)`, goes to the page that holds the id when `page.qmd` no longer does,
+so moving a div to another page breaks no link in the rendered site.
+The filter sees the ids of divs and of headings with a `sec-` id, on pages at the site root and in `chapters/`.
+
 A citation keeps the text around its id when the div is on another page:
 `[see @def-gap, part 2]` prints "see", then the link, then ", part 2".
 `[-@def-gap]` links the div's title without the word "Definition";
