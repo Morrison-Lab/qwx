@@ -50,6 +50,11 @@ The filter also puts an empty span with the old id inside the div, so an old URL
 its `data-alias-of` attribute names the div's own id.
 List several old ids with spaces between them.
 
+A citation keeps the text around its id when the div is on another page:
+`[see @def-gap, part 2]` prints "see", then the link, then ", part 2".
+`[-@def-gap]` links the div's title without the word "Definition";
+a div with no title keeps the word.
+
 `a11y.lua` attaches `a11y.css` and `a11y.js` to HTML output.
 They fix the WCAG 2.1 AA failures that axe-core found on the lab's notes sites
 ([csci201#203](https://github.com/Morrison-Lab/csci201/issues/203)):

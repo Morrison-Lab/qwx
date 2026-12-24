@@ -9,7 +9,9 @@
 -- This filter runs before Quarto's own cross-reference filter. It indexes
 -- the ids that every rendered page of the site defines, following includes,
 -- and replaces a citation of an id that is not on the current page, but is
--- on another page, with a link such as "Definition: Predicate". Citations of
+-- on another page, with a link such as "Definition: Predicate". The text around
+-- the id stays around the link, as in `[see @def-foo, part 2]`, and
+-- `[-@def-foo]` leaves out the word "Definition". Citations of
 -- ids on the current page, and of bibliography keys, are left to Quarto.
 --
 -- The included definitions also link to each other as `[text](#def-foo)`,
@@ -459,6 +461,53 @@ function Pandoc(doc)
     end,
   })
 
+  -- "Definition: Title", or the title alone for `[-@id]`. An untitled div has
+  -- only its word to show, so it keeps it.
+  local function link_text(id, title, mode)
+    local word = PREFIXES[id:match("^(%a+)%-")] or "See"
+    if title == "" then
+      return pandoc.Inlines(word)
+    end
+    -- A title can hold markup, such as math in "$\sqrt{2}$ is irrational",
+    -- so read the label as Markdown rather than keep it as one string.
+    -- Reading it with its word first keeps a title such as "1. Base case"
+    -- from being read as a list.
+    local parsed = pandoc.read(word .. ": " .. title, "markdown").blocks[1]
+    if not parsed or parsed.t ~= "Para" then
+      return pandoc.Inlines(mode == "SuppressAuthor" and title or word .. ": " .. title)
+    end
+    local text = parsed.content
+    if mode == "SuppressAuthor" then
+      text:remove(1)
+      text:remove(1)
+    end
+    return text
+  end
+
+  -- `link` with the text that the writer put around the id. The text after it
+  -- needs brackets when it brings no space or punctuation of its own, as in
+  -- `@def-foo [part 2]`.
+  local function with_affixes(link, citation)
+    local out = pandoc.Inlines({})
+    if #citation.prefix > 0 then
+      out:extend(citation.prefix)
+      if not pandoc.utils.stringify(citation.prefix):match("[%(%[]$") then
+        out:insert(pandoc.Space())
+      end
+    end
+    out:insert(link)
+    local after = pandoc.utils.stringify(citation.suffix)
+    if after ~= "" and not after:match("^[%s%p]") then
+      out:insert(pandoc.Space())
+      out:insert(pandoc.Str("("))
+      out:extend(citation.suffix)
+      out:insert(pandoc.Str(")"))
+    else
+      out:extend(citation.suffix)
+    end
+    return out
+  end
+
   return doc:walk({
     Cite = function(cite)
       local away = {}
@@ -481,18 +530,9 @@ function Pandoc(doc)
         warn("cannot link " .. id .. ": the site that defines it has no site-url")
         return nil
       end
-      local label = PREFIXES[id:match("^(%a+)%-")] or "See"
-      if entry.title ~= "" then
-        label = label .. ": " .. entry.title
-      end
-      -- A title can hold markup, such as math in "$\sqrt{2}$ is irrational",
-      -- so read the label as Markdown rather than keep it as one string.
-      local inlines = { pandoc.Str(label) }
-      local parsed = pandoc.read(label, "markdown").blocks[1]
-      if parsed and parsed.content then
-        inlines = parsed.content
-      end
-      return pandoc.Link(inlines, href)
+      local citation = cite.citations[1]
+      local link = pandoc.Link(link_text(id, entry.title, citation.mode), href)
+      return with_affixes(link, citation)
     end,
 
     -- A link to `#id` that this page lacks, or to `page.qmd#id` where
