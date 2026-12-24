@@ -1,0 +1,9 @@
+---
+title: A page in a folder the filter does not read
+---
+
+::: {#def-gap}
+#### An id that another page also has
+
+A **gap** is defined on this page too.
+:::

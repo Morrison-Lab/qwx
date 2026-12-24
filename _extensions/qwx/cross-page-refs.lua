@@ -182,7 +182,8 @@ local function scan(file, page, found, seen, page_dir, site_root, aliases)
       end
       scan(target, page, found, seen, page_dir, site_root, aliases)
     end
-    local id = line:match("^%s*:::+%s*{#(%a+%-[%w%-_]+)")
+    -- A class or another attribute may come before the id.
+    local id = line:match("^%s*:::+%s*{[^}#\"]-#(%a+%-[%w%-_]+)")
     local title
     if id then
       for _, alias in ipairs(alias_list(line:match('aliases="([^"]*)"'))) do
@@ -201,7 +202,7 @@ local function scan(file, page, found, seen, page_dir, site_root, aliases)
         title = lines[j]:match("^#+%s+(.-)%s*$")
       end
     else
-      local text_, hid = line:match("^#+%s+(.-)%s*{#(sec%-[%w%-_]+)")
+      local text_, hid = line:match("^#+%s+(.-)%s*{[^}#\"]-#(sec%-[%w%-_]+)")
       if hid then
         id, title = hid, text_
       end

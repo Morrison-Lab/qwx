@@ -39,6 +39,8 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - A link to a page that no longer holds its id goes to the page that does: [moved](renamed.qmd#def-gap).
 - A link to an id that moved to this page stays on this page: [moved here](renamed.qmd#def-sprocket).
 - A link to a page that holds its id is left alone: [still there](other.qmd#def-widget).
+- A link into a folder follows the id too: [moved into a folder](other.qmd#def-class-first).
+- A link to a page in a folder that the filter does not read is left alone: [in another folder](extras/unscanned.qmd#def-gap).
 - A link to an id that no page defines is left alone: [unknown](other.qmd#def-nowhere).
 
 ::: {#def-sprocket aliases="def-old-sprocket"}
