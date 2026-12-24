@@ -1,0 +1,16 @@
+---
+title: A page in a folder
+filters:
+  - qwx
+---
+
+`tests/check.sh` asserts where these links go:
+
+- An id that left the page the link names: [moved up](../renamed.qmd#def-gap).
+- An id that the named page still holds: [still up](../other.qmd#def-widget).
+
+::: {.example-class data-note="a # and a }" #def-class-first}
+#### A div whose class and quoted note come before its id
+
+A **class-first** div is on this page.
+:::

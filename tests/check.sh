@@ -29,6 +29,15 @@ grep -q '>Title after a gap</a> (part 4)' "$html" || fail "the text after a cita
 grep -q 'Definition: Title after a gap</a>, part 5' "$html" || fail "text with its own comma was put in brackets"
 grep -q '(<a href="other.html#def-gap">Definition: Title after a gap</a>)' "$html" || fail "a space came between a bracket and its citation"
 grep -q 'minus sign or not: <a href="other.html#def-widget">Definition</a>' "$html" || fail "an untitled div lost its word"
+grep -q '<a href="other.html#def-gap">moved</a>' "$html" || fail "a link to a page that lost its id was not repointed"
+grep -q '<a href="#def-sprocket">moved here</a>' "$html" || fail "a link to an id that moved to this page left the page"
+# This project is not a website, so Quarto leaves an untouched link's .qmd address as it is.
+grep -q '<a href="other.qmd#def-widget">still there</a>' "$html" || fail "a link to the page that holds its id changed"
+grep -q '<a href="chapters/nested.html#def-class-first">moved into a folder</a>' "$html" || fail "an id after a class and a quoted value was not found, or its folder was lost"
+grep -q '<a href="extras/unscanned.qmd#def-gap">in another folder</a>' "$html" || fail "a link to a page in an unscanned folder was repointed"
+grep -q '<a href="../other.html#def-gap">moved up</a>' _site/chapters/nested.html || fail "a link from a folder to a page that lost its id was not repointed"
+grep -q '<a href="../other.qmd#def-widget">still up</a>' _site/chapters/nested.html || fail "a link from a folder to the page that holds its id changed"
+grep -q '<a href="other.qmd#def-nowhere">unknown</a>' "$html" || fail "a link to an id that no page defines changed"
 if grep -q 'def-old-gadget' "$html"; then fail "an alias on another page was left in a link or citation"; fi
 grep -q 'href="#def-sprocket" class="quarto-xref"' "$html" || fail "an alias on this page did not become a crossref"
 if grep -q '?@def-old-sprocket' "$html"; then fail "an alias on this page rendered as an unresolved crossref"; fi
