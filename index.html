@@ -60,8 +60,8 @@ div.csl-indent {
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="example_files/libs/quarto-contrib/qwx-a11y-0.8.1/a11y.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-a11y-0.8.1/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.8.2/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.8.2/a11y.css" rel="stylesheet">
 
 
 </head>
@@ -117,6 +117,12 @@ div.csl-indent {
 <li><p>Text that brings its own comma needs no brackets: <a href="other.html#def-gap">Definition: Title after a gap</a>, part 5.</p></li>
 <li><p>A bracket before a citation stays against it: (<a href="other.html#def-gap">Definition: Title after a gap</a>).</p></li>
 <li><p>An untitled div keeps its word, minus sign or not: <a href="other.html#def-widget">Definition</a>.</p></li>
+<li><p>A link to a page that no longer holds its id goes to the page that does: <a href="other.html#def-gap">moved</a>.</p></li>
+<li><p>A link to an id that moved to this page stays on this page: <a href="#def-sprocket">moved here</a>.</p></li>
+<li><p>A link to a page that holds its id is left alone: <a href="other.qmd#def-widget">still there</a>.</p></li>
+<li><p>A link into a folder follows the id too: <a href="chapters/nested.html#def-class-first">moved into a folder</a>.</p></li>
+<li><p>A link to a page in a folder that the filter does not read is left alone: <a href="extras/unscanned.qmd#def-gap">in another folder</a>.</p></li>
+<li><p>A link to an id that no page defines is left alone: <a href="other.qmd#def-nowhere">unknown</a>.</p></li>
 </ul>
 <div id="def-sprocket" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1</strong></span> &nbsp;</p>
