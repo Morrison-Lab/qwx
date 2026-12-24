@@ -85,6 +85,13 @@ $$
 $$ {#eq-example-doubling}
 
 $$
+0 = 0
+$$
+{#eq-not-a-label}
+
+A label on its own line, as in the display before this sentence, numbers nothing.
+
+$$
 x = x
 $$ {#eq-example-attributes alt="x equals x"}
 
@@ -114,13 +121,13 @@ x
 &= x
 && \text{(@thm-example-inner, @thm-example-outer, @rem-example-first)} \\
 &= x
-&& \text{(\textbf{by @thm-example-first}, {as @def-gap}, for $@eq-example-attributes$)}
+&& \text{(\textbf{by @thm-example-first}, {as @def-gap}, for $@eq-example-attributes$ and \(@def-gap\))}
 \end{aligned}
 $$ {#eq-example-last}
 
 Those steps are in $@eq-example-last$.
 
-A citation of an id that no page defines stays as written, $x \text{ (@thm-nowhere)}$, and so does a citation of a section: $x \text{ (@sec-far)}$.
+A citation of an id that no page defines stays as written, $x \text{ (@thm-nowhere)}$, and so does a citation of a section: $x \text{ (@sec-far)}$, or of a callout: $x \text{ (@nte-far)}$.
 
 Cases for the accessibility fixes (`tests/check-a11y.js` asserts them):
 

@@ -79,7 +79,8 @@ has '(@thm-nowhere)' "an unknown id in a formula was changed"
 grep -q 'cannot resolve @thm-nowhere' /tmp/qwx-render.log || fail "no warning for an unknown id in a formula"
 has '(@sec-far)' "a section cited in a formula was changed"
 has '\text{(}\href{#thm-example-inner}{\text{Theorem~3}}\text{, }\href{#thm-example-outer}{\text{Theorem~4}}\text{, }\href{#rem-example-first}{\text{Remark~1}}\text{)}' "nested theorems or a remark were not numbered in a formula"
-has '\text{(\textbf{by Theorem~1}, {as Definition: Title after a gap}, for $\href{#eq-example-attributes}{\text{Equation~2}}$)}' "a citation in bold text, a group or nested math was not handled"
+has '\text{(\textbf{by Theorem~1}, {as Definition: Title after a gap}, for $\href{#eq-example-attributes}{\text{Equation~2}}$ and \(\href{other.html#def-gap}{\text{Definition: Title after a gap}}\))}' "a citation in bold text, a group or nested math was not handled"
+has '(@nte-far)' "a callout cited in a formula was changed"
 has '\href{#eq-example-last}{\text{Equation~3}}' "an equation after one with attributes has the wrong number"
 if grep -qF 'qwx-math-targets' "$html"; then fail "the math targets were left in the page's metadata"; fi
 # Quarto's own numbers, which the formulas must repeat.

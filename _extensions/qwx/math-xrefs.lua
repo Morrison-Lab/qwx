@@ -78,7 +78,8 @@ end
 -- Commands besides `\text` whose argument TeX sets as text.
 local TEXT_COMMANDS = {
   textrm = true, textbf = true, textit = true, textsf = true, texttt = true,
-  textnormal = true, textup = true, mbox = true, tag = true, ["tag*"] = true,
+  textnormal = true, textup = true, mbox = true, hbox = true,
+  fbox = true, tag = true, ["tag*"] = true,
 }
 
 -- Rewrite each `@id` in a TeX string. `modes` holds what each open group sets:
@@ -87,7 +88,7 @@ local TEXT_COMMANDS = {
 -- text again, so the label is set in math mode, where `\href` works.
 local function rewrite(tex)
   local out, i, modes = {}, 1, { "math" }
-  -- The mode that a `$` inside text interrupted, by depth.
+  -- The mode that a `$` or `\(` inside text interrupted, by depth.
   local interrupted = {}
   while i <= #tex do
     local mode = modes[#modes]
@@ -97,7 +98,7 @@ local function rewrite(tex)
     if command and (name == "text" or TEXT_COMMANDS[name]) then
       step = command
       table.insert(modes, name == "text" and mode == "math" and "text" or "words")
-    elseif c == "\\" then
+    elseif c == "\\" and not tex:match("^[()]", i + 1) then
       -- An escaped brace, `\{`, opens no group.
       step = tex:sub(i, i + 1)
     elseif c == "{" then
@@ -105,7 +106,9 @@ local function rewrite(tex)
     elseif c == "}" then
       interrupted[#modes] = nil
       table.remove(modes)
-    elseif c == "$" then
+    elseif c == "$" or c == "\\" then
+      -- `$`, `\(` and `\)` switch between text and math.
+      step = c == "$" and c or tex:sub(i, i + 1)
       modes[#modes] = interrupted[#modes] or "math"
       interrupted[#modes] = mode ~= "math" and mode or nil
     end
@@ -149,7 +152,7 @@ return {
       for i, el in ipairs(inlines) do
         if el.t == "Math" and el.mathtype == "DisplayMath" then
           local label = inlines[i + 1]
-          if label and (label.t == "Space" or label.t == "SoftBreak") then
+          if label and label.t == "Space" then
             label = inlines[i + 2]
           end
           if label and label.t == "Str" then

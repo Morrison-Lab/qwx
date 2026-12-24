@@ -487,7 +487,7 @@ function Pandoc(doc)
   -- "Definition: Title", or the title alone for `[-@id]`. An untitled div has
   -- only its word to show, so it keeps it.
   local function link_text(id, title, mode)
-    local word = PREFIXES[id:match("^(%a+)%-")] or "See"
+    local word = PREFIXES[id:match("^(%a+)%-")]
     if title == "" then
       return pandoc.Inlines(word)
     end
@@ -555,8 +555,9 @@ function Pandoc(doc)
       end
       math.text = math.text:gsub("@(%a+%-[%w%-_]*%w)", function(id)
         id = aliases[id] or id
-        if not NOT_IN_MATH[id:match("^%a+")] and (index[id] or in_fallback(id))
-            and not on_this_page(id) then
+        local prefix = id:match("^%a+")
+        if PREFIXES[prefix] and not NOT_IN_MATH[prefix]
+            and (index[id] or in_fallback(id)) and not on_this_page(id) then
           local href, entry = resolve(id)
           if href then
             math_targets[id] = { label = math_label(id, entry.title), url = href }
