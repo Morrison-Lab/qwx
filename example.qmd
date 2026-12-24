@@ -29,6 +29,10 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - A div's title is found past a blank line: @def-gap.
 - A div's `aliases` attribute makes an old id cite the div, on another page (@def-old-gadget, [old gadget](#def-old-gadget)) and on this one (@def-old-sprocket, [old sprocket](#def-old-sprocket)).
 
+- The text around a citation stays around its link: [see @def-gap, part 2].
+- A minus sign leaves out the word before the title: [-@def-gap].
+- An untitled div keeps its word, minus sign or not: [-@def-widget].
+
 ::: {#def-sprocket aliases="def-old-sprocket"}
 
 A **sprocket** is a div on this page that an old id still names.
@@ -74,5 +78,7 @@ Cases for `apostrophes.lua` (`tests/check.sh` asserts them):
 [Apostrophe one](https://example.org/one)'s notes and [Apostrophe two](https://example.org/two)'s 'quoted' word.
 
 [Apostrophe three](https://example.org/three)'s students' work.
+
+[Apostrophe five](https://example.org/five)'s 'two words' and [Apostrophe six](https://example.org/six)'s '90s students' work.
 
 A quotation after a space, as in [Apostrophe four](https://example.org/four) 'quoted', keeps its marks.

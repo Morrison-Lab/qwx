@@ -9,7 +9,9 @@
 -- This filter runs before Quarto's own cross-reference filter. It indexes
 -- the ids that every rendered page of the site defines, following includes,
 -- and replaces a citation of an id that is not on the current page, but is
--- on another page, with a link such as "Definition: Predicate". Citations of
+-- on another page, with a link such as "Definition: Predicate". The text around
+-- the id stays around the link, as in `[see @def-foo, part 2]`, and
+-- `[-@def-foo]` leaves out the word "Definition". Citations of
 -- ids on the current page, and of bibliography keys, are left to Quarto.
 --
 -- The included definitions also link to each other as `[text](#def-foo)`,
@@ -459,6 +461,19 @@ function Pandoc(doc)
     end,
   })
 
+  -- "Definition: Title", or the title alone for `[-@id]`. An untitled div has
+  -- only its word to show, so it keeps it.
+  local function label_text(id, title, mode)
+    local word = PREFIXES[id:match("^(%a+)%-")] or "See"
+    if title == "" then
+      return word
+    end
+    if mode == "SuppressAuthor" then
+      return title
+    end
+    return word .. ": " .. title
+  end
+
   return doc:walk({
     Cite = function(cite)
       local away = {}
@@ -481,10 +496,8 @@ function Pandoc(doc)
         warn("cannot link " .. id .. ": the site that defines it has no site-url")
         return nil
       end
-      local label = PREFIXES[id:match("^(%a+)%-")] or "See"
-      if entry.title ~= "" then
-        label = label .. ": " .. entry.title
-      end
+      local citation = cite.citations[1]
+      local label = label_text(id, entry.title, citation.mode)
       -- A title can hold markup, such as math in "$\sqrt{2}$ is irrational",
       -- so read the label as Markdown rather than keep it as one string.
       local inlines = { pandoc.Str(label) }
@@ -492,7 +505,14 @@ function Pandoc(doc)
       if parsed and parsed.content then
         inlines = parsed.content
       end
-      return pandoc.Link(inlines, href)
+      local out = pandoc.Inlines({})
+      if #citation.prefix > 0 then
+        out:extend(citation.prefix)
+        out:insert(pandoc.Space())
+      end
+      out:insert(pandoc.Link(inlines, href))
+      out:extend(citation.suffix)
+      return out
     end,
 
     -- A link to `#id` that this page lacks, or to `page.qmd#id` where

@@ -29,18 +29,34 @@ function fail(message) {
   await page.waitForTimeout(500);
   if ((await plain.getAttribute("aria-expanded")) !== "true") fail("Enter did not open the plain callout");
 
-  // A header holding a link hands the button role to its toggle icon.
+  // A header holding a link hands the button role to its toggle icon, and still
+  // looks like any other folded header (Morrison-Lab/qwx#19). Compare with a
+  // folded header that Quarto's own rules style.
   const linked = headers.nth(1);
+  const look = (header) => header.evaluate((h) => {
+    const bar = getComputedStyle(h);
+    const arrow = getComputedStyle(h.querySelector(".callout-toggle"), "::before");
+    return [arrow.transform, bar.cursor, bar.paddingTop, bar.marginBottom, bar.alignItems, bar.borderBottomRightRadius].join("; ");
+  });
+  const expectedOpen = await look(plain);
+  await plain.click();
+  await page.waitForTimeout(500);
+  const expected = await look(plain);
+  if (expected.startsWith("none")) fail("the plain folded callout's arrow is not turned, so this case tests nothing");
+  const actual = await look(linked);
+  if (actual !== expected) fail("a folded callout with a link in its title looks different: " + actual + " instead of " + expected);
   if ((await linked.getAttribute("role")) !== null) fail("a header holding a link became a button");
   if ((await linked.getAttribute("aria-expanded")) !== null) fail("aria-expanded stayed on a header with no role");
   const toggle = linked.locator(".callout-btn-toggle");
   if ((await toggle.getAttribute("role")) !== "button") fail("toggle icon has no button role");
   const label = (await toggle.getAttribute("aria-label")) || "";
-  if (!label.includes("A callout whose title holds")) fail("toggle icon is not named after the title: " + label);
+  if (!label.startsWith("Toggle A callout whose title holds")) fail("toggle icon is not named after the title: " + label);
   await toggle.focus();
   await page.keyboard.press(" ");
   await page.waitForTimeout(500);
   if ((await toggle.getAttribute("aria-expanded")) !== "true") fail("Space did not open the linked callout");
+  const actualOpen = await look(linked);
+  if (actualOpen !== expectedOpen) fail("an open callout with a link in its title looks different: " + actualOpen + " instead of " + expectedOpen);
 
   // A click on the title text, outside the link, still toggles the callout,
   // even though an ancestor such as Quarto's <main tabindex="-1"> matches the
