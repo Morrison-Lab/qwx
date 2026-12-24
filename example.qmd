@@ -32,7 +32,8 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - The text around a citation stays around its link: [see @def-gap, part 2].
 - A minus sign leaves out the word before the title: [-@def-gap].
 - A title that looks like a list prints as text: [-@def-numbered].
-- Text in brackets after a citation is set off: @def-gap [part 3].
+- Text in brackets after a citation is set off: @def-gap [part 3], and with a minus sign, -@def-gap [part 4].
+- Text that brings its own comma needs no brackets: @def-gap [, part 5].
 - A bracket before a citation stays against it: [(@def-gap)].
 - An untitled div keeps its word, minus sign or not: [-@def-widget].
 
@@ -92,5 +93,7 @@ Cases for `apostrophes.lua` (`tests/check.sh` asserts them):
 
 [Apostrophe seven](https://example.org/seven)'s
 'broken' line, [Apostrophe eight](https://example.org/eight)'s ('bracketed') word, and [Apostrophe nine](https://example.org/nine)'s wait 'til the students' exam.
+
+[Apostrophe ten](https://example.org/ten)'s it's---'dashed' word and [Apostrophe eleven](https://example.org/eleven)'s '1' label.
 
 A quotation after a space, as in [Apostrophe four](https://example.org/four) 'quoted', keeps its marks.

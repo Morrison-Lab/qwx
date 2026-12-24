@@ -26,8 +26,8 @@ local MARKUP = {
 
 -- Words that drop their first letters, so the mark before them is an apostrophe.
 local CLIPPED = {
-  bout = true, cause = true, em = true, n = true, round = true,
-  til = true, tis = true, twas = true,
+  bout = true, cause = true, em = true, gainst = true, n = true, neath = true,
+  round = true, til = true, tis = true, twas = true, tween = true,
 }
 
 local SPACE = { Space = true, SoftBreak = true, LineBreak = true }
@@ -37,15 +37,16 @@ local SPACE = { Space = true, SoftBreak = true, LineBreak = true }
 -- is a year such as '90s or a clipped word such as 'til.
 local function opening_position(text, after_space)
   local first, last = text:find(APOSTROPHE, 1, true)
-  if not first then return nil end
-  local before = text:sub(1, first - 1)
-  local opens = (before == "" and after_space) or before:match("[%(%[]$")
-    or before:match("\u{2014}$") or before:match("\u{2013}$")
-  local rest = text:sub(last + 1)
-  if not opens or rest:match("^%d") or CLIPPED[(rest:match("^%a+") or ""):lower()] then
-    return nil
+  while first do
+    local before, rest = text:sub(1, first - 1), text:sub(last + 1)
+    local opens = (before == "" and after_space) or before:match("[%(%[]$")
+      or before:match("\u{2014}$") or before:match("\u{2013}$")
+    local year = rest:match("^%d%ds?$") or rest:match("^%d%ds?[^%w%.]")
+    local clipped = CLIPPED[(rest:match("^%a+") or ""):lower()]
+    if opens and not year and not clipped then return first, last end
+    first, last = text:find(APOSTROPHE, last + 1, true)
   end
-  return first, last
+  return nil
 end
 
 -- Reopen the real quotation inside a misread one: the last word that could

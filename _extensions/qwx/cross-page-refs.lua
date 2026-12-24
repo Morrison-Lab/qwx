@@ -484,8 +484,9 @@ function Pandoc(doc)
     return text
   end
 
-  -- `link` with the text that the writer put around the id. In
-  -- `@def-foo [part 2]` the text has no mark of its own to set it off.
+  -- `link` with the text that the writer put around the id. The text after it
+  -- needs brackets when it brings no space or punctuation of its own, as in
+  -- `@def-foo [part 2]`.
   local function with_affixes(link, citation)
     local out = pandoc.Inlines({})
     if #citation.prefix > 0 then
@@ -495,7 +496,8 @@ function Pandoc(doc)
       end
     end
     out:insert(link)
-    if #citation.suffix > 0 and citation.mode == "AuthorInText" then
+    local after = pandoc.utils.stringify(citation.suffix)
+    if after ~= "" and not after:match("^[%s%p]") then
       out:insert(pandoc.Space())
       out:insert(pandoc.Str("("))
       out:extend(citation.suffix)
