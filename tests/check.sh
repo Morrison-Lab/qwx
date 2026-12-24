@@ -77,8 +77,16 @@ has '\href{other.html#def-widget}{\text{Definition on another page}}\text{ and }
 has '\href{#eq-example-doubling}{\text{Equation~1}}' "an equation cited in a formula was not numbered"
 has '(@thm-nowhere)' "an unknown id in a formula was changed"
 grep -q 'cannot resolve @thm-nowhere' /tmp/qwx-render.log || fail "no warning for an unknown id in a formula"
-grep -q '<span>Theorem 2</span>\|Theorem 2' "$html" || fail "Quarto's own number for the second theorem is not 2"
-quarto render example.qmd --to latex > /dev/null 2>&1
+has '(@sec-far)' "a section cited in a formula was changed"
+has '\text{(}\href{#thm-example-inner}{\text{Theorem~3}}\text{, }\href{#thm-example-outer}{\text{Theorem~4}}\text{, }\href{#rem-example-first}{\text{Remark~1}}\text{)}' "nested theorems or a remark were not numbered in a formula"
+has '\text{(\textbf{by Theorem~1}, {as Definition: Title after a gap}, for $\href{#eq-example-attributes}{\text{Equation~2}}$)}' "a citation in bold text, a group or nested math was not handled"
+has '\href{#eq-example-last}{\text{Equation~3}}' "an equation after one with attributes has the wrong number"
+if grep -qF 'qwx-math-targets' "$html"; then fail "the math targets were left in the page's metadata"; fi
+# Quarto's own numbers, which the formulas must repeat.
+for numbered in 'Theorem 1 (Doubling adds' 'Theorem 2 (Doubling twice' 'Theorem 3 (The inner' 'Theorem 4 (A theorem that holds'; do
+  tr '\302\240' '  ' < "$html" | tr -s ' ' | grep -qF "$numbered" || fail "Quarto did not number: $numbered"
+done
+quarto render example.qmd --to latex > /tmp/qwx-latex.log 2>&1 || { cat /tmp/qwx-latex.log >&2; fail "example.qmd did not render to LaTeX"; }
 grep -rqF '\text{Theorem~\ref{thm-example-second}}' _site/ || fail "a theorem cited in a formula has no \\ref in LaTeX"
 
 # The same exclusion written as a flow list.

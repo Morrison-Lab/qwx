@@ -64,7 +64,8 @@ a div with no title keeps the word.
 which Quarto leaves as raw text ([qwx#26](https://github.com/Morrison-Lab/qwx/issues/26)).
 A citation of a div on this page prints as "Theorem 2".
 One on another page prints as "Definition: Trace", or as "Definition on another page" when the title is longer than 40 characters or holds a symbol.
-A figure, table or section cannot be cited in a formula: the filter leaves the text as written and warns.
+A figure, a table, a section, a callout, or an equation on another page cannot be cited in a formula: the filter leaves the text as written and warns.
+The numbers match Quarto's default ones, so a site that sets the `crossref` option `chapters`, or a title such as `thm-title`, should not use this filter.
 List `cross-page-refs.lua` before it.
 
 `a11y.lua` attaches `a11y.css` and `a11y.js` to HTML output.

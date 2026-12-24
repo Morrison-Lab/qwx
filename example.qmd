@@ -84,7 +84,43 @@ $$
 \end{aligned}
 $$ {#eq-example-doubling}
 
-A citation of an id that no page defines stays as written: $x \text{ (@thm-nowhere)}$.
+$$
+x = x
+$$ {#eq-example-attributes alt="x equals x"}
+
+::: {#rem-example-first .remark}
+
+A remark, which Quarto numbers apart from the theorems.
+
+:::
+
+::: {#thm-example-outer}
+
+## A theorem that holds another
+
+::: {#thm-example-inner}
+
+## The inner theorem has the lower number
+
+For every number $x$, $x = x$.
+
+:::
+
+:::
+
+$$
+\begin{aligned}
+x
+&= x
+&& \text{(@thm-example-inner, @thm-example-outer, @rem-example-first)} \\
+&= x
+&& \text{(\textbf{by @thm-example-first}, {as @def-gap}, for $@eq-example-attributes$)}
+\end{aligned}
+$$ {#eq-example-last}
+
+Those steps are in $@eq-example-last$.
+
+A citation of an id that no page defines stays as written, $x \text{ (@thm-nowhere)}$, and so does a citation of a section: $x \text{ (@sec-far)}$.
 
 Cases for the accessibility fixes (`tests/check-a11y.js` asserts them):
 

@@ -542,6 +542,9 @@ function Pandoc(doc)
     return word .. " on another page"
   end
 
+  -- `math-xrefs.lua` cites theorem-type divs only.
+  local NOT_IN_MATH = { sec = true, fig = true, tbl = true }
+
   -- What each id cited in a formula links to, for `math-xrefs.lua`.
   local math_targets = {}
 
@@ -552,7 +555,8 @@ function Pandoc(doc)
       end
       math.text = math.text:gsub("@(%a+%-[%w%-_]*%w)", function(id)
         id = aliases[id] or id
-        if (index[id] or in_fallback(id)) and not on_this_page(id) then
+        if not NOT_IN_MATH[id:match("^%a+")] and (index[id] or in_fallback(id))
+            and not on_this_page(id) then
           local href, entry = resolve(id)
           if href then
             math_targets[id] = { label = math_label(id, entry.title), url = href }

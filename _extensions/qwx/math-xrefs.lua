@@ -9,7 +9,10 @@
 -- An id on another page is linked too when a filter that runs before this one
 -- names its label and URL in the metadata: `cross-page-refs.lua` in
 -- `qwx-math-targets`, or a site's own filter in `page-xrefs-math`.
--- A citation that nothing resolves stays as written, with a warning.
+-- A citation that nothing resolves stays as written, with a warning:
+-- a figure, a table, a section, a callout, or an equation on another page.
+-- The numbers match Quarto's default ones, so a site that sets the `crossref`
+-- options `chapters` or a title such as `thm-title` should not use this filter.
 
 local LABELS = {
   thm = "Theorem",
@@ -24,9 +27,6 @@ local LABELS = {
   sol = "Solution",
   eq = "Equation",
 }
-
--- Prefixes that Quarto also numbers, but that this filter cannot count.
-local UNCOUNTED = { fig = true, tbl = true, sec = true, lst = true }
 
 local TARGET_KEYS = { "page-xrefs-math", "qwx-math-targets" }
 
@@ -49,59 +49,73 @@ local function note(id)
 end
 
 -- The TeX that stands for a citation of `id`, or nil when nothing resolves it.
-local function shown(id)
+-- `linked` is false where TeX is setting text, where `\href` does not work.
+local function shown(id, linked)
   local html = quarto.doc.is_format("html")
   local latex = quarto.doc.is_format("pdf") or quarto.doc.is_format("latex")
-  if local_labels[id] then
-    if latex then
-      return "\\text{" .. LABELS[prefix_of(id)] .. "~\\ref{" .. id .. "}}"
-    end
-    local text = "\\text{" .. local_labels[id] .. "}"
-    return html and "\\href{#" .. id .. "}{" .. text .. "}" or text
-  end
   local far = remote[id]
-  if not far then
+  local text = local_labels[id] or (far and far.label)
+  if not text then
     return nil
   end
-  local text = "\\text{" .. far.label .. "}"
+  if local_labels[id] and latex then
+    text = LABELS[prefix_of(id)] .. "~\\ref{" .. id .. "}"
+  end
+  if not linked then
+    return text
+  end
+  text = "\\text{" .. text .. "}"
   if html then
     -- Quarto turns "x.qmd#id" into "x.html#id" in a Link, but not in math.
-    return "\\href{" .. far.url:gsub("%.qmd#", ".html#") .. "}{" .. text .. "}"
-  elseif latex then
+    local url = local_labels[id] and "#" .. id or far.url:gsub("%.qmd#", ".html#")
+    return "\\href{" .. url .. "}{" .. text .. "}"
+  elseif latex and not local_labels[id] then
     return "\\href{" .. far.url:gsub("#", "\\#") .. "}{" .. text .. "}"
   end
   return text
 end
 
--- Rewrite each `@id` in a TeX string. Inside `\text{...}` the citation closes
--- the text, prints the label and opens the text again, so the label is set in
--- math mode, where `\href` works.
+-- Commands besides `\text` whose argument TeX sets as text.
+local TEXT_COMMANDS = {
+  textrm = true, textbf = true, textit = true, textsf = true, texttt = true,
+  textnormal = true, textup = true, mbox = true, tag = true, ["tag*"] = true,
+}
+
+-- Rewrite each `@id` in a TeX string. `modes` holds what each open group sets:
+-- "math", "text" for a `\text{...}` directly in math, or "words" for any other
+-- text. In "text" the citation closes the text, prints the label and opens the
+-- text again, so the label is set in math mode, where `\href` works.
 local function rewrite(tex)
-  local out, i, depth, in_text = {}, 1, 0, {}
+  local out, i, modes = {}, 1, { "math" }
+  -- The mode that a `$` inside text interrupted, by depth.
+  local interrupted = {}
   while i <= #tex do
+    local mode = modes[#modes]
     local c = tex:sub(i, i)
+    local command, name = tex:match("^(\\(%a+%*?)%s*{)", i)
     local step = c
-    if tex:sub(i, i + 5) == "\\text{" then
-      step = "\\text{"
-      depth = depth + 1
-      in_text[depth] = true
+    if command and (name == "text" or TEXT_COMMANDS[name]) then
+      step = command
+      table.insert(modes, name == "text" and mode == "math" and "text" or "words")
     elseif c == "\\" then
       -- An escaped brace, `\{`, opens no group.
       step = tex:sub(i, i + 1)
     elseif c == "{" then
-      depth = depth + 1
-      in_text[depth] = false
+      table.insert(modes, mode == "math" and "math" or "words")
     elseif c == "}" then
-      in_text[depth] = nil
-      depth = depth - 1
+      interrupted[#modes] = nil
+      table.remove(modes)
+    elseif c == "$" then
+      modes[#modes] = interrupted[#modes] or "math"
+      interrupted[#modes] = mode ~= "math" and mode or nil
     end
     local id = c == "@" and tex:match("^@(%a+%-[%w%-_]*%w)", i)
-    local label = id and shown(id)
+    local label = id and shown(id, mode ~= "words")
     if label then
-      table.insert(out, in_text[depth] and "}" .. label .. "\\text{" or label)
+      table.insert(out, mode == "text" and "}" .. label .. "\\text{" or label)
       i = i + 1 + #id
     else
-      if id and (LABELS[prefix_of(id)] or UNCOUNTED[prefix_of(id)]) then
+      if id then
         quarto.log.warning("math-xrefs: cannot resolve @" .. id
           .. " in a formula; cite it in the prose beside the formula instead")
       end
@@ -131,7 +145,21 @@ return {
     end,
     Theorem = function(el) note(el.identifier) end,
     Proof = function(el) note(el.identifier) end,
-    Str = function(el) note(el.text:match("^{#(eq%-[%w%-_]*%w)}$")) end,
+    Inlines = function(inlines)
+      for i, el in ipairs(inlines) do
+        if el.t == "Math" and el.mathtype == "DisplayMath" then
+          local label = inlines[i + 1]
+          if label and (label.t == "Space" or label.t == "SoftBreak") then
+            label = inlines[i + 2]
+          end
+          if label and label.t == "Str" then
+            -- With attributes, as in `{#eq-foo alt="..."}`, the brace that
+            -- closes the label is in a later element.
+            note(label.text:match("^{#(eq%-[%w%-_]*%w)"))
+          end
+        end
+      end
+    end,
   },
   -- Pass 2: rewrite the citations.
   {
