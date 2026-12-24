@@ -52,7 +52,7 @@ div.csl-entry a {
 /* Quarto rounds a folded header's lower corner through its `collapsed` class,
  * which Bootstrap now sets and clears on the toggle icon instead. */
 .callout > .callout-header:has(> .callout-btn-toggle[aria-expanded="false"]) {
-  border-bottom-right-radius: calc(0.375rem - 1px);
+  border-bottom-right-radius: calc(var(--bs-border-radius, 0.375rem) - 1px);
 }
 
 .callout > .callout-header.collapsed:has(> .callout-btn-toggle[aria-expanded="true"]) {
