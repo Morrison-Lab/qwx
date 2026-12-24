@@ -60,8 +60,8 @@ div.csl-indent {
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="example_files/libs/quarto-contrib/qwx-a11y-0.8.0/a11y.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-a11y-0.8.0/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.8.1/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.8.1/a11y.css" rel="stylesheet">
 
 
 </head>
@@ -103,13 +103,20 @@ div.csl-indent {
 </ul>
 <p>Cases for each cross-page rule (<code>tests/check.sh</code> asserts them):</p>
 <ul>
-<li>A page that names its <code>output-file</code> is linked by that name: <a href="custom-name.html#def-renamed">Definition</a>.</li>
-<li>A link to an id on a page the project excludes stays as written: <a href="#def-hidden">hidden</a>.</li>
-<li>A link to an id that only a fenced example defines stays as written: <a href="#def-ghost">ghost</a>.</li>
-<li>A bibliography key that is also an id on another page stays a citation: <span class="citation" data-cites="lee-2020">(<a href="#ref-lee-2020" role="doc-biblioref">Lee 2020</a>)</span>.</li>
-<li>An <code>output-file</code> under <code>docx:</code> does not rename the HTML page: <a href="otherformat.html#def-otherformat">Definition</a>.</li>
-<li>A div’s title is found past a blank line: <a href="other.html#def-gap">Definition: Title after a gap</a>.</li>
-<li>A div’s <code>aliases</code> attribute makes an old id cite the div, on another page (<a href="other.html#def-gadget">Definition</a>, <a href="other.html#def-gadget">old gadget</a>) and on this one (<a href="#def-sprocket" class="quarto-xref">Definition&nbsp;1</a>, <a href="#def-sprocket">old sprocket</a>).</li>
+<li><p>A page that names its <code>output-file</code> is linked by that name: <a href="custom-name.html#def-renamed">Definition</a>.</p></li>
+<li><p>A link to an id on a page the project excludes stays as written: <a href="#def-hidden">hidden</a>.</p></li>
+<li><p>A link to an id that only a fenced example defines stays as written: <a href="#def-ghost">ghost</a>.</p></li>
+<li><p>A bibliography key that is also an id on another page stays a citation: <span class="citation" data-cites="lee-2020">(<a href="#ref-lee-2020" role="doc-biblioref">Lee 2020</a>)</span>.</p></li>
+<li><p>An <code>output-file</code> under <code>docx:</code> does not rename the HTML page: <a href="otherformat.html#def-otherformat">Definition</a>.</p></li>
+<li><p>A div’s title is found past a blank line: <a href="other.html#def-gap">Definition: Title after a gap</a>.</p></li>
+<li><p>A div’s <code>aliases</code> attribute makes an old id cite the div, on another page (<a href="other.html#def-gadget">Definition</a>, <a href="other.html#def-gadget">old gadget</a>) and on this one (<a href="#def-sprocket" class="quarto-xref">Definition&nbsp;1</a>, <a href="#def-sprocket">old sprocket</a>).</p></li>
+<li><p>The text around a citation stays around its link: see <a href="other.html#def-gap">Definition: Title after a gap</a>, part 2.</p></li>
+<li><p>A minus sign leaves out the word before the title: <a href="other.html#def-gap">Title after a gap</a>.</p></li>
+<li><p>A title that looks like a list prints as text: <a href="other.html#def-numbered">1. A title like a list</a>.</p></li>
+<li><p>Text in brackets after a citation is set off: <a href="other.html#def-gap">Definition: Title after a gap</a> (part 3), and with a minus sign, <a href="other.html#def-gap">Title after a gap</a> (part 4).</p></li>
+<li><p>Text that brings its own comma needs no brackets: <a href="other.html#def-gap">Definition: Title after a gap</a>, part 5.</p></li>
+<li><p>A bracket before a citation stays against it: (<a href="other.html#def-gap">Definition: Title after a gap</a>).</p></li>
+<li><p>An untitled div keeps its word, minus sign or not: <a href="other.html#def-widget">Definition</a>.</p></li>
 </ul>
 <div id="def-sprocket" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1</strong></span> &nbsp;</p>
@@ -149,6 +156,22 @@ div.csl-indent {
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>An open callout whose title holds <a href="other.qmd">a link</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>It folds like the callout before it.</p>
+</div>
+</div>
+</div>
 <p>A link in running text, such as <a href="other.qmd">the other page</a>, is underlined.</p>
 <p>Cases for <code>watch-callouts.lua</code> (<code>tests/check.sh</code> asserts them):</p>
 <div id="watch-example-lecture" class="watch-anchor">
@@ -172,8 +195,11 @@ div.csl-indent {
 </div>
 </div>
 <p>Cases for <code>apostrophes.lua</code> (<code>tests/check.sh</code> asserts them):</p>
-<p><a href="https://example.org/one">Apostrophe one</a>’s notes and <a href="https://example.org/two">Apostrophe two</a>’s ’quoted’ word.</p>
+<p><a href="https://example.org/one">Apostrophe one</a>’s notes and <a href="https://example.org/two">Apostrophe two</a>’s ‘quoted’ word.</p>
 <p><a href="https://example.org/three">Apostrophe three</a>’s students’ work.</p>
+<p><a href="https://example.org/five">Apostrophe five</a>’s ‘two words’ and <a href="https://example.org/six">Apostrophe six</a>’s ’90s students’ work.</p>
+<p><a href="https://example.org/seven">Apostrophe seven</a>’s ‘broken’ line, <a href="https://example.org/eight">Apostrophe eight</a>’s (‘bracketed’) word, and <a href="https://example.org/nine">Apostrophe nine</a>’s wait ’til the students’ exam.</p>
+<p><a href="https://example.org/ten">Apostrophe ten</a>’s it’s—‘dashed’ word and <a href="https://example.org/eleven">Apostrophe eleven</a>’s ‘1’ label.</p>
 <p>A quotation after a space, as in <a href="https://example.org/four">Apostrophe four</a> ‘quoted’, keeps its marks.</p>
 
 
