@@ -31,3 +31,11 @@ This div sits in a code block.
 
 :::
 ````
+
+::: {#def-gap}
+
+## Title after a gap
+
+A **gap** is a blank line between a div's opening fence and its title.
+
+:::
