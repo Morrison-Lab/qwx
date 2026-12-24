@@ -14,6 +14,7 @@ This page renders with the `qwx` extension's filters.
 - `cross-site-xrefs.lua` turns `@mcs:def-function` into a link to the page of the Math for Computer Science notes that defines it: @mcs:def-function.
 - An id that moved from the named site to one of its `fallback-sites` links to the site that holds it now, with a warning: @mcs:def-antisymmetric.
 - `cross-page-refs.lua` links an id defined on another page of this site: @def-widget is defined on [the other page](other.qmd).
+- `math-xrefs.lua` numbers and links an id cited in a formula, as in the derivation after the cross-page cases.
 - `a11y.lua` attaches `a11y.css` and `a11y.js`, which fix the accessibility failures in the last list.
 - `label-first.lua` is not listed in `_extension.yml`; a site lists it by path for PDF output, and it has no example here.
 - `breakable-code-figures.lua` is listed by path for PDF output too, and `tests/check-code-figures.py` holds its cases.
@@ -48,6 +49,87 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 A **sprocket** is a div on this page that an old id still names.
 
 :::
+
+Cases for `math-xrefs.lua` (`tests/check.sh` asserts them):
+
+::: {#thm-example-first}
+
+## Doubling adds a number to itself
+
+For every number $x$, $2x = x + x$.
+
+:::
+
+::: {#thm-example-second}
+
+## Doubling twice multiplies by four
+
+For every number $x$, $2(2x) = 4x$.
+
+:::
+
+$$
+\begin{aligned}
+4x
+&= 2(2x)
+&& \text{(@thm-example-second)} \\
+&= 2x + 2x
+&& \text{(by @thm-example-first, with } 2x \text{ for } x \text{)} \\
+&= 2x + 2x
+&& \left\{ \text{(@def-gap)} \right. \\
+&= 2x + 2x
+&& \text{(@def-widget and @def-old-sprocket)} \\
+&= 4x
+&& \text{(@eq-example-doubling)}
+\end{aligned}
+$$ {#eq-example-doubling}
+
+$$
+0 = 0
+$$
+{#eq-not-a-label}
+
+A label on its own line, as in the display before this sentence, numbers nothing.
+
+$$
+x = x
+$$ {#eq-example-attributes alt="x equals x"}
+
+::: {#rem-example-first .remark}
+
+A remark, which Quarto numbers apart from the theorems.
+
+:::
+
+::: {#thm-example-outer}
+
+## A theorem that holds another
+
+::: {#thm-example-inner}
+
+## The inner theorem has the lower number
+
+For every number $x$, $x = x$.
+
+:::
+
+:::
+
+$$
+\begin{aligned}
+x
+&= x
+&& \text{(@thm-example-inner, @thm-example-outer, @rem-example-first)} \\
+&= x
+&& \text{(\textbf{by @thm-example-first}, {as @def-gap}, for $@eq-example-attributes$ and \(@def-gap\))}
+\end{aligned}
+$$ {#eq-example-last}
+
+Those steps are in $@eq-example-last$.
+
+A citation of an id that no page defines stays as written, $x \text{ (@thm-nowhere)}$, and so does a citation of a section: $x \text{ (@sec-far)}$, or of a callout: $x \text{ (@nte-far)}$.
+
+A citation of that callout in a sentence, @nte-far, is a link.
 
 Cases for the accessibility fixes (`tests/check-a11y.js` asserts them):
 

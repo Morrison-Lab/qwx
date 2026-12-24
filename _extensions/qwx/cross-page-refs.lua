@@ -485,7 +485,8 @@ function Pandoc(doc)
   })
 
   -- "Definition: Title", or the title alone for `[-@id]`. An untitled div has
-  -- only its word to show, so it keeps it.
+  -- only its word to show, so it keeps it. An id with another prefix, such as
+  -- a callout's `nte-`, has no word, so its link says "See".
   local function link_text(id, title, mode)
     local word = PREFIXES[id:match("^(%a+)%-")] or "See"
     if title == "" then
@@ -531,7 +532,43 @@ function Pandoc(doc)
     return out
   end
 
-  return doc:walk({
+  -- The label a formula shows for an id on another page. A reason beside a
+  -- derivation step has little room, and TeX gives a meaning to most symbols,
+  -- so a long title, or one that holds a symbol, is left out.
+  local function math_label(id, title)
+    local word = PREFIXES[id:match("^(%a+)%-")] or "See"
+    if title ~= "" and #title <= 40 and title:match("^[%w%s%-,']+$") then
+      return word .. ": " .. title
+    end
+    return word .. " on another page"
+  end
+
+  -- `math-xrefs.lua` cites theorem-type divs only.
+  local NOT_IN_MATH = { sec = true, fig = true, tbl = true }
+
+  -- What each id cited in a formula links to, for `math-xrefs.lua`.
+  local math_targets = {}
+
+  doc = doc:walk({
+    Math = function(math)
+      if not math.text:find("@", 1, true) then
+        return nil
+      end
+      math.text = math.text:gsub("@(%a+%-[%w%-_]*%w)", function(id)
+        id = aliases[id] or id
+        local prefix = id:match("^%a+")
+        if PREFIXES[prefix] and not NOT_IN_MATH[prefix]
+            and (index[id] or in_fallback(id)) and not on_this_page(id) then
+          local href, entry = resolve(id)
+          if href then
+            math_targets[id] = { label = math_label(id, entry.title), url = href }
+          end
+        end
+        return "@" .. id
+      end)
+      return math
+    end,
+
     Cite = function(cite)
       local away = {}
       for _, c in ipairs(cite.citations) do
@@ -612,4 +649,8 @@ function Pandoc(doc)
       return link
     end,
   })
+  if next(math_targets) then
+    doc.meta["qwx-math-targets"] = math_targets
+  end
+  return doc
 end

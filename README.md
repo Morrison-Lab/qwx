@@ -4,7 +4,7 @@ qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
 that will hold what the lab's notes sites share:
 the Lua filters, and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `a11y.lua`, `fit-equations.lua`, `apostrophes.lua`, `label-first.lua`, `breakable-code-figures.lua` and `watch-callouts.lua`.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `apostrophes.lua`, `label-first.lua`, `breakable-code-figures.lua` and `watch-callouts.lua`.
 The Racket engine lives in the qwt template instead, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
@@ -34,7 +34,7 @@ filters:
   - qwx
 ```
 
-That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `a11y.lua`, `fit-equations.lua` and `apostrophes.lua`.
+That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua` and `apostrophes.lua`.
 A site that lists the filters by path instead adds `_extensions/Morrison-Lab/qwx/a11y.lua`.
 
 A div holds only one id, so `cross-page-refs.lua` lets a div name the old ids it still answers to
@@ -59,6 +59,14 @@ A citation keeps the text around its id when the div is on another page:
 `[see @def-gap, part 2]` prints "see", then the link, then ", part 2".
 `[-@def-gap]` links the div's title without the word "Definition";
 a div with no title keeps the word.
+
+`math-xrefs.lua` numbers and links a citation inside a formula, such as the reason `\text{(@thm-spectral)}` beside a derivation step,
+which Quarto leaves as raw text ([qwx#26](https://github.com/Morrison-Lab/qwx/issues/26)).
+A citation of a div on this page prints as "Theorem 2".
+One on another page prints as "Definition: Trace", or as "Definition on another page" when the title is longer than 40 characters or holds a symbol.
+A figure, a table, a section, a callout, or an equation on another page cannot be cited in a formula: the filter leaves the text as written and warns.
+The numbers match Quarto's default ones, so a site that sets the `crossref` option `chapters`, or a title such as `thm-title`, should not use this filter.
+List `cross-page-refs.lua` before it.
 
 `a11y.lua` attaches `a11y.css` and `a11y.js` to HTML output.
 They fix the WCAG 2.1 AA failures that axe-core found on the lab's notes sites
@@ -129,6 +137,7 @@ format:
 │       ├── _extension.yml    # Extension metadata
 │       ├── cross-site-xrefs.lua  # @mcs:id links to other notes sites
 │       ├── cross-page-refs.lua   # @id links across pages of one site
+│       ├── math-xrefs.lua       # @id inside a formula
 │       ├── a11y.lua              # attaches a11y.css and a11y.js (HTML)
 │       ├── fit-equations.lua     # wide display equations (PDF)
 │       ├── apostrophes.lua       # apostrophes after links and other markup
@@ -165,6 +174,7 @@ format:
 ## Examples
 
 `example.qmd`, `other.qmd`, `renamed.qmd`, `otherformat.qmd` and `excluded.qmd` exercise `cross-site-xrefs.lua` and `cross-page-refs.lua`, and `tests/check.sh` asserts the cross-page cases and the cross-site link to an id that moved to a `fallback-sites` site.
+The formulas after them exercise `math-xrefs.lua`, which `tests/check.sh` asserts in HTML and in LaTeX.
 The accessibility cases at the end of `example.qmd` are asserted by `tests/check-a11y.js`, which `tests/check.sh` runs and which needs Node and Playwright.
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
 `breakable-code-figures.lua` acts only on PDF output too:

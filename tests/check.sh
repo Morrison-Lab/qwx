@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Run tests/check-code-figures.py and tests/check-fit-equations.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it.
+# Run tests/check-code-figures.py and tests/check-fit-equations.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it,
+# and what math-xrefs.lua did to its formulas in HTML and in LaTeX.
 # The a11y half runs tests/check-a11y.js, which needs Node and Playwright.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,7 +12,7 @@ trap 'cp /tmp/qwx-quarto.yml.bak _quarto.yml' EXIT
 python3 tests/check-code-figures.py || fail "breakable code figures (tests/check-code-figures.py)"
 python3 tests/check-fit-equations.py || fail "wide equations (tests/check-fit-equations.py)"
 
-quarto render --to html > /dev/null
+quarto render --to html > /dev/null 2> /tmp/qwx-render.log || { cat /tmp/qwx-render.log >&2; fail "the example site did not render"; }
 grep -q 'href="custom-name.html#def-renamed"' "$html" || fail "renamed page not linked by its output-file"
 grep -q 'href="otherformat.html#def-otherformat"' "$html" || fail "a docx output-file renamed the HTML link"
 grep -q 'href="#def-hidden"' "$html" || fail "link to an excluded page was rewritten"
@@ -66,6 +67,29 @@ grep -q 'Apostrophe ten</a>’s it’s—‘dashed’ word' "$html" || fail "a q
 grep -q 'Apostrophe eleven</a>’s ‘1’ label' "$html" || fail "a quoted number lost its opening mark"
 grep -q 'wait ’til the students’ exam' "$html" || fail "a clipped word's apostrophe became an opening quote"
 grep -q 'Apostrophe four</a> ‘quoted’' "$html" || fail "a quotation after a link lost its marks"
+
+# math-xrefs.lua: a citation inside a formula becomes a numbered link.
+has() { grep -qF -- "$1" "$html" || fail "$2"; }
+has '\text{(}\href{#thm-example-second}{\text{Theorem~2}}\text{)}' "a theorem cited in a formula was not numbered and linked"
+has '\text{(by }\href{#thm-example-first}{\text{Theorem~1}}\text{, with }' "the text around a citation in a formula was lost"
+has '\left\{ \text{(}\href{other.html#def-gap}{\text{Definition: Title after a gap}}\text{)} \right.' "an id on another page, or an escaped brace, was not handled in a formula"
+has '\href{other.html#def-widget}{\text{Definition on another page}}\text{ and }\href{#def-sprocket}{\text{Definition~1}}' "an untitled div or an alias was not linked in a formula"
+has '\href{#eq-example-doubling}{\text{Equation~1}}' "an equation cited in a formula was not numbered"
+has '(@thm-nowhere)' "an unknown id in a formula was changed"
+grep -q 'cannot resolve @thm-nowhere' /tmp/qwx-render.log || fail "no warning for an unknown id in a formula"
+has '(@sec-far)' "a section cited in a formula was changed"
+has '\text{(}\href{#thm-example-inner}{\text{Theorem~3}}\text{, }\href{#thm-example-outer}{\text{Theorem~4}}\text{, }\href{#rem-example-first}{\text{Remark~1}}\text{)}' "nested theorems or a remark were not numbered in a formula"
+has '\text{(\textbf{by Theorem~1}, {as Definition: Title after a gap}, for $\href{#eq-example-attributes}{\text{Equation~2}}$ and \(\href{other.html#def-gap}{\text{Definition: Title after a gap}}\))}' "a citation in bold text, a group or nested math was not handled"
+has '(@nte-far)' "a callout cited in a formula was changed"
+grep -q 'in a sentence, <a href="other.html#nte-far"[^>]*>See</a>, is a link' "$html" || fail "a callout cited in a sentence was not linked"
+has '\href{#eq-example-last}{\text{Equation~3}}' "an equation after one with attributes has the wrong number"
+if grep -qF 'qwx-math-targets' "$html"; then fail "the math targets were left in the page's metadata"; fi
+# Quarto's own numbers, which the formulas must repeat.
+for numbered in 'Theorem 1 (Doubling adds' 'Theorem 2 (Doubling twice' 'Theorem 3 (The inner' 'Theorem 4 (A theorem that holds'; do
+  tr '\302\240' '  ' < "$html" | tr -s ' ' | grep -qF "$numbered" || fail "Quarto did not number: $numbered"
+done
+quarto render example.qmd --to latex > /tmp/qwx-latex.log 2>&1 || { cat /tmp/qwx-latex.log >&2; fail "example.qmd did not render to LaTeX"; }
+grep -rqF '\text{Theorem~\ref{thm-example-second}}' _site/ || fail "a theorem cited in a formula has no \\ref in LaTeX"
 
 # The same exclusion written as a flow list.
 cat > _quarto.yml <<'YML'
