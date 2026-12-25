@@ -60,8 +60,10 @@ div.csl-indent {
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="example_files/libs/quarto-contrib/qwx-a11y-0.9.0/a11y.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-a11y-0.9.0/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.10.0/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.10.0/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-collapse-all-0.10.0/collapse-all.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -127,6 +129,7 @@ window.Quarto = {
 <li><code>cross-page-refs.lua</code> links an id defined on another page of this site: <a href="other.html#def-widget">Definition</a> is defined on <a href="other.qmd">the other page</a>.</li>
 <li><code>math-xrefs.lua</code> numbers and links an id cited in a formula, as in the derivation after the cross-page cases.</li>
 <li><code>a11y.lua</code> attaches <code>a11y.css</code> and <code>a11y.js</code>, which fix the accessibility failures in the last list.</li>
+<li><code>collapse-all.lua</code> attaches <code>collapse-all.css</code> and <code>collapse-all.js</code>, which add the floating button that folds or opens every box on this page.</li>
 <li><code>label-first.lua</code> is not listed in <code>_extension.yml</code>; a site lists it by path for PDF output, and it has no example here.</li>
 <li><code>breakable-code-figures.lua</code> is listed by path for PDF output too, and <code>tests/check-code-figures.py</code> holds its cases.</li>
 <li><code>watch-callouts.lua</code> is not listed in <code>_extension.yml</code> either, because a site must run it before coatless-quarto/custom-callout; this page lists it by path, and the Watch box at the end shows it.</li>
@@ -259,6 +262,8 @@ x
 </div>
 </div>
 <p>A link in running text, such as <a href="other.qmd">the other page</a>, is underlined.</p>
+<p>A <code>&lt;details&gt;</code> block, such as folded code, folds with the callouts (<code>tests/check-collapse-all.js</code> asserts the button):</p>
+<details><summary>A details block</summary><p>Its hidden text.</p></details>
 <p>Cases for <code>watch-callouts.lua</code> (<code>tests/check.sh</code> asserts them):</p>
 <div id="watch-example-lecture" class="watch-anchor">
 <div class="videos" data-collapse="false">
