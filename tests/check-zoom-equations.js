@@ -111,6 +111,24 @@ async function serveLocalMathJax(page) {
     if ((await link.count()) === 0) fail("the example has no link inside an equation");
     await link.click();
     if (await dialog.isVisible()) fail("a link inside an equation opened the view" + where);
+
+    // The same link, followed from inside the view, closes it and goes there.
+    const inPage = page.locator('main mjx-container[display="true"] a[data-mjx-href^="#"]').first();
+    const href = await inPage.getAttribute("data-mjx-href");
+    for (const how of ["click", "Enter"]) {
+      await page.evaluate(() => history.replaceState(null, "", location.pathname));
+      await buttons.first().focus();
+      await page.keyboard.press("Enter");
+      const copy = page.locator('.qwx-zoom-stage a[data-mjx-href="' + href + '"]').first();
+      if (how === "click") await copy.click();
+      else {
+        await copy.focus();
+        await page.keyboard.press("Enter");
+      }
+      if (await dialog.isVisible()) fail("following a link by " + how + " left the view open" + where);
+      await page.waitForFunction((hash) => location.hash === hash, href, { timeout: 2000 })
+        .catch(() => fail("a link in the view did not go to " + href + " by " + how + where));
+    }
     await page.close();
   }
   await browser.close();

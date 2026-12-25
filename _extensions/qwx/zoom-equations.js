@@ -115,9 +115,14 @@
       el.removeAttribute("data-sre-highlight-1");
       el.classList.remove("mjx-selected");
     });
-    // MathJax 4 follows its links with its own handlers, which a copy lacks.
+    // MathJax 4 follows its links with its own handlers, which a copy lacks, so
+    // give each link in the copy an address. Only a web or file address: an
+    // equation's author could otherwise name a script.
     copy.querySelectorAll("a[data-mjx-href]").forEach(function (link) {
-      link.setAttribute("href", link.getAttribute("data-mjx-href"));
+      var url = new URL(link.getAttribute("data-mjx-href"), location.href);
+      if (url.protocol === "https:" || url.protocol === "http:" || url.protocol === "file:") {
+        link.setAttribute("href", url.href);
+      }
     });
     stage.textContent = "";
     stage.style.zoom = 1;
