@@ -91,6 +91,16 @@ async function serveLocalMathJax(page) {
       const drawn = await page.locator(".qwx-zoom-stage").boundingBox();
       if (!drawn || drawn.height < 20) fail("the " + renderer + " view is blank after typesetting again" + where);
       await page.keyboard.press("Escape");
+      // A click on a symbol leaves none of MathJax's marks in the view.
+      // Closing returns focus to the button, which then shows over the corner.
+      await page.evaluate(() => document.activeElement.blur());
+      const symbol = renderer === "SVG" ? 'svg [data-mml-node="mi"], svg [data-mml-node="mn"]' : "mjx-mi, mjx-mn";
+      await equations.first().locator(symbol).first().click({ force: true });
+      if (!(await dialog.isVisible())) fail("a click did not open the " + renderer + " view" + where);
+      if (await page.locator(".qwx-zoom-stage [data-sre-highlighter-added], .qwx-zoom-stage .mjx-selected").count()) {
+        fail("the " + renderer + " view copied MathJax's mark" + where);
+      }
+      await page.keyboard.press("Escape");
     }
     await page.evaluate(() => localStorage.clear());
     await page.reload();

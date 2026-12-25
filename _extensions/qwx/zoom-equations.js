@@ -107,6 +107,10 @@
       if (child.tagName.indexOf("MJX-") !== 0 || child.tagName === "MJX-MATH") return;
       if (child.querySelector("svg") || child.getAttribute("role") === "tree") child.remove();
     });
+    // With the SVG renderer the mark is a shape, which paints black in a copy.
+    copy.querySelectorAll("[data-sre-highlighter-added]").forEach(function (el) {
+      el.remove();
+    });
     copy.querySelectorAll("[data-sre-highlight-1], .mjx-selected").forEach(function (el) {
       el.removeAttribute("data-sre-highlight-1");
       el.classList.remove("mjx-selected");
