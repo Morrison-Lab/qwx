@@ -20,6 +20,7 @@ grep -q 'href="#def-ghost"' "$html" || fail "link to an id in a code fence was r
 if grep -q 'href="other.html#lee-2020"' "$html"; then fail "bibliography key became a cross-page link"; fi
 grep -q 'Lee' "$html" || fail "bibliography citation did not render"
 grep -q 'dsc/chapters/relation-properties.html#def-antisymmetric"' "$html" || fail "an id that moved to a fallback site was not followed"
+grep -q 'itds/entropy.html#def-bit"' "$html" || fail "an id that only itds holds was not found there"
 grep -q 'href="other.html#def-gadget"' "$html" || fail "an alias on another page was not linked to its div"
 grep -q '>Definition: Title after a gap</a>' "$html" || fail "a title after a blank line was not found"
 grep -q 'see <a href="other.html#def-gap">Definition: Title after a gap</a>, part 2' "$html" || fail "a citation lost the text around its id"

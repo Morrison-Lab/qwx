@@ -13,6 +13,7 @@ This page renders with the `qwx` extension's filters.
 
 - `cross-site-xrefs.lua` turns `@mcs:def-function` into a link to the page of the Math for Computer Science notes that defines it: @mcs:def-function.
 - An id that moved from the named site to one of its `fallback-sites` links to the site that holds it now, with a warning: @mcs:def-antisymmetric.
+- The same holds for an id that only the Information Theory for Data Science notes (`itds`) define: @mcs:def-bit.
 - `cross-page-refs.lua` links an id defined on another page of this site: @def-widget is defined on [the other page](other.qmd).
 - `math-xrefs.lua` numbers and links an id cited in a formula, as in the derivation after the cross-page cases.
 - `a11y.lua` attaches `a11y.css` and `a11y.js`, which fix the accessibility failures in the last list.
