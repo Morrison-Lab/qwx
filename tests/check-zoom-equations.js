@@ -77,6 +77,28 @@ async function serveLocalMathJax(page) {
     await page.getByRole("button", { name: "Close" }).click();
     if (await dialog.isVisible()) fail("the close button did not close the view" + where);
 
+    // A double-click leaves the view open.
+    await page.evaluate(() => document.activeElement.blur());
+    await equation.locator("mjx-mi, mjx-mn").first().dblclick();
+    if (!(await dialog.isVisible())) fail("a double-click did not leave the view open" + where);
+    // The second click can also land on the Close button.
+    await page.getByRole("button", { name: "Close" }).dispatchEvent("click", { detail: 2 });
+    if (!(await dialog.isVisible())) fail("the second click of a double-click closed the view" + where);
+    await page.keyboard.press("Escape");
+
+    // A copy of the button, as a hover preview makes, works too.
+    await page.evaluate(() => {
+      const preview = document.createElement("div");
+      preview.id = "preview-copy";
+      preview.innerHTML = document.querySelector(".qwx-zoom-host").innerHTML;
+      document.body.prepend(preview);
+    });
+    await page.locator("#preview-copy .qwx-zoom-open").focus();
+    await page.keyboard.press("Enter");
+    if (!(await dialog.isVisible())) fail("a copy of the button did not open the view" + where);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => document.querySelector("#preview-copy").remove());
+
     // After MathJax typesets again, the button opens the new equation, and the
     // SVG renderer's equation is not stripped from the view.
     for (const renderer of ["CHTML", "SVG"]) {
