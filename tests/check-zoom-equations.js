@@ -1,0 +1,89 @@
+// Assert what zoom-equations.js does on the rendered example page.
+// Run after `quarto render`: node tests/check-zoom-equations.js [path-to-html]
+// Needs Playwright (require('playwright')) with a Chromium browser.
+// The page loads MathJax from its CDN. To test offline, set MATHJAX_DIR to an
+// installed `mathjax` package and MATHJAX_FONT_DIR to its font package.
+const fs = require("fs");
+const path = require("path");
+const { chromium } = require("playwright");
+
+const file = path.resolve(process.argv[2] || "_site/index.html");
+
+function fail(message) {
+  console.error("FAIL: " + message);
+  process.exit(1);
+}
+
+async function serveLocalMathJax(page) {
+  const roots = {
+    "/npm/mathjax@4/": process.env.MATHJAX_DIR,
+    "/npm/@mathjax/mathjax-newcm-font@4/": process.env.MATHJAX_FONT_DIR
+  };
+  await page.route("https://cdn.jsdelivr.net/**", (route) => {
+    const url = new URL(route.request().url()).pathname;
+    for (const [prefix, dir] of Object.entries(roots)) {
+      if (dir && url.startsWith(prefix)) {
+        const local = path.join(dir, url.slice(prefix.length));
+        if (fs.existsSync(local)) return route.fulfill({ path: local });
+      }
+    }
+    return route.continue();
+  });
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  // A desktop screen and a phone screen.
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport });
+    await serveLocalMathJax(page);
+    await page.goto("file://" + file);
+    const where = " at width " + viewport.width;
+
+    const buttons = page.locator(".qwx-zoom-open");
+    await buttons.first().waitFor({ state: "attached", timeout: 30000 })
+      .catch(() => fail("no zoom button; did MathJax load?" + where));
+    const equations = page.locator('main mjx-container[display="true"]');
+    if ((await buttons.count()) !== (await equations.count())) fail("not one button per display equation" + where);
+
+    const dialog = page.locator("dialog.qwx-zoom");
+    const equation = equations.first();
+    const before = await equation.locator("mjx-math").first().boundingBox();
+
+    // A click on the equation itself opens it.
+    await equation.locator("mjx-mi, mjx-mn").first().click();
+    if (!(await dialog.isVisible())) fail("a click on the equation did not open it" + where);
+    const zoom = await page.locator(".qwx-zoom-stage").evaluate((el) => Number(el.style.zoom));
+    if (zoom < 1) fail("the equation opened smaller than on the page" + where);
+    if (viewport.width > 1000) {
+      const after = await page.locator(".qwx-zoom-stage mjx-math").first().boundingBox();
+      if (!(after.height > before.height * 1.5)) fail("the equation is not larger on a wide screen" + where);
+    }
+    const frame = await dialog.boundingBox();
+    if (frame.x < 0 || frame.x + frame.width > viewport.width) fail("the view runs off the screen" + where);
+    if (await page.locator(".qwx-zoom-stage [id]").count()) fail("the copy repeats an id" + where);
+
+    await page.getByRole("button", { name: "Larger" }).click();
+    const larger = await page.locator(".qwx-zoom-stage").evaluate((el) => Number(el.style.zoom));
+    if (!(larger > zoom)) fail("Larger did not enlarge" + where);
+
+    await page.keyboard.press("Escape");
+    if (await dialog.isVisible()) fail("Escape did not close the view" + where);
+
+    // The keyboard's way in.
+    await buttons.first().focus();
+    await page.keyboard.press("Enter");
+    if (!(await dialog.isVisible())) fail("the button did not open the view" + where);
+    await page.getByRole("button", { name: "Close" }).click();
+    if (await dialog.isVisible()) fail("the close button did not close the view" + where);
+
+    // A link inside an equation still goes where it points.
+    const link = page.locator('main mjx-container[display="true"] a').first();
+    if ((await link.count()) === 0) fail("the example has no link inside an equation");
+    await link.click();
+    if (await dialog.isVisible()) fail("a link inside an equation opened the view" + where);
+    await page.close();
+  }
+  await browser.close();
+  console.log("zoom-equations ok");
+})();
