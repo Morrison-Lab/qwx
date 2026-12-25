@@ -57,6 +57,8 @@
       var block = blocks[i];
       var rect = block.getBoundingClientRect();
       if (!rect.height || rect.bottom <= top + 1) continue;
+      // Chromium still measures what a closed <details> hides.
+      if (block.parentElement.closest("details:not([open])")) continue;
       // A list item or table that holds other blocks keeps its own top while
       // the text inside it moves, so look further in.
       if (rect.top < top && block.querySelector(BLOCKS)) continue;

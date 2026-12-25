@@ -91,6 +91,26 @@ const state = (page) => page.evaluate(() => {
       const now = (await line.boundingBox()).y;
       if (Math.abs(now - was) > 40) fail("folding moved a line in " + kind + " from " + was + " to " + now + where);
     }
+
+    // Paragraphs hidden in a closed <details> above the reader are not what
+    // the reader is looking at, though the browser still measures them.
+    await page.reload();
+    await page.evaluate(() => {
+      const hidden = "<details><summary>Closed</summary>" + "<p>Hidden</p>".repeat(20) + "</details>";
+      const lines = "<p class='held'>Held line</p>" + "<p>More</p>".repeat(40);
+      document.querySelector("main").insertAdjacentHTML("beforeend", hidden + lines);
+      const held = document.querySelector(".held");
+      window.scrollTo({ top: held.getBoundingClientRect().top + window.scrollY - 60, behavior: "instant" });
+    });
+    await page.waitForTimeout(500);
+    const still = page.locator(".held");
+    // Fold everything, then open everything.
+    for (const press of ["first", "second"]) {
+      const was = (await still.boundingBox()).y;
+      await button.click();
+      const now = (await still.boundingBox()).y;
+      if (Math.abs(now - was) > 40) fail("the " + press + " press moved a line below a closed details from " + was + " to " + now + where);
+    }
     await page.close();
   }
   await browser.close();
