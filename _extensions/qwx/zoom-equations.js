@@ -82,7 +82,10 @@
     // on a link, which the reader could not see followed behind the view.
     dialog.addEventListener("click", function (event) {
       var target = event.target;
-      if (target === dialog || target === scroller || target.closest("a")) dialog.close();
+      // The second click of a double-click on the page lands here, on the view
+      // the first one opened, so only a single click on empty space closes it.
+      var empty = event.detail < 2 && (target === dialog || target === scroller);
+      if (empty || target.closest("a")) dialog.close();
     });
     dialog.addEventListener("close", function () { stage.textContent = ""; });
     document.body.appendChild(dialog);
@@ -144,12 +147,9 @@
     document.querySelectorAll(EQUATION).forEach(function (container) {
       var host = container.parentElement;
       if (host.querySelector(":scope > .qwx-zoom-open")) return;
-      // MathJax replaces the container when a reader changes its settings, so
-      // look for it when the button is used.
-      var el = button("Zoom equation", "\u2922", function () {
-        var now = host.querySelector(":scope > mjx-container");
-        if (now) open(now);
-      });
+      // The document's listener works the button, so that a copy of it, as in
+      // a hover preview of the equation, works too.
+      var el = button("Zoom equation", "\u2922", function () {});
       el.classList.add("qwx-zoom-open");
       host.classList.add("qwx-zoom-host");
       host.appendChild(el);
@@ -160,6 +160,14 @@
     document.addEventListener("click", function (event) {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var zoomButton = event.target.closest && event.target.closest(".qwx-zoom-open");
+      if (zoomButton) {
+        // MathJax replaces the container when a reader changes its settings, so
+        // look for it when the button is used.
+        var now = zoomButton.parentElement.querySelector(":scope > mjx-container");
+        if (now) open(now);
+        return;
+      }
       var container = event.target.closest && event.target.closest(EQUATION);
       if (!container) return;
       // A link inside the equation, such as a cited theorem, keeps its click.
