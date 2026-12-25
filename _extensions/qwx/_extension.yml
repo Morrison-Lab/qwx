@@ -10,4 +10,5 @@ contributes:
     - a11y.lua
     - fit-equations.lua
     - apostrophes.lua
+    - collapse-all.lua
     - zoom-equations.lua

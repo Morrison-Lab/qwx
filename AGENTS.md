@@ -21,7 +21,7 @@ Also follow [*Principles of Scientific Computing*](https://morrison-lab.github.i
 qwx is the Quarto extension that the lab's notes sites (built from
 [qwt](https://github.com/Morrison-Lab/qwt)) install with `quarto add Morrison-Lab/qwx`.
 It is the canonical source of their shared Lua filters:
-`cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua` (with `a11y.css` and `a11y.js`), `fit-equations.lua`, `apostrophes.lua`, `zoom-equations.lua` (with `zoom-equations.css` and `zoom-equations.js`), `label-first.lua`, `breakable-code-figures.lua` and `watch-callouts.lua`.
+`cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua` (with `a11y.css` and `a11y.js`), `fit-equations.lua`, `apostrophes.lua`, `collapse-all.lua` (with `collapse-all.css` and `collapse-all.js`), `zoom-equations.lua` (with `zoom-equations.css` and `zoom-equations.js`), `label-first.lua`, `breakable-code-figures.lua` and `watch-callouts.lua`.
 The Racket engine lives in qwt, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 `quarto add` vendors a copy into each site at `_extensions/Morrison-Lab/qwx/`,
 and the site commits that copy.
