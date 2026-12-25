@@ -100,7 +100,7 @@ const state = (page) => page.evaluate(() => {
       const lines = "<p class='held'>Held line</p>" + "<p>More</p>".repeat(40);
       document.querySelector("main").insertAdjacentHTML("beforeend", hidden + lines);
       const held = document.querySelector(".held");
-      window.scrollTo({ top: held.getBoundingClientRect().top + window.scrollY - 60, behavior: "instant" });
+      window.scrollTo({ top: held.getBoundingClientRect().top + window.scrollY - 5, behavior: "instant" });
     });
     await page.waitForTimeout(500);
     const still = page.locator(".held");
