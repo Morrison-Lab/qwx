@@ -17,6 +17,7 @@ This page renders with the `qwx` extension's filters.
 - `math-xrefs.lua` numbers and links an id cited in a formula, as in the derivation after the cross-page cases.
 - `a11y.lua` attaches `a11y.css` and `a11y.js`, which fix the accessibility failures in the last list.
 - `collapse-all.lua` attaches `collapse-all.css` and `collapse-all.js`, which add the floating button that folds or opens every box on this page.
+- `zoom-equations.lua` attaches `zoom-equations.css` and `zoom-equations.js`, which open a display equation, such as the derivation below, in a larger view (`tests/check-zoom-equations.js` asserts it).
 - `label-first.lua` is not listed in `_extension.yml`; a site lists it by path for PDF output, and it has no example here.
 - `breakable-code-figures.lua` is listed by path for PDF output too, and `tests/check-code-figures.py` holds its cases.
 - `watch-callouts.lua` is not listed in `_extension.yml` either, because a site must run it before coatless-quarto/custom-callout; this page lists it by path, and the Watch box at the end shows it.
