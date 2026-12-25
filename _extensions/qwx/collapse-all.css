@@ -14,6 +14,11 @@
   box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
 }
 
+/* Room to scroll the last links clear of the button. */
+body:has(.qwx-collapse-all) {
+  padding-bottom: 4.5rem;
+}
+
 /* On a phone, an icon in a finger-sized square covers less of the text. */
 @media (max-width: 767.98px) {
   .qwx-collapse-all {
@@ -25,11 +30,6 @@
 
   .qwx-collapse-all-text {
     display: none;
-  }
-
-  /* Room to scroll the last links clear of the button. */
-  body:has(.qwx-collapse-all) {
-    padding-bottom: 4.5rem;
   }
 }
 

@@ -54,8 +54,7 @@ const state = (page) => page.evaluate(() => {
       null, { timeout: 2000 }
     ).catch(() => fail("opening one box by hand did not change the label" + where));
 
-    // A reader far down a long box still sees its header after folding all, and
-    // a box inside a list item does not pull the page away.
+    // A reader far down a long box still sees its header after folding all.
     await page.evaluate(() => {
       const body = document.querySelector("main .callout-body");
       for (let i = 0; i < 80; i++) body.insertAdjacentHTML("beforeend", "<p>Filler line " + i + "</p>");
@@ -68,6 +67,30 @@ const state = (page) => page.evaluate(() => {
     await button.click();
     const top = (await header.boundingBox()).y;
     if (top < 0 || top > viewport.height / 2) fail("folding from inside a box lost the reader's place: " + top + where);
+
+    // A line in a list item, below boxes in the same item, and a line in a
+    // callout that does not fold, both stay where the reader has them.
+    for (const [kind, wrap] of [
+      ["a list item", "<ul><li>BOXES LINES</li></ul>"],
+      ["a plain callout", "BOXES<div class='callout'><div class='callout-body'>LINES</div></div>"]
+    ]) {
+      await page.reload();
+      await page.evaluate((html) => {
+        const boxes = "<details open><summary>Box</summary>" + "<p>Hidden</p>".repeat(20) + "</details>";
+        const lines = "<p class='held'>Held line</p>" + "<p>More</p>".repeat(40);
+        document.querySelector("main").insertAdjacentHTML(
+          "beforeend", html.replace("BOXES", boxes).replace("LINES", lines)
+        );
+        const held = document.querySelector(".held");
+        window.scrollTo({ top: held.getBoundingClientRect().top + window.scrollY - 100, behavior: "instant" });
+      }, wrap);
+      await page.waitForTimeout(500);
+      const line = page.locator(".held");
+      const was = (await line.boundingBox()).y;
+      await button.click();
+      const now = (await line.boundingBox()).y;
+      if (Math.abs(now - was) > 40) fail("folding moved a line in " + kind + " from " + was + " to " + now + where);
+    }
     await page.close();
   }
   await browser.close();

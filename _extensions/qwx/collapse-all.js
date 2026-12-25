@@ -28,40 +28,62 @@
 
   var BLOCKS = "h1, h2, h3, h4, h5, h6, p, li, pre, table, figure, .callout, details";
 
-  // The box or block at the top of the view. Folding boxes above it moves it,
-  // so the page scrolls afterwards to keep the reader's place.
+  // Whether this element folds: a <details>, or a callout with a fold toggle.
+  // A plain callout stays as it is, so it is no place to hold.
+  function folds(el) {
+    return el.matches("details") ||
+      (el.matches(".callout") && !!el.querySelector(":scope > .callout-collapse"));
+  }
+
+  // The outermost folding box that holds an element, or null.
+  function boxOf(el) {
+    var outer = null;
+    while (el && el !== root()) {
+      if (folds(el)) outer = el;
+      el = el.parentElement;
+    }
+    return outer;
+  }
+
+  // What the page holds still while boxes change above it. The first block in
+  // the upper half of the view that will still show is the best choice. A
+  // reader with only box contents there gets that box's header instead.
   function placeInView() {
     var header = document.querySelector("#quarto-header");
     var top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
     var blocks = root().querySelectorAll(BLOCKS);
+    var held = null;
     for (var i = 0; i < blocks.length; i++) {
-      var box = blocks[i].getBoundingClientRect();
-      if (!box.height || box.bottom <= top + 1) continue;
-      // Take the innermost block in view: a list item or table that holds
-      // boxes keeps its own top while the text inside it moves.
-      if (blocks[i].querySelector(BLOCKS) && box.top < top) continue;
-      // A block inside a box is about to be hidden: hold the outermost box.
-      var el = blocks[i];
-      var outer = el;
-      while (el && el !== root()) {
-        if (el.matches(".callout, details")) outer = el;
-        el = el.parentElement;
+      var block = blocks[i];
+      var rect = block.getBoundingClientRect();
+      if (!rect.height || rect.bottom <= top + 1) continue;
+      // A list item or table that holds other blocks keeps its own top while
+      // the text inside it moves, so look further in.
+      if (rect.top < top && block.querySelector(BLOCKS)) continue;
+      if (held && rect.top > window.innerHeight / 2) break;
+      var box = boxOf(block);
+      // A box whose header is in view keeps its header when it folds.
+      var stays = !box || (box === block && rect.top >= top);
+      if (stays && rect.top < window.innerHeight / 2) {
+        held = block;
+        break;
       }
-      return {
-        el: outer,
-        top: outer.getBoundingClientRect().top,
-        // Where the reader can see the start of the box.
-        clear: (header ? header.offsetHeight : 0) + 8
-      };
+      if (!held) held = box || block;
     }
-    return null;
+    if (!held) return null;
+    return {
+      el: held,
+      top: held.getBoundingClientRect().top,
+      // Where the reader can see the start of a box.
+      clear: (header ? header.offsetHeight : 0) + 8
+    };
   }
 
   function keepPlace(place, open) {
     var wanted = place.top;
     // Folding a box the reader is inside would leave its header above the
     // view, so bring the header down to where it can be seen.
-    if (!open && place.el.matches(".callout, details")) {
+    if (!open && folds(place.el)) {
       wanted = Math.max(wanted, place.clear);
     }
     window.scrollBy({
