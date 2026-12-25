@@ -81,6 +81,9 @@ async function serveLocalMathJax(page) {
     await page.evaluate(() => document.activeElement.blur());
     await equation.locator("mjx-mi, mjx-mn").first().dblclick();
     if (!(await dialog.isVisible())) fail("a double-click did not leave the view open" + where);
+    // The second click can also land on the Close button.
+    await page.getByRole("button", { name: "Close" }).dispatchEvent("click", { detail: 2 });
+    if (!(await dialog.isVisible())) fail("the second click of a double-click closed the view" + where);
     await page.keyboard.press("Escape");
 
     // A copy of the button, as a hover preview makes, works too.

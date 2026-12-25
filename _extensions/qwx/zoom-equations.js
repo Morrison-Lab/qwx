@@ -68,7 +68,11 @@
     bar.className = "qwx-zoom-bar";
     bar.appendChild(button("Smaller", "\u2212", function () { setScale(scale / STEP); }));
     bar.appendChild(button("Larger", "+", function () { setScale(scale * STEP); }));
-    var close = button("Close", "\u00d7", function () { dialog.close(); });
+    // Here and below, a click with a detail over 1 is the rest of a double-click
+    // that may have opened the view, so it closes nothing.
+    var close = button("Close", "\u00d7", function (event) {
+      if (event.detail < 2) dialog.close();
+    });
     close.autofocus = true;
     bar.appendChild(close);
     scroller = document.createElement("div");
@@ -82,10 +86,9 @@
     // on a link, which the reader could not see followed behind the view.
     dialog.addEventListener("click", function (event) {
       var target = event.target;
-      // The second click of a double-click on the page lands here, on the view
-      // the first one opened, so only a single click on empty space closes it.
-      var empty = event.detail < 2 && (target === dialog || target === scroller);
-      if (empty || target.closest("a")) dialog.close();
+      if (target !== dialog && target !== scroller && !target.closest("a")) return;
+      if (event.detail > 1) event.preventDefault();
+      else dialog.close();
     });
     dialog.addEventListener("close", function () { stage.textContent = ""; });
     document.body.appendChild(dialog);
