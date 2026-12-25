@@ -46,13 +46,28 @@ const state = (page) => page.evaluate(() => {
     const after = await state(page);
     if (after.open !== after.boxes) fail("a box stayed folded" + where);
 
-    // Folding the last open box by hand changes the label too.
+    // Opening one box by hand, with every box folded, changes the label too.
     await button.click();
     await page.locator(".callout-header").first().click();
     await page.waitForFunction(() =>
       document.querySelector(".qwx-collapse-all").getAttribute("aria-label") === "Collapse all",
       null, { timeout: 2000 }
     ).catch(() => fail("opening one box by hand did not change the label" + where));
+
+    // A reader far down a long box still sees its header after folding all, and
+    // a box inside a list item does not pull the page away.
+    await page.evaluate(() => {
+      const body = document.querySelector("main .callout-body");
+      for (let i = 0; i < 80; i++) body.insertAdjacentHTML("beforeend", "<p>Filler line " + i + "</p>");
+    });
+    const header = page.locator("main .callout-header").first();
+    await page.evaluate(() => {
+      const last = document.querySelector("main .callout-body p:last-child");
+      window.scrollTo({ top: last.getBoundingClientRect().top + window.scrollY - 300, behavior: "instant" });
+    });
+    await button.click();
+    const top = (await header.boundingBox()).y;
+    if (top < 0 || top > viewport.height / 2) fail("folding from inside a box lost the reader's place: " + top + where);
     await page.close();
   }
   await browser.close();

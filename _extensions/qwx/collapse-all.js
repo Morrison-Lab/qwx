@@ -26,29 +26,48 @@
     );
   }
 
+  var BLOCKS = "h1, h2, h3, h4, h5, h6, p, li, pre, table, figure, .callout, details";
+
   // The box or block at the top of the view. Folding boxes above it moves it,
-  // so the page scrolls by the same distance to keep the reader's place.
+  // so the page scrolls afterwards to keep the reader's place.
   function placeInView() {
-    var top = 0;
     var header = document.querySelector("#quarto-header");
-    if (header) top = Math.max(0, header.getBoundingClientRect().bottom);
-    var blocks = root().querySelectorAll(
-      "h1, h2, h3, h4, h5, h6, p, li, pre, table, figure, .callout, details"
-    );
+    var top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    var blocks = root().querySelectorAll(BLOCKS);
     for (var i = 0; i < blocks.length; i++) {
       var box = blocks[i].getBoundingClientRect();
-      if (box.height > 0 && box.bottom > top + 1) {
-        // A block inside a box is about to be hidden: hold the outermost box.
-        var el = blocks[i];
-        var outer = el;
-        while (el && el !== root()) {
-          if (el.matches(".callout, details")) outer = el;
-          el = el.parentElement;
-        }
-        return { el: outer, top: outer.getBoundingClientRect().top };
+      if (!box.height || box.bottom <= top + 1) continue;
+      // Take the innermost block in view: a list item or table that holds
+      // boxes keeps its own top while the text inside it moves.
+      if (blocks[i].querySelector(BLOCKS) && box.top < top) continue;
+      // A block inside a box is about to be hidden: hold the outermost box.
+      var el = blocks[i];
+      var outer = el;
+      while (el && el !== root()) {
+        if (el.matches(".callout, details")) outer = el;
+        el = el.parentElement;
       }
+      return {
+        el: outer,
+        top: outer.getBoundingClientRect().top,
+        // Where the reader can see the start of the box.
+        clear: (header ? header.offsetHeight : 0) + 8
+      };
     }
     return null;
+  }
+
+  function keepPlace(place, open) {
+    var wanted = place.top;
+    // Folding a box the reader is inside would leave its header above the
+    // view, so bring the header down to where it can be seen.
+    if (!open && place.el.matches(".callout, details")) {
+      wanted = Math.max(wanted, place.clear);
+    }
+    window.scrollBy({
+      top: place.el.getBoundingClientRect().top - wanted,
+      behavior: "instant"
+    });
   }
 
   // Fold or open one callout at once. Bootstrap's own show() and hide() finish
@@ -67,18 +86,30 @@
     el.dispatchEvent(new CustomEvent(done, { bubbles: true }));
   }
 
+  // A box the reader has just clicked is still moving, and Bootstrap sets its
+  // final state when it stops, so set ours after that.
+  function setWhenStill(el, open) {
+    function settle(event) {
+      if (event.target !== el) return;
+      el.removeEventListener("shown.bs.collapse", settle);
+      el.removeEventListener("hidden.bs.collapse", settle);
+      if (el.classList.contains("show") !== open) setCallout(el, open);
+    }
+    el.addEventListener("shown.bs.collapse", settle);
+    el.addEventListener("hidden.bs.collapse", settle);
+  }
+
   function setAll(open) {
     var place = window.scrollY > 0 ? placeInView() : null;
     callouts().forEach(function (el) {
-      if (el.classList.contains("show") !== open) setCallout(el, open);
+      if (el.classList.contains("collapsing")) {
+        setWhenStill(el, open);
+      } else if (el.classList.contains("show") !== open) {
+        setCallout(el, open);
+      }
     });
     details().forEach(function (el) { el.open = open; });
-    if (place) {
-      window.scrollBy({
-        top: place.el.getBoundingClientRect().top - place.top,
-        behavior: "instant"
-      });
-    }
+    if (place) keepPlace(place, open);
     // Plots drawn while folded have no size until told to measure again.
     if (open) window.dispatchEvent(new Event("resize"));
   }
@@ -118,7 +149,11 @@
     root().addEventListener("toggle", refresh, true);
 
     refresh();
-    document.body.appendChild(button);
+    // Before the page's text, so a keyboard reaches it without tabbing through
+    // the whole page. It floats, so where it sits in the page does not show.
+    var main = document.querySelector("main");
+    if (main) main.parentNode.insertBefore(button, main);
+    else document.body.appendChild(button);
   }
 
   if (document.readyState === "loading") {

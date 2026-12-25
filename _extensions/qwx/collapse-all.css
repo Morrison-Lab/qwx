@@ -3,7 +3,8 @@
   position: fixed;
   right: 1rem;
   bottom: 1rem;
-  z-index: 1030;
+  /* Under Quarto's open phone sidebar and its backdrop. */
+  z-index: 990;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -24,6 +25,11 @@
 
   .qwx-collapse-all-text {
     display: none;
+  }
+
+  /* Room to scroll the last links clear of the button. */
+  body:has(.qwx-collapse-all) {
+    padding-bottom: 4.5rem;
   }
 }
 
