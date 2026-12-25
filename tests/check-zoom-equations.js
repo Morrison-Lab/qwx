@@ -77,6 +77,25 @@ async function serveLocalMathJax(page) {
     await page.getByRole("button", { name: "Close" }).click();
     if (await dialog.isVisible()) fail("the close button did not close the view" + where);
 
+    // After MathJax typesets again, the button opens the new equation, and the
+    // SVG renderer's equation is not stripped from the view.
+    for (const renderer of ["CHTML", "SVG"]) {
+      await page.evaluate((name) => {
+        localStorage.setItem("MathJax-Menu-Settings", JSON.stringify({ renderer: name }));
+      }, renderer);
+      await page.reload();
+      await buttons.first().waitFor({ state: "attached", timeout: 30000 });
+      await page.evaluate(() => window.MathJax.startup.document.rerender());
+      await buttons.first().focus();
+      await page.keyboard.press("Enter");
+      const drawn = await page.locator(".qwx-zoom-stage").boundingBox();
+      if (!drawn || drawn.height < 20) fail("the " + renderer + " view is blank after typesetting again" + where);
+      await page.keyboard.press("Escape");
+    }
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await buttons.first().waitFor({ state: "attached", timeout: 30000 });
+
     // A link inside an equation still goes where it points.
     const link = page.locator('main mjx-container[display="true"] a').first();
     if ((await link.count()) === 0) fail("the example has no link inside an equation");

@@ -23,8 +23,9 @@
   function inkWidth(container) {
     var left = Infinity;
     var right = -Infinity;
-    container.querySelectorAll("mjx-math *").forEach(function (el) {
-      if (el.children.length || el.closest("mjx-labels")) return;
+    // CHTML draws with elements under mjx-math, and SVG with shapes.
+    container.querySelectorAll("mjx-math *, svg path, svg use, svg rect").forEach(function (el) {
+      if (el.children.length || el.closest("mjx-labels, [data-labels], mjx-speech, defs")) return;
       var box = el.getBoundingClientRect();
       if (!box.width) return;
       left = Math.min(left, box.left);
@@ -37,7 +38,7 @@
   // equation needs room for it on both sides of the centered symbols.
   function numberWidth(container) {
     var widest = 0;
-    container.querySelectorAll("mjx-labels mjx-mtd").forEach(function (el) {
+    container.querySelectorAll('mjx-labels mjx-mtd, [data-labels] [data-mml-node="mtd"]').forEach(function (el) {
       widest = Math.max(widest, el.getBoundingClientRect().width);
     });
     return widest;
@@ -102,6 +103,8 @@
     // MathJax 4 marks the symbol a reader clicked and adds an info button; the
     // copy, made mid-click, would keep both.
     Array.from(copy.children).forEach(function (child) {
+      // With the SVG renderer the equation itself is an svg child.
+      if (child.tagName.indexOf("MJX-") !== 0 || child.tagName === "MJX-MATH") return;
       if (child.querySelector("svg") || child.getAttribute("role") === "tree") child.remove();
     });
     copy.querySelectorAll("[data-sre-highlight-1], .mjx-selected").forEach(function (el) {
@@ -132,7 +135,12 @@
     document.querySelectorAll(EQUATION).forEach(function (container) {
       var host = container.parentElement;
       if (host.querySelector(":scope > .qwx-zoom-open")) return;
-      var el = button("Zoom equation", "\u2922", function () { open(container); });
+      // MathJax replaces the container when a reader changes its settings, so
+      // look for it when the button is used.
+      var el = button("Zoom equation", "\u2922", function () {
+        var now = host.querySelector(":scope > mjx-container");
+        if (now) open(now);
+      });
       el.classList.add("qwx-zoom-open");
       host.classList.add("qwx-zoom-host");
       host.appendChild(el);

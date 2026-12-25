@@ -100,4 +100,6 @@ project:
 YML
 quarto render --to html > /dev/null
 grep -q 'href="#def-hidden"' "$html" || fail "flow-list exclusion ignored"
+quarto render example.qmd --to html -M qwx-zoom-equations:false > /dev/null 2>&1
+if grep -q 'qwx-zoom-equations-' "$html"; then fail "qwx-zoom-equations: false did not turn zooming off"; fi
 echo "ok"
