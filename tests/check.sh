@@ -49,6 +49,7 @@ grep -q 'qwx-a11y' "$html" || fail "a11y.css and a11y.js were not attached"
 qwx_version=$(sed -n 's/^version: *//p' _extensions/qwx/_extension.yml)
 grep -q "qwx-a11y-$qwx_version/" "$html" || fail "a11y.lua's dependency version is not the extension's ($qwx_version)"
 node tests/check-a11y.js "$html" || fail "accessibility fixes (tests/check-a11y.js)"
+node tests/check-collapse-all.js "$html" || fail "the collapse-all button (tests/check-collapse-all.js)"
 grep -q 'id="watch-example-lecture" class="watch-anchor"' "$html" || fail "a Watch box was not anchored from its first link"
 grep -q 'id="watch-example-lecture-2" class="watch-anchor"' "$html" || fail "a repeated Watch anchor was not made unique"
 grep -q 'id="watch-kept" class="watch-anchor"' "$html" || fail "an author-written Read box id was not moved to its anchor"
@@ -86,7 +87,9 @@ has '\href{#eq-example-last}{\text{Equation~3}}' "an equation after one with att
 if grep -qF 'qwx-math-targets' "$html"; then fail "the math targets were left in the page's metadata"; fi
 # Quarto's own numbers, which the formulas must repeat.
 for numbered in 'Theorem 1 (Doubling adds' 'Theorem 2 (Doubling twice' 'Theorem 3 (The inner' 'Theorem 4 (A theorem that holds'; do
-  tr '\302\240' '  ' < "$html" | tr -s ' ' | grep -qF "$numbered" || fail "Quarto did not number: $numbered"
+  # A here-string, not a pipe: grep -q stops at its first match, and under
+  # pipefail the writer it cuts off fails the check at random.
+  grep -qF "$numbered" <<< "$(tr '\302\240' '  ' < "$html" | tr -s ' ')" || fail "Quarto did not number: $numbered"
 done
 quarto render example.qmd --to latex > /tmp/qwx-latex.log 2>&1 || { cat /tmp/qwx-latex.log >&2; fail "example.qmd did not render to LaTeX"; }
 grep -rqF '\text{Theorem~\ref{thm-example-second}}' _site/ || fail "a theorem cited in a formula has no \\ref in LaTeX"
@@ -99,4 +102,6 @@ project:
 YML
 quarto render --to html > /dev/null
 grep -q 'href="#def-hidden"' "$html" || fail "flow-list exclusion ignored"
+quarto render example.qmd --to html -M qwx-collapse-all:false > /dev/null 2>&1
+if grep -q 'qwx-collapse-all' "$html"; then fail "qwx-collapse-all: false did not turn the button off"; fi
 echo "ok"
