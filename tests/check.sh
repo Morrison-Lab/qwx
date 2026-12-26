@@ -40,6 +40,13 @@ grep -q '<a href="extras/unscanned.qmd#def-gap">in another folder</a>' "$html" |
 grep -q '<a href="../other.html#def-gap">moved up</a>' _site/chapters/nested.html || fail "a link from a folder to a page that lost its id was not repointed"
 grep -q '<a href="../other.qmd#def-widget">still up</a>' _site/chapters/nested.html || fail "a link from a folder to the page that holds its id changed"
 grep -q '<a href="other.qmd#def-nowhere">unknown</a>' "$html" || fail "a link to an id that no page defines changed"
+grep -q '<a href="other.html#def-cog">a cog</a>' "$html" || fail "a link to a label on inline text on another page was not followed"
+grep -q '<a href="chapters/nested.html#def-class-first">not the empty label</a>' "$html" || fail "an empty label won over the div with the same id"
+grep -q '<a href="#def-in-code">in code</a>' "$html" || fail "an id in inline code was taken for a label"
+for dead in def-in-code def-hidden def-ghost; do
+  grep -q "the link to #$dead goes nowhere" /tmp/qwx-render.log || fail "no warning for the dead link to $dead"
+done
+if grep -qE 'the link to #(def-raw|fig-unknown|def-cog) goes nowhere' /tmp/qwx-render.log; then fail "a warning for a link that is not known to be dead"; fi
 if grep -q 'def-old-gadget' "$html"; then fail "an alias on another page was left in a link or citation"; fi
 grep -q 'href="#def-sprocket" class="quarto-xref"' "$html" || fail "an alias on this page did not become a crossref"
 if grep -q '?@def-old-sprocket' "$html"; then fail "an alias on this page rendered as an unresolved crossref"; fi
