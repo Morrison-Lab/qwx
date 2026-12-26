@@ -1,0 +1,25 @@
+# Settings for gha's content-checks.yml, which runs every bundled diff-scoped
+# content check in one job (reference page:
+# https://morrison-lab.github.io/gha/reference/content-checks.html).
+# A check is off here when this repository already runs it another way,
+# or when it does not fit this repository.
+# The bundle runs its other checks, and any check gha adds to it later,
+# with no change to this repository.
+defaults:
+  # The pages of the example site are test cases for the filters, not notes:
+  # they hold broken links, odd headings, and bare figures on purpose.
+  paths-ignore: '*.qmd,chapters/**,extras/**,tests/**'
+checks:
+  # Run by check-repo-hygiene.yml and check-merge-drops.yml.
+  check-new-line-breaks: false
+  check-merge-drops: false
+  # These read the latex-macros submodule, which this repository lacks:
+  # it holds no notes and defines no macros.
+  check-double-transposes: false
+  check-fform-paren: false
+  check-macro-expansions: false
+  check-mixed-macro-forms: false
+  check-tautological-equations: false
+  # It reads the lab's own site names from .github/own-works.yml, which only
+  # a notes site has.
+  check-self-credits: false
