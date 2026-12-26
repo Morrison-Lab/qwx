@@ -78,6 +78,7 @@ has '\text{(by }\href{#thm-example-first}{\text{Theorem~1}}\text{, with }' "the 
 has '\left\{ \text{(}\href{other.html#def-gap}{\text{Definition: Title after a gap}}\text{)} \right.' "an id on another page, or an escaped brace, was not handled in a formula"
 has '\href{other.html#def-widget}{\text{Definition on another page}}\text{ and }\href{#def-sprocket}{\text{Definition~1}}' "an untitled div or an alias was not linked in a formula"
 has '\href{#eq-example-doubling}{\text{Equation~1}}' "an equation cited in a formula was not numbered"
+has '\href{custom-name.html#def-renamed}{\text{Definition 4 in Renamed page}}' "the label that a site's own filter gave an id was overwritten in a formula"
 has '(@thm-nowhere)' "an unknown id in a formula was changed"
 grep -q 'cannot resolve @thm-nowhere' /tmp/qwx-render.log || fail "no warning for an unknown id in a formula"
 has '(@sec-far)' "a section cited in a formula was changed"

@@ -4,6 +4,11 @@ format:
   html:
     output-file: index.html
 bibliography: refs.bib
+# Stands in for a site's own filter that numbers results on other pages.
+page-xrefs-math:
+  def-renamed:
+    label: "Definition 4 in Renamed page"
+    url: "custom-name.html#def-renamed"
 filters:
   - qwx
   - _extensions/qwx/watch-callouts.lua
@@ -129,6 +134,8 @@ x
 $$ {#eq-example-last}
 
 Those steps are in $@eq-example-last$.
+
+A label that a site's own filter gave an id on another page is kept in a formula: $x \text{ (@def-renamed)}$.
 
 A citation of an id that no page defines stays as written, $x \text{ (@thm-nowhere)}$, and so does a citation of a section: $x \text{ (@sec-far)}$, or of a callout: $x \text{ (@nte-far)}$.
 
