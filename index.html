@@ -60,12 +60,12 @@ div.csl-indent {
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="example_files/libs/quarto-contrib/qwx-a11y-0.11.2/a11y.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-a11y-0.11.2/a11y.css" rel="stylesheet">
-<script src="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.2/collapse-all.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.2/collapse-all.css" rel="stylesheet">
-<script src="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.2/zoom-equations.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.2/zoom-equations.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.11.3/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.11.3/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.3/collapse-all.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.3/collapse-all.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.3/zoom-equations.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.3/zoom-equations.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -214,6 +214,7 @@ x
 \end{aligned}
 \tag{3}\]</span></span></p>
 <p>Those steps are in <span class="math inline">\(\href{#eq-example-last}{\text{Equation~3}}\)</span>.</p>
+<p>A label that a site’s own filter gave an id on another page is kept in a formula: <span class="math inline">\(x \text{ (}\href{custom-name.html#def-renamed}{\text{Definition 4 in Renamed page}}\text{)}\)</span>.</p>
 <p>A citation of an id that no page defines stays as written, <span class="math inline">\(x \text{ (@thm-nowhere)}\)</span>, and so does a citation of a section: <span class="math inline">\(x \text{ (@sec-far)}\)</span>, or of a callout: <span class="math inline">\(x \text{ (@nte-far)}\)</span>.</p>
 <p>A citation of that callout in a sentence, <a href="other.html#nte-far">See</a>, is a link.</p>
 <p>Cases for the accessibility fixes (<code>tests/check-a11y.js</code> asserts them):</p>
