@@ -168,6 +168,8 @@ format:
 
 - `check-repo-hygiene.yml` runs gha's repository-hygiene suite on every push to `main` and every pull request: junk files, committed secrets, non-standard characters, new line breaks, typos, and YAML, workflow and Markdown lint.
   See the [gha documentation](https://github.com/Morrison-Lab/gha#readme) for the inputs that turn each check off or tune it.
+- `content-checks.yml` runs gha's content checks on the lines a pull request adds to this repository's own documentation and code, but not to the example site or the tests.
+  `.github/content-checks.yml` holds their settings.
 - `claude.yml` answers `@claude` mentions from trusted users, and `claude-code-review.yml` reviews each pull request.
 - `preview.yml` and `preview-deploy.yml` publish a preview of each pull request, and `publish.yml` publishes `main`.
 - `.github/dependabot.yml` opens a weekly pull request when a pinned action or reusable workflow has a newer release.
