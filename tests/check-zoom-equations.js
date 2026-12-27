@@ -151,6 +151,16 @@ async function serveLocalMathJax(page) {
       await page.waitForFunction((hash) => location.hash === hash, href, { timeout: 2000 })
         .catch(() => fail("a link in the view did not go to " + href + " by " + how + where));
     }
+
+    // A malformed address does not stop the view from opening, and the link
+    // that holds it gets no address in the copy.
+    await inPage.evaluate((el) => el.setAttribute("data-mjx-href", "http://["));
+    await inPage.evaluate((el) => el.closest(".qwx-zoom-host").querySelector(".qwx-zoom-open").focus());
+    await page.keyboard.press("Enter");
+    if (!(await dialog.isVisible())) fail("a malformed link kept the view from opening" + where);
+    const malformed = page.locator('.qwx-zoom-stage a[data-mjx-href="http://["]');
+    if ((await malformed.count()) !== 1) fail("the view does not hold the malformed link" + where);
+    if (await malformed.getAttribute("href")) fail("the malformed link got an address" + where);
     await page.close();
   }
   await browser.close();
