@@ -60,12 +60,12 @@ div.csl-indent {
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="example_files/libs/quarto-contrib/qwx-a11y-0.11.3/a11y.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-a11y-0.11.3/a11y.css" rel="stylesheet">
-<script src="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.3/collapse-all.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.3/collapse-all.css" rel="stylesheet">
-<script src="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.3/zoom-equations.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.3/zoom-equations.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.11.4/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.11.4/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.4/collapse-all.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-collapse-all-0.11.4/collapse-all.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.4/zoom-equations.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-zoom-equations-0.11.4/zoom-equations.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -160,6 +160,11 @@ window.Quarto = {
 <li><p>A link into a folder follows the id too: <a href="chapters/nested.html#def-class-first">moved into a folder</a>.</p></li>
 <li><p>A link to a page in a folder that the filter does not read is left alone: <a href="extras/unscanned.qmd#def-gap">in another folder</a>.</p></li>
 <li><p>A link to an id that no page defines is left alone: <a href="other.qmd#def-nowhere">unknown</a>.</p></li>
+<li><p>A label on inline text is found on another page: <a href="other.html#def-cog">a cog</a>.</p></li>
+<li><p>A div wins over an empty label with the same id: <a href="chapters/nested.html#def-class-first">not the empty label</a>.</p></li>
+<li><p>A link to an id that only inline code shows, <code>[x]{#def-in-code}</code>, stays as written, with a warning: <a href="#def-in-code">in code</a>.</p></li>
+<li><p>A link to an id in raw HTML on this page brings no warning: <span id="def-raw">raw</span>, <a href="#def-raw">to raw</a>.</p></li>
+<li><p>A link to an unknown figure brings no warning, because a chunk label can define it: <a href="#fig-unknown">a figure</a>.</p></li>
 </ul>
 <div id="def-sprocket" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1</strong></span> &nbsp;</p>
