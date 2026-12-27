@@ -21,7 +21,7 @@ Also follow [*Principles of Scientific Computing*](https://morrison-lab.github.i
 qwx is the Quarto extension that the lab's notes sites (built from
 [qwt](https://github.com/Morrison-Lab/qwt)) install with `quarto add Morrison-Lab/qwx`.
 It is the canonical source of their shared Lua filters:
-`cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
+`cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `handout-symbols.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
 Three of them (`a11y`, `collapse-all`, `zoom-equations`) come with a `.css` file and a `.js` file of the same name.
 The Racket engine lives in qwt, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 `quarto add` vendors a copy into each site at `_extensions/Morrison-Lab/qwx/`,
@@ -42,5 +42,6 @@ an edit made only in a site's copy is lost at its next update.
   It also runs `tests/check-code-figures.py`, which holds the cases for `breakable-code-figures.lua`,
   `tests/check-fit-equations.py` (LaTeX and `pdftotext`), which holds those for `fit-equations.lua`,
   `tests/check-handout-numbers.py` (the same two), which holds those for `handout-numbers.lua`,
+  `tests/check-handout-symbols.py` (the same two), which holds those for `handout-symbols.lua`,
   and `tests/check-a11y.js` (Node and Playwright) on the accessibility cases;
   add a case there for each accessibility fix, and check the fix with axe-core on a live site in all four themes.

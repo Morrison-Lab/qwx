@@ -15,14 +15,12 @@ or the first check could not fail.
     python3 tests/check-handout-numbers.py
 """
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
-FILTER = Path(__file__).resolve().parents[1] / "_extensions" / "qwx" / "handout-numbers.lua"
+from handout_pdf import pdf_text
+
+FILTER = "handout-numbers.lua"
 
 HEAD = """---
 title: "t"
@@ -73,35 +71,17 @@ def body():
     return "\n".join(parts)
 
 
-def pdf_text(files, output):
-    """Render these files as one Quarto project folder and return the text of its PDF."""
-    with tempfile.TemporaryDirectory() as tmp:
-        folder = Path(tmp)
-        shutil.copy(FILTER, folder)
-        for name, text in files.items():
-            (folder / name).write_text(text, encoding="utf-8")
-        command = ["quarto", "render", "--to", "pdf"]
-        done = subprocess.run(command, cwd=folder, capture_output=True, text=True, check=False)
-        if done.returncode != 0:
-            sys.exit(f"FAIL: the PDF did not render\n{done.stderr[-3000:]}")
-        done = subprocess.run(
-            ["pdftotext", "-layout", output, "-"],
-            cwd=folder, capture_output=True, text=True, check=True,
-        )
-    return done.stdout
-
-
 def render(options, documentclass="scrartcl"):
     """The text of the page rendered with these front matter lines."""
     head = HEAD.replace("CLASS", documentclass).replace("OPTIONS", options)
     files = {"_quarto.yml": "project:\n  type: default\n", "doc.qmd": head + body()}
-    return pdf_text(files, "doc.pdf")
+    return pdf_text(FILTER, files, "doc.pdf")
 
 
 def render_book():
     """The text of a book whose second chapter holds the page's divs."""
     files = {"_quarto.yml": BOOK, "index.qmd": "# Preface\n", "one.qmd": body()}
-    return pdf_text(files, "_book/T.pdf")
+    return pdf_text(FILTER, files, "_book/T.pdf")
 
 
 def numbers(text, name):
