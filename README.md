@@ -4,7 +4,7 @@ qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
 that will hold what the lab's notes sites share:
 the Lua filters, and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `slide-room.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
 The Racket engine lives in the qwt template instead, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
@@ -34,7 +34,7 @@ filters:
   - qwx
 ```
 
-That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, and `zoom-equations.lua`.
+That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, and `slide-room.lua`.
 A site that lists the filters by path instead adds `_extensions/Morrison-Lab/qwx/a11y.lua`.
 
 A div holds only one id, so `cross-page-refs.lua` lets a div name the old ids it still answers to
@@ -110,6 +110,13 @@ A click or tap on a display equation opens it in a larger view, as Quarto's ligh
 A keyboard reaches the same view through a "Zoom equation" button that shows when it takes focus.
 Set `qwx-zoom-equations: false` in a page's front matter to turn it off.
 
+`slide-room.lua` attaches `slide-room.js` to reveal.js slides.
+A slide that scrolls then has some room below its last line,
+so that line clears the menu button, the theme picker, and the slide number
+([qwx#46](https://github.com/Morrison-Lab/qwx/issues/46)).
+A slide that fits is left alone.
+Set `qwx-slide-room: false` in a deck's front matter to turn it off.
+
 `label-first.lua` runs after Quarto's own filters and only in PDF output, which an extension's `_extension.yml` can request only in an object form that Quarto before 1.10 rejects (the extension supports `>=1.4.0`), so a site lists it by path:
 
 ```yaml
@@ -163,6 +170,7 @@ format:
 │       ├── apostrophes.lua       # apostrophes after links and other markup
 │       ├── collapse-all.lua      # the collapse-all button (HTML)
 │       ├── zoom-equations.lua    # zoomable display equations (HTML)
+│       ├── slide-room.lua        # room below a scrolling slide (revealjs)
 │       ├── label-first.lua       # PDF only; listed by path, not here
 │       ├── breakable-code-figures.lua  # PDF only; listed by path, not here
 │       └── watch-callouts.lua    # Watch/Read callouts; listed by path, not here
@@ -202,6 +210,7 @@ The formulas after them exercise `math-xrefs.lua`, which `tests/check.sh` assert
 The accessibility cases at the end of `example.qmd` are asserted by `tests/check-a11y.js`, which `tests/check.sh` runs and which needs Node and Playwright.
 `tests/check-collapse-all.js`, which needs the same two, asserts the collapse-all button on that page.
 `tests/check-zoom-equations.js`, which needs the same two, asserts the zoomable equations on that page.
+`tests/check-slide-room.js`, which needs the same two, asserts `slide-room.lua` on `tests/slide-room.qmd`.
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
 `breakable-code-figures.lua` acts only on PDF output too:
 `tests/check-code-figures.py`, which `tests/check.sh` runs, renders its cases to LaTeX and asserts them.

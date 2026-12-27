@@ -1,6 +1,6 @@
 title: qwx
 author: Morrison Lab
-version: 0.12.0
+version: 0.14.0
 quarto-required: ">=1.4.0"
 contributes:
   filters:
@@ -13,3 +13,4 @@ contributes:
     - apostrophes.lua
     - collapse-all.lua
     - zoom-equations.lua
+    - slide-room.lua
