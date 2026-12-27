@@ -28,6 +28,12 @@ A callout that a formula cannot cite.
 
 :::
 
+[A **cog** is defined on inline text]{#def-cog}, not in a div.
+
+[]{#def-class-first}
+
+The empty label before this sentence keeps old links to a div that moved to another page.
+
 ## A section that a formula cannot cite {#sec-far}
 
 A fenced example is not a definition:

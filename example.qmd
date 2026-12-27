@@ -51,6 +51,11 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - A link into a folder follows the id too: [moved into a folder](other.qmd#def-class-first).
 - A link to a page in a folder that the filter does not read is left alone: [in another folder](extras/unscanned.qmd#def-gap).
 - A link to an id that no page defines is left alone: [unknown](other.qmd#def-nowhere).
+- A label on inline text is found on another page: [a cog](#def-cog).
+- A div wins over an empty label with the same id: [not the empty label](#def-class-first).
+- A link to an id that only inline code shows, `[x]{#def-in-code}`, stays as written, with a warning: [in code](#def-in-code).
+- A link to an id in raw HTML on this page brings no warning: <span id="def-raw">raw</span>, [to raw](#def-raw).
+- A link to an unknown figure brings no warning, because a chunk label can define it: [a figure](#fig-unknown).
 
 ::: {#def-sprocket aliases="def-old-sprocket"}
 
