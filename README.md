@@ -4,7 +4,7 @@ qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
 that will hold what the lab's notes sites share:
 the Lua filters, and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `label-first.lua`, `breakable-code-figures.lua` and `watch-callouts.lua`.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
 The Racket engine lives in the qwt template instead, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
@@ -34,7 +34,7 @@ filters:
   - qwx
 ```
 
-That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua` and `zoom-equations.lua`.
+That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, and `zoom-equations.lua`.
 A site that lists the filters by path instead adds `_extensions/Morrison-Lab/qwx/a11y.lua`.
 
 A div holds only one id, so `cross-page-refs.lua` lets a div name the old ids it still answers to
@@ -86,7 +86,7 @@ and one that is still too wide is also scaled down to the line.
 A display that numbers its own rows, as with `\tag`, or that holds a footnote or `\verb`, is left alone.
 Set `qwx-fit-equations: false` in a page's front matter to turn it off.
 
-`handout-numbers.lua` numbers definitions, theorems, exercises and the like 1, 2, 3, ... through a whole PDF handout, as the web page does
+`handout-numbers.lua` numbers definitions, theorems, exercises, and the like 1, 2, 3, ... through a whole PDF handout, as the web page does
 ([qwx#38](https://github.com/Morrison-Lab/qwx/issues/38)).
 Without it, Quarto restarts every count at each section, so one handout can hold several results called "Theorem 0.1".
 It leaves a book alone, and any page that sets the `crossref` option `chapters`.

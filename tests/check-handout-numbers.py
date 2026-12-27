@@ -7,7 +7,7 @@ Renders one page as a PDF with the filter, then checks that:
 - a site's own copy of the same LaTeX in its header does no harm;
 - `qwx-handout-numbers: false` turns the filter off;
 - a document class with chapters counts through the page too;
-- a page that sets the `crossref` option `chapters` is left alone.
+- a page that sets the `crossref` option `chapters` is left alone, and so is a book.
 
 As a control, the same page without the filter must restart its counts,
 or the first check could not fail.
@@ -43,6 +43,15 @@ USE_FILTER = "filters: [handout-numbers.lua]\n"
 
 CHAPTERS = "crossref:\n  chapters: true\n"
 
+BOOK = """project:
+  type: book
+book:
+  title: T
+  chapters: [index.qmd, one.qmd]
+format: pdf
+filters: [handout-numbers.lua]
+"""
+
 OWN_COPY = r"""header-includes: |
   \makeatletter
   \AtBeginDocument{%
@@ -64,22 +73,35 @@ def body():
     return "\n".join(parts)
 
 
-def render(options, documentclass="scrartcl"):
-    """Return the text of the PDF rendered with these front matter lines."""
-    head = HEAD.replace("CLASS", documentclass).replace("OPTIONS", options)
+def pdf_text(files, output):
+    """Render these files as one Quarto project folder and return the text of its PDF."""
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         shutil.copy(FILTER, folder)
-        (folder / "doc.qmd").write_text(head + body(), encoding="utf-8")
-        command = ["quarto", "render", "doc.qmd", "--to", "pdf"]
+        for name, text in files.items():
+            (folder / name).write_text(text, encoding="utf-8")
+        command = ["quarto", "render", "--to", "pdf"]
         done = subprocess.run(command, cwd=folder, capture_output=True, text=True, check=False)
         if done.returncode != 0:
-            sys.exit(f"FAIL: the page did not render\n{done.stderr[-3000:]}")
-        text = subprocess.run(
-            ["pdftotext", "-layout", "doc.pdf", "-"],
+            sys.exit(f"FAIL: the PDF did not render\n{done.stderr[-3000:]}")
+        done = subprocess.run(
+            ["pdftotext", "-layout", output, "-"],
             cwd=folder, capture_output=True, text=True, check=True,
         )
-    return text.stdout
+    return done.stdout
+
+
+def render(options, documentclass="scrartcl"):
+    """The text of the page rendered with these front matter lines."""
+    head = HEAD.replace("CLASS", documentclass).replace("OPTIONS", options)
+    files = {"_quarto.yml": "project:\n  type: default\n", "doc.qmd": head + body()}
+    return pdf_text(files, "doc.pdf")
+
+
+def render_book():
+    """The text of a book whose second chapter holds the page's divs."""
+    files = {"_quarto.yml": BOOK, "index.qmd": "# Preface\n", "one.qmd": body()}
+    return pdf_text(files, "_book/T.pdf")
 
 
 def numbers(text, name):
@@ -106,7 +128,9 @@ CASES = {
 
 def main():
     with ThreadPoolExecutor(max_workers=3) as pool:
+        book = pool.submit(render_book)
         texts = dict(zip(CASES, pool.map(lambda case: render(*case), CASES.values())))
+        book_definitions = numbers(book.result(), "Definition")
 
     failures = []
     for case in ("filter", "own copy", "class with chapters"):
@@ -118,6 +142,8 @@ def main():
             failures.append(f"{case}: expected every count to restart in each section")
     if texts["crossref chapters"] != texts["crossref chapters, control"]:
         failures.append("crossref chapters: the filter changed the numbers")
+    if not book_definitions or any("." not in number for number in book_definitions):
+        failures.append(f"a book: expected numbers within a chapter, got {book_definitions}")
 
     if failures:
         sys.exit("\n".join(f"FAIL: {failure}" for failure in failures))

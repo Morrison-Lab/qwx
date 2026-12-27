@@ -1,5 +1,5 @@
 --[[
-Number definitions, theorems, exercises and the like in a PDF handout
+Number definitions, theorems, exercises, and the like in a PDF handout
 as the web page numbers them: 1, 2, 3, ... through the whole page.
 
 Quarto declares each LaTeX theorem environment to count within a section,
