@@ -60,6 +60,8 @@ grep -q "qwx-a11y-$qwx_version/" "$html" || fail "a11y.lua's dependency version 
 node tests/check-a11y.js "$html" || fail "accessibility fixes (tests/check-a11y.js)"
 node tests/check-collapse-all.js "$html" || fail "the collapse-all button (tests/check-collapse-all.js)"
 node tests/check-zoom-equations.js "$html" || fail "zoomable equations (tests/check-zoom-equations.js)"
+quarto render tests/slide-room.qmd > /tmp/qwx-slides.log 2>&1 || { cat /tmp/qwx-slides.log >&2; fail "tests/slide-room.qmd did not render"; }
+node tests/check-slide-room.js || fail "room below a scrolling slide (tests/check-slide-room.js)"
 grep -q 'id="watch-example-lecture" class="watch-anchor"' "$html" || fail "a Watch box was not anchored from its first link"
 grep -q 'id="watch-example-lecture-2" class="watch-anchor"' "$html" || fail "a repeated Watch anchor was not made unique"
 grep -q 'id="watch-kept" class="watch-anchor"' "$html" || fail "an author-written Read box id was not moved to its anchor"
