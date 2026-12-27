@@ -6,24 +6,36 @@
   // Screen pixels the controls take up at the bottom of the window.
   var ROOM = 48;
 
+  // The room is a spacer after the content, not padding on the slide: padding
+  // shrinks the box that percentage heights (such as an image's maximum) are
+  // taken from, so the content would change, and the slide could flicker.
+  function addStyle() {
+    var style = document.createElement("style");
+    style.textContent = ".reveal .slides section.qwx-slide-room::after {" +
+      ' content: ""; display: block; clear: both; height: var(--qwx-slide-room); }';
+    document.head.appendChild(style);
+  }
+
   function fit(slide) {
     // A hidden slide has no height; it is fitted when it is shown.
     if (!slide.clientHeight) return;
-    var padding = parseFloat(slide.style.paddingBottom) || 0;
+    var added = parseFloat(slide.style.getPropertyValue("--qwx-slide-room")) || 0;
     // The content's height without the room added last time. Measuring this
-    // way, with the padding left in place, keeps the reader's scroll position.
+    // way, with the room left in place, keeps the reader's scroll position.
     var scrolls = /auto|scroll/.test(getComputedStyle(slide).overflowY) &&
-      slide.scrollHeight - padding > slide.clientHeight + 1;
+      slide.scrollHeight - added > slide.clientHeight + 1;
     // The slide is scaled to the window, so divide to get slide pixels.
     var room = scrolls ? Math.round(ROOM / (window.Reveal.getScale() || 1)) : 0;
-    if (room === padding) return;
-    slide.style.boxSizing = room ? "border-box" : "";
-    slide.style.paddingBottom = room ? room + "px" : "";
+    if (room === added) return;
+    slide.classList.toggle("qwx-slide-room", room > 0);
+    if (room) slide.style.setProperty("--qwx-slide-room", room + "px");
+    else slide.style.removeProperty("--qwx-slide-room");
   }
 
   function start() {
     // The print view lays each slide out on pages, with no controls over it.
     if (/print-pdf|view=print/.test(window.location.search)) return;
+    addStyle();
     var fitCurrent = function () {
       var slide = window.Reveal.getCurrentSlide();
       if (slide) fit(slide);

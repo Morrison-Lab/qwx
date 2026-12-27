@@ -25,3 +25,10 @@ The last line.
 ```{=html}
 <details><summary>Show</summary><div style="height: 900px">Tall block</div></details>
 ```
+
+## {#percent}
+
+```{=html}
+<div style="height: 100%">A block as tall as the slide.</div>
+<div style="height: 30px">A short last line.</div>
+```
