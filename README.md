@@ -4,7 +4,7 @@ qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
 that will hold what the lab's notes sites share:
 the Lua filters, and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `slide-room.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `handout-symbols.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `slide-room.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
 The Racket engine lives in the qwt template instead, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
@@ -34,7 +34,7 @@ filters:
   - qwx
 ```
 
-That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, and `slide-room.lua`.
+That runs `cross-site-xrefs.lua`, then `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `handout-symbols.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, and `slide-room.lua`.
 A site that lists the filters by path instead adds `_extensions/Morrison-Lab/qwx/a11y.lua`.
 
 A div holds only one id, so `cross-page-refs.lua` lets a div name the old ids it still answers to
@@ -92,6 +92,16 @@ Without it, Quarto restarts every count at each section, so one handout can hold
 It leaves a book alone, and any page that sets the `crossref` option `chapters`.
 A site that has the same `\counterwithout` lines in its own PDF header can delete them.
 Set `qwx-handout-numbers: false` in a page's front matter to turn it off.
+
+`handout-symbols.lua` prints ϙ, Ϙ, β, λ, ≤, and ≥ in a PDF whose font lacks them,
+as Latin Modern, the default font, does
+([#44](https://github.com/Morrison-Lab/qwx/issues/44)).
+LaTeX otherwise leaves them out, so an odds ratio written with the shared macros lost its symbol.
+It needs LuaLaTeX (Quarto's default) or XeLaTeX, and does nothing under pdfLaTeX.
+The koppas come from New Computer Modern, whose TeX package Quarto installs when a page needs it.
+Set `qwx-handout-symbols: strict` in a site's `_quarto.yml`
+to stop the build at any other character that the font lacks, instead of leaving it out.
+Set `qwx-handout-symbols: false` in a page's front matter to turn it off.
 
 `apostrophes.lua` prints the apostrophe in `[Hutchinson](url)'s` as an apostrophe
 ([lds#4245](https://github.com/Morrison-Lab/lds/issues/4245)).
@@ -167,6 +177,7 @@ format:
 │       ├── a11y.lua              # attaches a11y.css and a11y.js (HTML)
 │       ├── fit-equations.lua     # wide display equations (PDF)
 │       ├── handout-numbers.lua   # theorem numbers through the whole page (PDF)
+│       ├── handout-symbols.lua   # characters the PDF font lacks, such as ϙ
 │       ├── apostrophes.lua       # apostrophes after links and other markup
 │       ├── collapse-all.lua      # the collapse-all button (HTML)
 │       ├── zoom-equations.lua    # zoomable display equations (HTML)
@@ -216,5 +227,6 @@ The accessibility cases at the end of `example.qmd` are asserted by `tests/check
 `tests/check-code-figures.py`, which `tests/check.sh` runs, renders its cases to LaTeX and asserts them.
 `fit-equations.lua` acts only on PDF output as well:
 `tests/check-fit-equations.py`, which `tests/check.sh` runs and which needs LaTeX and `pdftotext`, renders its cases to PDF and asserts them.
-`tests/check-handout-numbers.py` does the same for `handout-numbers.lua`.
+`tests/check-handout-numbers.py` does the same for `handout-numbers.lua`,
+and `tests/check-handout-symbols.py` for `handout-symbols.lua`.
 The Watch and Read boxes at the end of `example.qmd` exercise `watch-callouts.lua`, and `tests/check.sh` asserts their anchors and folding.
