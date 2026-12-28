@@ -55,6 +55,12 @@ so a div can move to another page without an edit to the links that name its old
 The filter sees the ids of divs and of headings with a `sec-` id, on pages at the site root and in `chapters/` (`PAGE_DIRS` in the filter);
 a link to any other id, such as a chunk's label, stays as written.
 
+In a PDF or Word handout, a link to another page or file of the same site gets its full address,
+so `[text](page.qmd#def-gap)` opens the published page.
+Quarto leaves the source path there, which opens nothing.
+The address comes from the `site-url` in `_quarto-website.yml` or `_quarto.yml`;
+without one, the links stay as written.
+
 A citation keeps the text around its id when the div is on another page:
 `[see @def-gap, part 2]` prints "see", then the link, then ", part 2".
 `[-@def-gap]` links the div's title without the word "Definition";
@@ -222,6 +228,7 @@ The accessibility cases at the end of `example.qmd` are asserted by `tests/check
 `tests/check-collapse-all.js`, which needs the same two, asserts the collapse-all button on that page.
 `tests/check-zoom-equations.js`, which needs the same two, asserts the zoomable equations on that page.
 `tests/check-slide-room.js`, which needs the same two, asserts `slide-room.lua` on `tests/slide-room.qmd`.
+`tests/check-handout-links.py` renders a small site of its own and asserts the full addresses in a handout.
 `label-first.lua` has no example, because it only acts on PDF output of a callout split across pages.
 `breakable-code-figures.lua` acts only on PDF output too:
 `tests/check-code-figures.py`, which `tests/check.sh` runs, renders its cases to LaTeX and asserts them.
