@@ -22,6 +22,10 @@ SITE = "https://example.org/notes/"
 
 CONFIG = """project:
   type: website
+  render:
+    - "*.qmd"
+    - "chapters/*.qmd"
+    - "!draft.qmd"
 website:
   title: t
 {site}
@@ -37,12 +41,16 @@ LINKS = {
     "same folder": ("near.qmd#def-near", SITE + "chapters/near.html#def-near"),
     "data file": ("data/x.csv", SITE + "chapters/data/x.csv"),
     "folder": ("../demo/", SITE + "demo/"),
+    "from the site root": ("/other.qmd#def-gear", SITE + "other.html#def-gear"),
+    "query": ("../other.qmd?q=gear#def-gear", SITE + "other.html?q=gear#def-gear"),
+    "excluded page": ("../draft.qmd", "../draft.qmd"),
     "web address": ("https://example.com/a.qmd#b", "https://example.com/a.qmd#b"),
     "mail address": ("mailto:a@example.com", "mailto:a@example.com"),
     "missing page": ("../missing.qmd#def-none", "../missing.qmd#def-none"),
 }
 
 FILES = {
+    "draft.qmd": "---\ntitle: d\n---\n\nNot published.\n",
     "other.qmd": "---\ntitle: o\n---\n\n::: {#def-gear}\n\nA **gear**.\n\n:::\n\n# A heading\n",
     "renamed.qmd": "---\ntitle: r\nformat:\n  html:\n    output-file: custom.html\n---\n\n"
                    "::: {#def-cam}\n\nA **cam**.\n\n:::\n",
