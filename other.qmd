@@ -33,6 +33,9 @@ A callout that a formula cannot cite.
 []{#def-class-first}
 
 The empty label before this sentence keeps old links to a div that moved to another page.
+On this page too, a citation of that id goes to the div: @def-class-first, and so does [a link](#def-class-first).
+
+[A **pinion** has a quoted value before its id]{data-note="a # and a }" #def-pinion}.
 
 ## A section that a formula cannot cite {#sec-far}
 

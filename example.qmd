@@ -54,6 +54,9 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - A label on inline text is found on another page: [a cog](#def-cog).
 - A div wins over an empty label with the same id: [not the empty label](#def-class-first).
 - A link to an id that only inline code shows, `[x]{#def-in-code}`, stays as written, with a warning: [in code](#def-in-code).
+- The same holds for a code span with more backticks, ``a ` and [x]{#def-in-long-code}``: [in long code](#def-in-long-code).
+- The same holds for an id in a quoted value, [note]{data-note="[x]{#def-in-value}"}: [in a value](#def-in-value).
+- A label on inline text is found past a quoted value: [a pinion](#def-pinion).
 - A link to an id in raw HTML on this page brings no warning: <span id="def-raw">raw</span>, [to raw](#def-raw).
 - A link to an unknown figure brings no warning, because a chunk label can define it: [a figure](#fig-unknown).
 

@@ -134,6 +134,33 @@ local function alias_list(value)
   return out
 end
 
+-- `line` without its code spans. A run of backticks opens a code span that
+-- the next run of the same length closes.
+local function without_code(line)
+  local out = {}
+  local at = 1
+  while true do
+    local from, to = line:find("`+", at)
+    if not from then
+      break
+    end
+    local width = to - from + 1
+    local close_from, close_to = line:find("`+", to + 1)
+    while close_from and close_to - close_from + 1 ~= width do
+      close_from, close_to = line:find("`+", close_to + 1)
+    end
+    table.insert(out, line:sub(at, from - 1))
+    if close_from then
+      at = close_to + 1
+    else
+      table.insert(out, line:sub(from, to))
+      at = to + 1
+    end
+  end
+  table.insert(out, line:sub(at))
+  return table.concat(out)
+end
+
 -- Record each id that `file` defines, with its title, as found on `page`,
 -- in `inline` each id on inline text, such as `[A **gap**]{#def-gap}`,
 -- and in `aliases` each other id that names the same div.
@@ -220,8 +247,10 @@ local function scan(file, page, found, inline, seen, page_dir, site_root, aliase
     if id and not found[id] then
       found[id] = title or ""
     end
-    -- An id inside inline code is an example, not a label.
-    for span_id in line:gsub("`[^`]*`", ""):gmatch("%]{[^}#\"]-#(%a+%-[%w%-_]+)") do
+    -- An id inside inline code or a quoted value is an example, not a label.
+    -- Only a value after "=" is emptied, because prose may quote a label.
+    local prose = without_code(line):gsub('="[^"]*"', '=""')
+    for span_id in prose:gmatch("%]{[^}#]-#(%a+%-[%w%-_]+)") do
       inline[span_id] = true
     end
     ::continue::
@@ -352,13 +381,20 @@ function Pandoc(doc)
       here[el.identifier] = true
     end
   end
+  -- An empty label such as `[]{#def-foo}` keeps old links to a div that moved.
+  -- When the index has the id, the index says whether this page is its home.
+  local function note_span(el)
+    if #el.content > 0 or not index[el.identifier] then
+      note(el)
+    end
+  end
   local function note_raw(el)
     for id in el.text:gmatch("%sid%s*=%s*[\"']([^\"']+)") do
       here[id] = true
     end
   end
   doc:walk({
-    Div = note, Header = note, Span = note, Image = note,
+    Div = note, Header = note, Span = note_span, Image = note,
     RawBlock = note_raw, RawInline = note_raw,
   })
 
