@@ -4,7 +4,7 @@ qwx ("qwt extension") is a [Quarto](https://quarto.org/) extension
 that will hold what the lab's notes sites share:
 the Lua filters, and later the shared theme and page scripts
 ([qwt#202](https://github.com/Morrison-Lab/qwt/issues/202)).
-So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `handout-symbols.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `slide-room.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
+So far it holds `cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `handout-symbols.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `slide-room.lua`, `label-first.lua`, `breakable-code-figures.lua`, `drop-blank-slides.lua`, and `watch-callouts.lua`.
 The Racket engine lives in the qwt template instead, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 Sites built from the [qwt](https://github.com/Morrison-Lab/qwt) template will install it
 instead of each maintaining its own version.
@@ -151,6 +151,20 @@ format:
         path: _extensions/Morrison-Lab/qwx/breakable-code-figures.lua
 ```
 
+`drop-blank-slides.lua` drops the slide breaks that would make a blank slide in a reveal.js deck
+([qwx#48](https://github.com/Morrison-Lab/qwx/issues/48)):
+two breaks in a row, or a slide that holds only blocks that print nothing, such as macros, an empty anchor, or speaker notes.
+It keeps those blocks and moves them to the next slide, so a link to an anchor still works.
+It must run after every slide break is resolved, so a site lists it by path, last:
+
+```yaml
+filters:
+  - at: post-quarto
+    path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
+```
+
+It is written for decks that set `shift-heading-level-by: 1` and `slide-level: 2`, as the qwt template does.
+
 `watch-callouts.lua` makes each Watch (`.videos`) and Read (`.reading`) callout foldable and gives it an anchor id ([qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)).
 It must run before coatless-quarto/custom-callout, which turns the div into a callout and drops its id, so a site lists it by path just before that extension's filters:
 
@@ -184,6 +198,7 @@ format:
 │       ├── slide-room.lua        # room below a scrolling slide (revealjs)
 │       ├── label-first.lua       # PDF only; listed by path, not here
 │       ├── breakable-code-figures.lua  # PDF only; listed by path, not here
+│       ├── drop-blank-slides.lua  # revealjs only; listed by path, not here
 │       └── watch-callouts.lua    # Watch/Read callouts; listed by path, not here
 ├── example.qmd               # Example page rendered with the extension
 ├── _quarto.yml               # Quarto project settings
@@ -229,4 +244,6 @@ The accessibility cases at the end of `example.qmd` are asserted by `tests/check
 `tests/check-fit-equations.py`, which `tests/check.sh` runs and which needs LaTeX and `pdftotext`, renders its cases to PDF and asserts them.
 `tests/check-handout-numbers.py` does the same for `handout-numbers.lua`,
 and `tests/check-handout-symbols.py` for `handout-symbols.lua`.
+`tests/check-blank-slides.py`, which `tests/check.sh` runs, renders `tests/blank-slides.qmd` once with `drop-blank-slides.lua` and once without it.
+It checks that the filter leaves no blank slide and loses no content.
 The Watch and Read boxes at the end of `example.qmd` exercise `watch-callouts.lua`, and `tests/check.sh` asserts their anchors and folding.

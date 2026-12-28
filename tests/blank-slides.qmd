@@ -1,0 +1,62 @@
+---
+title: drop-blank-slides cases
+format:
+  revealjs:
+    slide-level: 2
+    shift-heading-level-by: 1
+---
+
+---
+
+# Two breaks in a row
+
+---
+
+---
+
+After two breaks.
+
+---
+
+[]{#anchor-alone}
+
+---
+
+After an anchor.
+
+---
+
+::: {.notes}
+Speaker notes alone.
+:::
+
+```{=tex}
+\newcommand{\alone}{x}
+```
+
+<!-- A comment alone. -->
+
+---
+
+After notes, a macro, and a comment.
+
+---
+
+[]{#anchor-before-heading}
+
+# A heading after an anchor
+
+Text.
+
+---
+
+::: {.styled}
+:::
+
+---
+
+After an empty box with a class.
+
+---
+
+[]{#anchor-at-end}
