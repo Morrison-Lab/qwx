@@ -44,8 +44,10 @@ grep -q '<a href="../other.qmd#def-widget">still up</a>' _site/chapters/nested.h
 grep -q '<a href="other.qmd#def-nowhere">unknown</a>' "$html" || fail "a link to an id that no page defines changed"
 grep -q '<a href="other.html#def-cog">a cog</a>' "$html" || fail "a link to a label on inline text on another page was not followed"
 grep -q '<a href="chapters/nested.html#def-class-first">not the empty label</a>' "$html" || fail "an empty label won over the div with the same id"
+grep -q '<a href="other.html#def-pinion">a pinion</a>' "$html" || fail "a label after a quoted value was not found"
+grep -q 'goes to the div: <a href="chapters/nested.html#def-class-first">Definition: A div whose class and quoted note come before its id</a>, and so does <a href="chapters/nested.html#def-class-first">a link</a>' _site/other.html || fail "an empty label on its own page won over the div that moved"
 grep -q '<a href="#def-in-code">in code</a>' "$html" || fail "an id in inline code was taken for a label"
-for dead in def-in-code def-hidden def-ghost; do
+for dead in def-in-code def-in-long-code def-in-value def-hidden def-ghost; do
   grep -q "the link to #$dead goes nowhere" /tmp/qwx-render.log || fail "no warning for the dead link to $dead"
 done
 if grep -qE 'the link to #(def-raw|fig-unknown|def-cog) goes nowhere' /tmp/qwx-render.log; then fail "a warning for a link that is not known to be dead"; fi
