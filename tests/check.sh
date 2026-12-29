@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run tests/check-code-figures.py, tests/check-fit-equations.py, tests/check-handout-numbers.py, and tests/check-handout-symbols.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it,
+# Run tests/check-code-figures.py, tests/check-fit-equations.py, tests/check-handout-numbers.py, tests/check-handout-symbols.py, and tests/check-blank-slides.py, then render the example site and assert what cross-site-xrefs.lua, cross-page-refs.lua and a11y.lua did to it,
 # and what math-xrefs.lua did to its formulas in HTML and in LaTeX.
 # The a11y half runs tests/check-a11y.js, which needs Node and Playwright.
 set -euo pipefail
@@ -13,6 +13,7 @@ python3 tests/check-code-figures.py || fail "breakable code figures (tests/check
 python3 tests/check-fit-equations.py || fail "wide equations (tests/check-fit-equations.py)"
 python3 tests/check-handout-numbers.py || fail "handout numbers (tests/check-handout-numbers.py)"
 python3 tests/check-handout-symbols.py || fail "handout symbols (tests/check-handout-symbols.py)"
+python3 tests/check-blank-slides.py || fail "blank slides (tests/check-blank-slides.py)"
 
 quarto render --to html > /dev/null 2> /tmp/qwx-render.log || { cat /tmp/qwx-render.log >&2; fail "the example site did not render"; }
 grep -q 'href="custom-name.html#def-renamed"' "$html" || fail "renamed page not linked by its output-file"
