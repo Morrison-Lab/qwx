@@ -88,7 +88,8 @@ def latex_links(tex):
 def main():
     """Compare the links of the three renders with the ones expected."""
     with ThreadPoolExecutor() as pool:
-        handout = pool.submit(render, SITE, "latex", "page.tex")
+        # With a YAML anchor's name before the address, as lds writes it.
+        handout = pool.submit(render, f"&site-url {SITE}", "latex", "page.tex")
         page = pool.submit(render, SITE, "html", "page.html")
         control = pool.submit(render, None, "latex", "page.tex")
     found = latex_links(handout.result())
