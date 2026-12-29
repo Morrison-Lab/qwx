@@ -774,8 +774,8 @@ function Pandoc(doc)
     local targets = doc.meta["page-xrefs-math"]
     if targets then
       for _, target in pairs(targets) do
-        local url = pandoc.utils.stringify(target.url)
-        target.url = published(url) or url
+        local url = target.url and pandoc.utils.stringify(target.url)
+        target.url = url and published(url) or url
       end
       doc.meta["page-xrefs-math"] = targets
     end
