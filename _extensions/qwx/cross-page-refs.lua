@@ -734,36 +734,51 @@ function Pandoc(doc)
   -- or file of this site its full address.
   if not html and site then
     local skip = excluded_pages(root)
+
+    -- The full address of a link's `target`, or nil to leave it as written.
+    local function published(target)
+      local file, rest = target:match("^([^#?]*)(.*)$")
+      if file == "" or file:match("^%a[%w+.-]*:") or file:match("^//") then
+        return nil
+      end
+      local named = from_root(file, current)
+      if not named then
+        return nil
+      end
+      if named == current and on_this_page(rest:sub(2)) then
+        return rest
+      end
+      if named:match("%.qmd$") then
+        local text = not skip[named] and read_file(path.join({ root, named }))
+        if not text then
+          return nil
+        end
+        local front = text:match("^%-%-%-\n(.-)\n%-%-%-")
+        local out = front and html_output_file(front)
+        named = out and (named:match("^(.*/)") or "") .. out
+          or named:gsub("%.qmd$", ".html")
+      elseif file:match("/$") and named ~= "" then
+        named = named .. "/"
+      end
+      return site .. named .. rest
+    end
+
     doc = doc:walk({
       Link = function(link)
-        local file, rest = link.target:match("^([^#?]*)(.*)$")
-        if file == "" or file:match("^%a[%w+.-]*:") or file:match("^//") then
-          return nil
-        end
-        local named = from_root(file, current)
-        if not named then
-          return nil
-        end
-        if named == current and on_this_page(rest:sub(2)) then
-          link.target = rest
-          return link
-        end
-        if named:match("%.qmd$") then
-          local text = not skip[named] and read_file(path.join({ root, named }))
-          if not text then
-            return nil
-          end
-          local front = text:match("^%-%-%-\n(.-)\n%-%-%-")
-          local out = front and html_output_file(front)
-          named = out and (named:match("^(.*/)") or "") .. out
-            or named:gsub("%.qmd$", ".html")
-        elseif file:match("/$") and named ~= "" then
-          named = named .. "/"
-        end
-        link.target = site .. named .. rest
+        link.target = published(link.target) or link.target
         return link
       end,
     })
+    -- The links that math-xrefs.lua will write inside formulas, where a site's
+    -- own filter named the targets.
+    local targets = doc.meta["page-xrefs-math"]
+    if targets then
+      for _, target in pairs(targets) do
+        local url = target.url and pandoc.utils.stringify(target.url)
+        target.url = url and published(url) or url
+      end
+      doc.meta["page-xrefs-math"] = targets
+    end
   end
   return doc
 end

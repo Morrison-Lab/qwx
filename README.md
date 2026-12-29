@@ -58,6 +58,7 @@ a link to any other id, such as a chunk's label, stays as written.
 In a PDF or Word handout, a link to another page or file of the same site gets its full address,
 so `[text](page.qmd#def-gap)` opens the published page.
 Quarto leaves the source path there, which opens nothing.
+A link inside a formula gets its full address too, where a site's own filter, listed before qwx, names its target in `page-xrefs-math`.
 The address comes from the `site-url` in `_quarto-website.yml` or `_quarto.yml`;
 without one, the links stay as written.
 
