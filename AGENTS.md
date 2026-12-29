@@ -28,7 +28,7 @@ The Racket engine lives in qwt, which syncs it to the sites ([qwt#257](https://g
 `quarto add` vendors a copy into each site at `_extensions/Morrison-Lab/qwx/`,
 and the site commits that copy.
 Fix a shared filter here, and never update a site's copy by hand:
-gha's weekly file sync opens the pull request in each site ([gha#3147](https://github.com/Morrison-Lab/gha/pull/3147)),
+gha's [weekly file sync](https://github.com/Morrison-Lab/gha/pull/3147) opens the pull request in each site,
 and an edit made only in a site's copy is lost at the next one.
 
 - `_extensions/qwx/` in this repository is what `quarto add` installs.
