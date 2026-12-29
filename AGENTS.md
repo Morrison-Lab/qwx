@@ -21,7 +21,7 @@ Also follow [*Principles of Scientific Computing*](https://morrison-lab.github.i
 qwx is the Quarto extension that the lab's notes sites (built from
 [qwt](https://github.com/Morrison-Lab/qwt)) install with `quarto add Morrison-Lab/qwx`.
 It is the canonical source of their shared Lua filters:
-`cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `handout-symbols.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `slide-room.lua`, `label-first.lua`, `breakable-code-figures.lua`, and `watch-callouts.lua`.
+`cross-site-xrefs.lua`, `cross-page-refs.lua`, `math-xrefs.lua`, `a11y.lua`, `fit-equations.lua`, `handout-numbers.lua`, `handout-symbols.lua`, `apostrophes.lua`, `collapse-all.lua`, `zoom-equations.lua`, `slide-room.lua`, `label-first.lua`, `breakable-code-figures.lua`, `drop-blank-slides.lua`, and `watch-callouts.lua`.
 Three of them (`a11y`, `collapse-all`, `zoom-equations`) come with a `.css` file and a `.js` file of the same name.
 `slide-room` comes with a `.js` file only.
 The Racket engine lives in qwt, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
@@ -33,17 +33,19 @@ an edit made only in a site's copy is lost at its next update.
 - `_extensions/qwx/` in this repository is what `quarto add` installs.
   Everything a site needs must live under it, and `_extension.yml` must list each filter
   except one that has to run at `post-render` (`label-first.lua`, `breakable-code-figures.lua`): an object-form entry breaks Quarto before 1.10, so a site lists those by path.
+  `drop-blank-slides.lua` runs at `post-quarto`, so a site lists it by path for the same reason.
   A filter that must run at a set place among a site's other filters (`watch-callouts.lua`, before custom-callout) is listed by path too.
 - `example.qmd` exercises the extension; add a case to it for each filter or feature you add.
 - Build and test: `quarto render` from the repository root renders `example.qmd` to `_site/index.html`.
   Check the rendered page, not only the exit code.
 - Bump `version` in `_extension.yml` in any PR that changes what a site installs.
-- `tests/check.sh` renders the example site and asserts what `cross-page-refs.lua`, `math-xrefs.lua` and `watch-callouts.lua` did.
+- `tests/check.sh` renders the example site and asserts what `cross-page-refs.lua`, `math-xrefs.lua`, and `watch-callouts.lua` did.
   Add an assertion for each rule you change, and run it before pushing.
   It also runs `tests/check-code-figures.py`, which holds the cases for `breakable-code-figures.lua`,
   `tests/check-fit-equations.py` (LaTeX and `pdftotext`), which holds those for `fit-equations.lua`,
   `tests/check-handout-numbers.py` (the same two), which holds those for `handout-numbers.lua`,
   `tests/check-handout-symbols.py` (the same two), which holds those for `handout-symbols.lua`,
   `tests/check-handout-links.py`, which holds those for the links in a handout,
+  `tests/check-blank-slides.py`, which holds those for `drop-blank-slides.lua`,
   and `tests/check-a11y.js` (Node and Playwright) on the accessibility cases;
   add a case there for each accessibility fix, and check the fix with axe-core on a live site in all four themes.
