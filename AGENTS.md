@@ -45,6 +45,7 @@ an edit made only in a site's copy is lost at its next update.
   `tests/check-fit-equations.py` (LaTeX and `pdftotext`), which holds those for `fit-equations.lua`,
   `tests/check-handout-numbers.py` (the same two), which holds those for `handout-numbers.lua`,
   `tests/check-handout-symbols.py` (the same two), which holds those for `handout-symbols.lua`,
+  `tests/check-handout-links.py`, which holds those for the links in a handout,
   `tests/check-blank-slides.py`, which holds those for `drop-blank-slides.lua`,
   and `tests/check-a11y.js` (Node and Playwright) on the accessibility cases;
   add a case there for each accessibility fix, and check the fix with axe-core on a live site in all four themes.
