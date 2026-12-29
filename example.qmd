@@ -37,6 +37,7 @@ Cases for each cross-page rule (`tests/check.sh` asserts them):
 - An `output-file` under `docx:` does not rename the HTML page: @def-otherformat.
 - A div's title is found past a blank line: @def-gap.
 - A div's `aliases` attribute makes an old id cite the div, on another page (@def-old-gadget, [old gadget](#def-old-gadget)) and on this one (@def-old-sprocket, [old sprocket](#def-old-sprocket)).
+- A link to another site keeps its id, even one that is an alias here: [elsewhere](https://example.com/page.html#def-old-sprocket).
 
 - The text around a citation stays around its link: [see @def-gap, part 2].
 - A minus sign leaves out the word before the title: [-@def-gap].
