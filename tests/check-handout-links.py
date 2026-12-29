@@ -17,7 +17,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-FILTER = Path(__file__).resolve().parents[1] / "_extensions" / "qwx" / "cross-page-refs.lua"
+FILTERS = Path(__file__).resolve().parents[1] / "_extensions" / "qwx"
 SITE = "https://example.org/notes/"
 
 CONFIG = """project:
@@ -29,7 +29,7 @@ CONFIG = """project:
 website:
   title: t
 {site}
-filters: [cross-page-refs.lua]
+filters: [cross-page-refs.lua, math-xrefs.lua]
 """
 
 # A name for each link, its target in the source, and its target in the handout.
@@ -49,13 +49,22 @@ LINKS = {
     "missing page": ("../missing.qmd#def-none", "../missing.qmd#def-none"),
 }
 
+# What a site's own filter leaves for math-xrefs.lua: the label and the link of
+# a result on another page, cited in a formula.
+MATH_TARGET = """page-xrefs-math:
+  thm-far:
+    label: "Theorem 3"
+    url: "../other.qmd#def-gear"
+"""
+MATH = "$$a = b \\quad \\text{(@thm-far)}$$\n\n"
+
 FILES = {
     "draft.qmd": "---\ntitle: d\n---\n\nNot published.\n",
     "other.qmd": "---\ntitle: o\n---\n\n::: {#def-gear}\n\nA **gear**.\n\n:::\n\n# A heading\n",
     "renamed.qmd": "---\ntitle: r\nformat:\n  html:\n    output-file: custom.html\n---\n\n"
                    "::: {#def-cam}\n\nA **cam**.\n\n:::\n",
     "chapters/near.qmd": "---\ntitle: n\n---\n\n::: {#def-near}\n\nA **near** thing.\n\n:::\n",
-    "chapters/page.qmd": "---\ntitle: p\n---\n\n::: {#def-here}\n\nIn a div, [in a div](near.qmd#def-near).\n\n:::\n\n"
+    "chapters/page.qmd": "---\ntitle: p\n" + MATH_TARGET + "---\n\n" + MATH + "::: {#def-here}\n\nIn a div, [in a div](near.qmd#def-near).\n\n:::\n\n"
                          "[own page](page.qmd#def-here)\n\n"
                          + "\n\n".join(f"[{name}]({source})" for name, (source, _) in LINKS.items())
                          + "\n",
@@ -66,7 +75,8 @@ def render(site_url, to, output):
     """Render chapters/page.qmd of the small site, and return the text of `output`."""
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        shutil.copy(FILTER, folder)
+        for name in ("cross-page-refs.lua", "math-xrefs.lua"):
+            shutil.copy(FILTERS / name, folder)
         line = f"  site-url: {site_url}" if site_url else ""
         (folder / "_quarto.yml").write_text(CONFIG.format(site=line), encoding="utf-8")
         for name, text in FILES.items():
@@ -99,13 +109,17 @@ def main():
         f"{name}: {found.get(name)} instead of {target}"
         for name, target in expected.items() if found.get(name) != target
     ]
+    if "\\href{" + SITE + "other.html\\#def-gear}{\\text{Theorem 3}}" not in handout.result():
+        problems.append("a link in a formula has no full address")
+    if "\\href{../other.html#def-gear}{\\text{Theorem 3}}" not in page.result():
+        problems.append("a link in a formula on the web page is no longer relative")
     if 'href="../other.html#def-gear"' not in page.result():
         problems.append("a link on the web page is no longer relative")
     if latex_links(control.result()).get("page alone") != "../other.qmd":
         problems.append("the control site, with no site-url, has a changed link")
     if problems:
         sys.exit("FAIL: handout links\n" + "\n".join(problems))
-    print(f"ok: {len(expected)} handout links")
+    print(f"ok: {len(expected)} handout links, and one in a formula")
 
 
 if __name__ == "__main__":
