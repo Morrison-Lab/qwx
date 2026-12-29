@@ -91,6 +91,12 @@ function fail(message) {
     .evaluate((a) => getComputedStyle(a).textDecorationLine);
   if (!decoration.includes("underline")) fail("link in running text is not underlined");
 
+  // A div-anchors mark is not a link inside a sentence, so the rule leaves it alone.
+  const mark = await page
+    .locator("main.content p a.div-anchor")
+    .evaluate((a) => getComputedStyle(a).textDecorationLine);
+  if (mark.includes("underline")) fail("a div-anchors mark is underlined");
+
   await browser.close();
   console.log("a11y ok");
 })().catch((e) => fail(String(e)));

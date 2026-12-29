@@ -27,8 +27,9 @@ Three of them (`a11y`, `collapse-all`, `zoom-equations`) come with a `.css` file
 The Racket engine lives in qwt, which syncs it to the sites ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257)).
 `quarto add` vendors a copy into each site at `_extensions/Morrison-Lab/qwx/`,
 and the site commits that copy.
-Fix a shared filter here and update the sites' copies with `quarto update`;
-an edit made only in a site's copy is lost at its next update.
+Fix a shared filter here, and never update a site's copy by hand:
+gha's [weekly file sync](https://github.com/Morrison-Lab/gha/pull/3147) opens the pull request in each site,
+and an edit made only in a site's copy is lost at the next one.
 
 - `_extensions/qwx/` in this repository is what `quarto add` installs.
   Everything a site needs must live under it, and `_extension.yml` must list each filter

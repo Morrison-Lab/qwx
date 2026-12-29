@@ -171,6 +171,13 @@ It folds like the callout before it.
 
 A link in running text, such as [the other page](other.qmd), is underlined.
 
+The section mark that the div-anchors extension puts after a title or a caption is not underlined.
+[]{#marked}`<a class="div-anchor" href="#marked">§</a>`{=html}
+
+```{=html}
+<style>.div-anchor { text-decoration: none; }</style>
+```
+
 A `<details>` block, such as folded code, folds with the callouts (`tests/check-collapse-all.js` asserts the button):
 
 ```{=html}
