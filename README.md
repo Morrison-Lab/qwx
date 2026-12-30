@@ -106,6 +106,7 @@ as Latin Modern, the default font, does
 
 - the koppas ϙ and Ϙ, which the shared macros use for ratios
 - the marks ✅, ❌, and ⚠, drawn as a green check mark, a red cross, and a warning triangle
+- the faces 😊 and 😞 and the robot 🤖, drawn as a green smile, a red frown, and a black robot
 - the lines of a folder tree, such as ├── and │
 - these math characters, even in code: β, λ, μ, ν, ≤, ≥, ≠, ≈, ∘, ℕ, and ℍ <!-- check-number-sets: allow: lists the characters the filter prints -->
 - the Command key's sign, ⌘
@@ -113,12 +114,15 @@ as Latin Modern, the default font, does
 
 LaTeX otherwise leaves them out, so an odds ratio lost its symbol, and a table of ✅ and ❌ had empty cells.
 It needs LuaLaTeX (Quarto's default) or XeLaTeX, and does nothing under pdfLaTeX.
-Under XeLaTeX, ✅, ❌, and ⚠ look right but copy out of the PDF as other characters.
-The koppas, ⌘, and the tree lines come from the TeX package `newcomputermodern`, and ⚠ comes from `fontawesome5`.
+✅, ❌, ⚠, the faces, and the robot do not copy out of the PDF as themselves.
+Under LuaLaTeX, ✅ and ❌ copy as ✓ and ✗, and the others copy as their names, such as "SMILE".
+Under XeLaTeX, they copy as unrelated characters.
+The koppas, ⌘, and the tree lines come from the TeX package `newcomputermodern`, and ⚠, the faces, and the robot come from `fontawesome5`.
 Quarto installs either package when a page needs it;
 where a build cannot install packages, add them to its TeX installation.
 Set `qwx-handout-symbols: strict` in a site's `_quarto.yml`
 to stop the build at any other character that the font lacks, instead of leaving it out.
+The LaTeX log then names the character on its `Missing character` line.
 Set `qwx-handout-symbols: false` in a page's front matter to turn it off.
 
 `apostrophes.lua` prints the apostrophe in `[Hutchinson](url)'s` as an apostrophe

@@ -37,7 +37,8 @@ OPTIONS---
 """
 
 # The character on the page, and the text that the PDF holds for it after NFKC.
-# ✅ and ❌ are drawn as a check mark and a cross, and ⚠ is an icon whose font gives it a name.
+# ✅ and ❌ are drawn as a check mark and a cross.
+# ⚠, the faces, and the robot are icons whose font gives them names.
 PRINTED = {
     **{symbol: symbol for symbol in "ϙϘβλμν≤≥≠≈∘⌘─│┌┐└┘├┤┬┴┼"},
     "ℕ": "N",
@@ -45,6 +46,9 @@ PRINTED = {
     "✅": "✓",
     "❌": "✗",
     "⚠": "Exclamation-Triangle",
+    "😊": "SMILE",
+    "😞": "Frown",
+    "🤖": "ROBOT",
 }
 SYMBOLS = "".join(PRINTED)
 
