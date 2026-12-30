@@ -107,7 +107,7 @@ as Latin Modern, the default font, does
 - the koppas ϙ and Ϙ, which the shared macros use for ratios
 - the marks ✅, ❌, and ⚠, drawn as a green check mark, a red cross, and a warning triangle
 - the lines of a folder tree, such as ├── and │
-- these math characters, whether in text or in code: β, λ, μ, ν, ≤, ≥, ≠, ≈, ∘, ℕ, and ℍ <!-- check-number-sets: allow: lists the characters the filter prints -->
+- these math characters, even in code: β, λ, μ, ν, ≤, ≥, ≠, ≈, ∘, ℕ, and ℍ <!-- check-number-sets: allow: lists the characters the filter prints -->
 - the Command key's sign, ⌘
 - the narrow no-break space (U+202F), in code blocks
 
