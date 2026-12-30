@@ -114,12 +114,15 @@ as Latin Modern, the default font, does
 
 LaTeX otherwise leaves them out, so an odds ratio lost its symbol, and a table of ✅ and ❌ had empty cells.
 It needs LuaLaTeX (Quarto's default) or XeLaTeX, and does nothing under pdfLaTeX.
-Under XeLaTeX, ✅, ❌, ⚠, the faces, and the robot look right but copy out of the PDF as other characters.
+✅, ❌, ⚠, the faces, and the robot do not copy out of the PDF as themselves.
+Under LuaLaTeX, ✅ and ❌ copy as ✓ and ✗, and the others copy as their names, such as "SMILE".
+Under XeLaTeX, they copy as unrelated characters.
 The koppas, ⌘, and the tree lines come from the TeX package `newcomputermodern`, and ⚠, the faces, and the robot come from `fontawesome5`.
 Quarto installs either package when a page needs it;
 where a build cannot install packages, add them to its TeX installation.
 Set `qwx-handout-symbols: strict` in a site's `_quarto.yml`
 to stop the build at any other character that the font lacks, instead of leaving it out.
+The LaTeX log then names the character on its `Missing character` line.
 Set `qwx-handout-symbols: false` in a page's front matter to turn it off.
 
 `apostrophes.lua` prints the apostrophe in `[Hutchinson](url)'s` as an apostrophe
