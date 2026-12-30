@@ -46,6 +46,12 @@ async function serveLocalMathJax(page) {
     const equations = page.locator('main mjx-container[display="true"]');
     if ((await buttons.count()) !== (await equations.count())) fail("not one button per display equation" + where);
 
+    // Each button names its own equation, by the number the page shows.
+    const names = await buttons.evaluateAll((all) => all.map((el) => el.getAttribute("aria-label")));
+    if (new Set(names).size !== names.length) fail("two zoom buttons share a name: " + names.join(", ") + where);
+    const named = await page.locator("#eq-example-doubling .qwx-zoom-open").getAttribute("aria-label");
+    if (named !== "Zoom equation 1") fail("the button of equation 1 is named " + named + where);
+
     const dialog = page.locator("dialog.qwx-zoom");
     const equation = equations.first();
     const before = await equation.locator("mjx-math").first().boundingBox();

@@ -124,7 +124,11 @@ Set `qwx-collapse-all: false` in a page's front matter to turn it off.
 `zoom-equations.lua` attaches `zoom-equations.css` and `zoom-equations.js` to HTML pages (not slides).
 A click or tap on a display equation opens it in a larger view, as Quarto's lightbox does for an image
 ([rme#745](https://github.com/Morrison-Lab/rme/issues/745)).
-A keyboard reaches the same view through a "Zoom equation" button that shows when it takes focus.
+A click on a symbol opens the view too, instead of starting MathJax's explorer there.
+A keyboard still explores the equation as before:
+the Tab key reaches it, and the arrow keys move through its parts.
+A keyboard reaches the larger view through a button that shows when it takes focus.
+Its name holds the equation's number, as in "Zoom equation 3", or "Zoom unnumbered equation 2" for one without a number.
 Set `qwx-zoom-equations: false` in a page's front matter to turn it off.
 
 `slide-room.lua` attaches `slide-room.js` to reveal.js slides.
@@ -203,6 +207,7 @@ format:
 │       ├── collapse-all.lua      # the collapse-all button (HTML)
 │       ├── zoom-equations.lua    # zoomable display equations (HTML)
 │       ├── slide-room.lua        # room below a scrolling slide (revealjs)
+│       ├── version.lua           # the qwx version, shared by the filters above; not a filter
 │       ├── label-first.lua       # PDF only; listed by path, not here
 │       ├── breakable-code-figures.lua  # PDF only; listed by path, not here
 │       ├── drop-blank-slides.lua  # revealjs only; listed by path, not here
