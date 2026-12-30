@@ -106,6 +106,7 @@ as Latin Modern, the default font, does
 
 - the koppas ϙ and Ϙ, which the shared macros use for ratios
 - the marks ✅, ❌, and ⚠, drawn as a green check mark, a red cross, and a warning triangle
+- the faces 😊 and 😞 and the robot 🤖, drawn as a green smile, a red frown, and a black robot
 - the lines of a folder tree, such as ├── and │
 - these math characters, even in code: β, λ, μ, ν, ≤, ≥, ≠, ≈, ∘, ℕ, and ℍ <!-- check-number-sets: allow: lists the characters the filter prints -->
 - the Command key's sign, ⌘
@@ -113,8 +114,8 @@ as Latin Modern, the default font, does
 
 LaTeX otherwise leaves them out, so an odds ratio lost its symbol, and a table of ✅ and ❌ had empty cells.
 It needs LuaLaTeX (Quarto's default) or XeLaTeX, and does nothing under pdfLaTeX.
-Under XeLaTeX, ✅, ❌, and ⚠ look right but copy out of the PDF as other characters.
-The koppas, ⌘, and the tree lines come from the TeX package `newcomputermodern`, and ⚠ comes from `fontawesome5`.
+Under XeLaTeX, ✅, ❌, ⚠, the faces, and the robot look right but copy out of the PDF as other characters.
+The koppas, ⌘, and the tree lines come from the TeX package `newcomputermodern`, and ⚠, the faces, and the robot come from `fontawesome5`.
 Quarto installs either package when a page needs it;
 where a build cannot install packages, add them to its TeX installation.
 Set `qwx-handout-symbols: strict` in a site's `_quarto.yml`
