@@ -15,7 +15,7 @@ Otherwise it comes from one of the tables below:
 another font, a LaTeX command, or math.
 Quarto installs the TeX package of a font when it is missing,
 and a font is loaded only where one of its characters is printed,
-so a page without them does not need it.
+so a page without those characters does not need that font.
 
 `qwx-handout-symbols: strict` also stops the build at any other character that the font lacks,
 so that a new one is noticed instead of left out (Morrison-Lab/psw#395).

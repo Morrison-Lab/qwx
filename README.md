@@ -109,11 +109,14 @@ as Latin Modern, the default font, does
 - the lines of a folder tree, such as ├── and │
 - the math characters β, λ, μ, ν, ≤, ≥, ≠, ≈, ∘, ℕ, and ℍ, typed as text or in code
 - the Command key's sign, ⌘
-- the narrow no-break space (U+202F)
+- the narrow no-break space (U+202F), in code blocks
 
 LaTeX otherwise leaves them out, so an odds ratio lost its symbol, and a table of ✅ and ❌ had empty cells.
 It needs LuaLaTeX (Quarto's default) or XeLaTeX, and does nothing under pdfLaTeX.
-Some of them come from other fonts, whose TeX packages Quarto installs when a page needs them.
+Under XeLaTeX, ✅, ❌, and ⚠ look right but copy out of the PDF as other characters.
+The koppas, ⌘, and the tree lines come from the TeX package `newcomputermodern`, and ⚠ comes from `fontawesome5`.
+Quarto installs either package when a page needs it;
+where a build cannot install packages, add them to its TeX installation.
 Set `qwx-handout-symbols: strict` in a site's `_quarto.yml`
 to stop the build at any other character that the font lacks, instead of leaving it out.
 Set `qwx-handout-symbols: false` in a page's front matter to turn it off.

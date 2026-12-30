@@ -6,7 +6,8 @@ Renders one page as a PDF with the filter, then checks that:
 - each character in `SYMBOLS` prints in text, bold, italics, a heading, math, and code;
 - they print in a code block that is the first place to use them;
 - a folder tree in a code block keeps its lines, and its columns stay aligned;
-- a narrow no-break space and an emoji mark do not count as lost characters;
+- a narrow no-break space in a code block does not count as a lost character,
+  and neither does an emoji mark under XeLaTeX (LuaLaTeX drops that mark by itself);
 - a site's own header that defines the same characters does no harm;
 - `qwx-handout-symbols: false` turns the filter off;
 - `qwx-handout-symbols: strict` keeps those symbols, and stops the build at another lost character;
@@ -85,8 +86,9 @@ STRICT = "qwx-handout-symbols: strict\n"
 # Latin Modern has no Japanese, and the filter does not supply any.
 OTHER_LOST = "Plain text \u65e5.\n"
 
-# An emoji mark after ⚠, and a narrow no-break space.
-UNSEEN = "Mark \u26a0\ufe0f and 5\u202fkm.\n"
+# Pandoc itself turns this space into LaTeX's `\\,` outside code blocks.
+NARROW_SPACE = "```\n5\u202fkm\n```\n"
+EMOJI_MARK = "Mark \u26a0\ufe0f.\n"
 
 # Every comment starts in the same column.
 TREE = """```
@@ -117,10 +119,10 @@ def render(options, body, engine="lualatex"):
     return unicodedata.normalize("NFKC", pdf_text(FILTER, files, "doc.pdf"))
 
 
-def builds(options, body):
+def builds(options, body, engine="lualatex"):
     """Whether a page renders."""
     try:
-        render(options, body)
+        render(options, body, engine)
     except SystemExit:
         return False
     return True
@@ -132,7 +134,7 @@ def lost(text):
     for line in text.splitlines():
         for name in LINES:
             if line.strip().startswith(name):
-                printed[name] = line
+                printed[name] = line.strip().removeprefix(name)
     missing = {name: [s for s in SYMBOLS if PRINTED[s] not in line] for name, line in printed.items()}
     return {name: symbols for name, symbols in missing.items() if symbols}
 
@@ -159,8 +161,10 @@ def main():
         failures.append("another lost character stopped the build without `strict`")
     if builds(USE_FILTER + STRICT, OTHER_LOST):
         failures.append("strict: another lost character did not stop the build")
-    if not builds(USE_FILTER + STRICT, UNSEEN):
-        failures.append("strict: an emoji mark or a narrow space stopped the build")
+    if not builds(USE_FILTER + STRICT, NARROW_SPACE):
+        failures.append("strict: a narrow space in a code block stopped the build")
+    if not builds(USE_FILTER + STRICT, EMOJI_MARK, "xelatex"):
+        failures.append("strict: an emoji mark stopped the XeLaTeX build")
     code_first = [line.strip() for line in texts["code first"].splitlines() if line.strip()]
     if code_first[1:] != ["Block " + "".join(PRINTED.values()), "1"]:
         failures.append(f"code first: {code_first[:9]}")
