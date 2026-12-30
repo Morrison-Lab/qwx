@@ -51,6 +51,10 @@ async function serveLocalMathJax(page) {
     if (new Set(names).size !== names.length) fail("two zoom buttons share a name: " + names.join(", ") + where);
     const named = await page.locator("#eq-example-doubling .qwx-zoom-open").getAttribute("aria-label");
     if (named !== "Zoom equation 1") fail("the button of equation 1 is named " + named + where);
+    // example.qmd has one display with no number and one whose tag holds braces.
+    for (const name of ["Zoom unnumbered equation 1", "Zoom equation A1"]) {
+      if (!names.includes(name)) fail("no button is named " + name + where);
+    }
 
     const dialog = page.locator("dialog.qwx-zoom");
     const equation = equations.first();

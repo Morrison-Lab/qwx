@@ -157,8 +157,9 @@
   // drawn from a font or a path, so its text cannot be relied on.
   function shownNumber(container) {
     var item = window.MathJax.startup.document.getMathItemsWithin(container)[0];
-    var tag = item && item.math.match(/\\tag\*?\{([^{}]*)\}/);
-    return tag ? tag[1].trim() : "";
+    // One level of braces inside the tag, as in \tag{\text{A1}}.
+    var tag = item && item.math.match(/\\tag\*?\{((?:[^{}]|\{[^{}]*\})*)\}/);
+    return tag ? tag[1].replace(/\\[a-zA-Z]+|[{}$]/g, "").trim() : "";
   }
 
   // Name each button for its own equation: a screen reader lists the buttons

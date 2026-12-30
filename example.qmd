@@ -109,6 +109,12 @@ $$
 A label on its own line, as in the display before this sentence, numbers nothing.
 
 $$
+1 = 1 \tag{\text{A1}}
+$$
+
+The zoom button names a hand-written tag too, without its braces.
+
+$$
 x = x
 $$ {#eq-example-attributes alt="x equals x"}
 
