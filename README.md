@@ -100,12 +100,20 @@ It leaves a book alone, and any page that sets the `crossref` option `chapters`.
 A site that has the same `\counterwithout` lines in its own PDF header can delete them.
 Set `qwx-handout-numbers: false` in a page's front matter to turn it off.
 
-`handout-symbols.lua` prints ϙ, Ϙ, β, λ, ≤, and ≥ in a PDF whose font lacks them,
+`handout-symbols.lua` prints these characters in a PDF whose font lacks them,
 as Latin Modern, the default font, does
-([#44](https://github.com/Morrison-Lab/qwx/issues/44)).
-LaTeX otherwise leaves them out, so an odds ratio written with the shared macros lost its symbol.
+([#44](https://github.com/Morrison-Lab/qwx/issues/44), [psw#395](https://github.com/Morrison-Lab/psw/issues/395)):
+
+- the koppas ϙ and Ϙ, which the shared macros use for ratios
+- the marks ✅, ❌, and ⚠, drawn as a green check mark, a red cross, and a warning triangle
+- the lines of a folder tree, such as ├── and │
+- the math characters β, λ, μ, ν, ≤, ≥, ≠, ≈, ∘, ℕ, and ℍ, typed as text or in code
+- the Command key's sign, ⌘
+- the narrow no-break space (U+202F)
+
+LaTeX otherwise leaves them out, so an odds ratio lost its symbol, and a table of ✅ and ❌ had empty cells.
 It needs LuaLaTeX (Quarto's default) or XeLaTeX, and does nothing under pdfLaTeX.
-The koppas come from New Computer Modern, whose TeX package Quarto installs when a page needs it.
+Some of them come from other fonts, whose TeX packages Quarto installs when a page needs them.
 Set `qwx-handout-symbols: strict` in a site's `_quarto.yml`
 to stop the build at any other character that the font lacks, instead of leaving it out.
 Set `qwx-handout-symbols: false` in a page's front matter to turn it off.
