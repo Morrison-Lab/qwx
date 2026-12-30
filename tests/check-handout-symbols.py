@@ -39,7 +39,7 @@ OPTIONS---
 # The character on the page, and the text that the PDF holds for it after NFKC.
 # ✅ and ❌ are drawn as a check mark and a cross, and ⚠ is an icon whose font gives it a name.
 PRINTED = {
-    **{symbol: symbol for symbol in "ϙϘβλμν≤≥≠≈∘⌘─│├└"},
+    **{symbol: symbol for symbol in "ϙϘβλμν≤≥≠≈∘⌘─│┌┐└┘├┤┬┴┼"},
     "ℕ": "N",
     "ℍ": "H",
     "✅": "✓",
@@ -86,7 +86,7 @@ STRICT = "qwx-handout-symbols: strict\n"
 # Latin Modern has no Japanese, and the filter does not supply any.
 OTHER_LOST = "Plain text \u65e5.\n"
 
-# Pandoc itself turns this space into LaTeX's `\\,` outside code blocks.
+# Pandoc itself turns this space into LaTeX's `\,` outside code blocks.
 NARROW_SPACE = "```\n5\u202fkm\n```\n"
 EMOJI_MARK = "Mark \u26a0\ufe0f.\n"
 
