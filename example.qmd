@@ -199,6 +199,10 @@ The right column comes second.
 
 ::::
 
+Long code in a list item wraps on a narrow screen:
+
+- [`(map (lambda (x) (* 2 x)) (list 1 2 3 4 5 6 7 8))`]{#code-in-list}
+
 A `<details>` block, such as folded code, folds with the callouts (`tests/check-collapse-all.js` asserts the button):
 
 ```{=html}

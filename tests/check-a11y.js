@@ -115,6 +115,10 @@ function fail(message) {
   if (slide[0] >= 100) fail("columns stack in a reveal.js slide: widths " + slide + "% of the row");
   await page.evaluate(() => document.body.classList.remove("reveal-viewport"));
   await page.setViewportSize({ width: 1280, height: 720 });
+  // Long code in a list item wraps, so it stays on a phone-sized screen.
+  await page.setViewportSize({ width: 320, height: 640 });
+  const right = await page.locator("#code-in-list code").evaluate((c) => c.getBoundingClientRect().right);
+  if (right > 320) fail("code in a list item runs past the edge of a 320px screen, to " + right + "px");
 
   await browser.close();
   console.log("a11y ok");
