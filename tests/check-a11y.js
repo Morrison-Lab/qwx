@@ -97,6 +97,19 @@ function fail(message) {
     .evaluate((a) => getComputedStyle(a).textDecorationLine);
   if (mark.includes("underline")) fail("a div-anchors mark is underlined");
 
+  // Side-by-side columns stack on a phone, each as wide as the row
+  // (Morrison-Lab/qwx#66), and stay side by side on a wider screen.
+  const widths = () => page.locator("div.columns").first().evaluate((row) => {
+    const box = row.getBoundingClientRect();
+    return [...row.children].map((c) => Math.round(c.getBoundingClientRect().width / box.width * 100));
+  });
+  const wide = await widths();
+  if (wide.length !== 2 || wide[0] >= 100) fail("columns are not side by side on a wide screen: " + wide);
+  await page.setViewportSize({ width: 412, height: 900 });
+  await page.waitForTimeout(300);
+  const narrow = await widths();
+  if (narrow.some((w) => w < 99)) fail("columns do not stack on a phone: widths " + narrow + "% of the row");
+
   await browser.close();
   console.log("a11y ok");
 })().catch((e) => fail(String(e)));

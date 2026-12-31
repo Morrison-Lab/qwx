@@ -185,6 +185,20 @@ The section mark that the div-anchors extension puts after a title or a caption 
 <style>.div-anchor { text-decoration: none; }</style>
 ```
 
+Side-by-side columns stack on a phone:
+
+:::: {.columns}
+
+::: {.column width="55%"}
+The left column comes first.
+:::
+
+::: {.column width="45%"}
+The right column comes second.
+:::
+
+::::
+
 A `<details>` block, such as folded code, folds with the callouts (`tests/check-collapse-all.js` asserts the button):
 
 ```{=html}
