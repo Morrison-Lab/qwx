@@ -97,6 +97,11 @@ function fail(message) {
     .evaluate((a) => getComputedStyle(a).textDecorationLine);
   if (mark.includes("underline")) fail("a div-anchors mark is underlined");
 
+  // Long code in a list item wraps, so it stays on a phone-sized screen.
+  await page.setViewportSize({ width: 320, height: 640 });
+  const right = await page.locator("#code-in-list code").evaluate((c) => c.getBoundingClientRect().right);
+  if (right > 320) fail("code in a list item runs past the edge of a 320px screen, to " + right + "px");
+
   await browser.close();
   console.log("a11y ok");
 })().catch((e) => fail(String(e)));
