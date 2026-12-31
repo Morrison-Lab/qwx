@@ -97,6 +97,24 @@ function fail(message) {
     .evaluate((a) => getComputedStyle(a).textDecorationLine);
   if (mark.includes("underline")) fail("a div-anchors mark is underlined");
 
+  // Side-by-side columns stack on a phone, each as wide as the row
+  // (Morrison-Lab/qwx#66), and stay side by side on a wider screen.
+  const widths = () => page.locator("div.columns").first().evaluate((row) => {
+    const box = row.getBoundingClientRect();
+    return [...row.children].map((c) => Math.round(c.getBoundingClientRect().width / box.width * 100));
+  });
+  const wide = await widths();
+  if (wide.length !== 2 || wide[0] >= 100) fail("columns are not side by side on a wide screen: " + wide);
+  await page.setViewportSize({ width: 412, height: 900 });
+  await page.waitForTimeout(300);
+  const narrow = await widths();
+  if (narrow.some((w) => w < 99)) fail("columns do not stack on a phone: widths " + narrow + "% of the row");
+  // A reveal.js slide keeps its columns side by side, since its size is fixed.
+  await page.evaluate(() => document.body.classList.add("reveal-viewport"));
+  const slide = await widths();
+  if (slide[0] >= 100) fail("columns stack in a reveal.js slide: widths " + slide + "% of the row");
+  await page.evaluate(() => document.body.classList.remove("reveal-viewport"));
+  await page.setViewportSize({ width: 1280, height: 720 });
   // Long code in a list item wraps, so it stays on a phone-sized screen.
   await page.setViewportSize({ width: 320, height: 640 });
   const right = await page.locator("#code-in-list code").evaluate((c) => c.getBoundingClientRect().right);
