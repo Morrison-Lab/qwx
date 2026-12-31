@@ -45,9 +45,11 @@ div.csl-entry a {
  * column too narrow, which cuts code off and shrinks a figure to a thumbnail.
  * Stack them, below Bootstrap's `sm` breakpoint. Quarto writes each column's
  * width inline, hence `!important`. ifp had this rule in its own styles.css
- * (Morrison-Lab/ifp#151); here it reaches every site (Morrison-Lab/qwx#66). */
+ * (Morrison-Lab/ifp#151); here it reaches every site (Morrison-Lab/qwx#66).
+ * A reveal.js slide keeps its columns: it has a fixed size that reveal scales
+ * to the window, so stacking would push it past the bottom. */
 @media (max-width: 575.98px) {
-  div.columns > div.column {
+  body:not(.reveal-viewport) div.columns > div.column {
     width: 100% !important;
   }
 }

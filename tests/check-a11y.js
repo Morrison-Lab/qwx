@@ -109,6 +109,12 @@ function fail(message) {
   await page.waitForTimeout(300);
   const narrow = await widths();
   if (narrow.some((w) => w < 99)) fail("columns do not stack on a phone: widths " + narrow + "% of the row");
+  // A reveal.js slide keeps its columns side by side, since its size is fixed.
+  await page.evaluate(() => document.body.classList.add("reveal-viewport"));
+  const slide = await widths();
+  if (slide[0] >= 100) fail("columns stack in a reveal.js slide: widths " + slide + "% of the row");
+  await page.evaluate(() => document.body.classList.remove("reveal-viewport"));
+  await page.setViewportSize({ width: 1280, height: 720 });
 
   await browser.close();
   console.log("a11y ok");
