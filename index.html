@@ -60,12 +60,12 @@ div.csl-indent {
 <script src="example_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="example_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="example_files/libs/bootstrap/bootstrap-6e197c7fde22c42c850424992d4ffec7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="example_files/libs/quarto-contrib/qwx-a11y-0.19.1/a11y.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-a11y-0.19.1/a11y.css" rel="stylesheet">
-<script src="example_files/libs/quarto-contrib/qwx-collapse-all-0.19.1/collapse-all.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-collapse-all-0.19.1/collapse-all.css" rel="stylesheet">
-<script src="example_files/libs/quarto-contrib/qwx-zoom-equations-0.19.1/zoom-equations.js"></script>
-<link href="example_files/libs/quarto-contrib/qwx-zoom-equations-0.19.1/zoom-equations.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.css" rel="stylesheet">
+<script src="example_files/libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.js"></script>
+<link href="example_files/libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -282,6 +282,14 @@ x
 <p>A link in running text, such as <a href="other.qmd">the other page</a>, is underlined.</p>
 <p>The section mark that the div-anchors extension puts after a title or a caption is not underlined. <span id="marked"></span><a class="div-anchor" href="#marked">§</a></p>
 <style>.div-anchor { text-decoration: none; }</style>
+<p>Side-by-side columns stack on a phone:</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>The left column comes first.</p>
+</div><div class="column" style="width:45%;">
+<p>The right column comes second.</p>
+</div>
+</div>
 <p>Long code in a list item wraps on a narrow screen:</p>
 <ul>
 <li><span id="code-in-list"><code>(map (lambda (x) (* 2 x)) (list 1 2 3 4 5 6 7 8))</code></span></li>
