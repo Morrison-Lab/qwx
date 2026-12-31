@@ -97,6 +97,14 @@ function fail(message) {
     .evaluate((a) => getComputedStyle(a).textDecorationLine);
   if (mark.includes("underline")) fail("a div-anchors mark is underlined");
 
+  // An unselected tab has the page's text colour, not the link blue, which is
+  // too faint on the parchment page (Morrison-Lab/qwx#69).
+  const tab = await page.locator(".panel-tabset .nav-link:not(.active)").first().evaluate((t) => ({
+    colour: getComputedStyle(t).color,
+    page: getComputedStyle(document.body).color,
+  }));
+  if (tab.colour !== tab.page) fail("an unselected tab is " + tab.colour + ", not the page's text colour " + tab.page);
+
   // Side-by-side columns stack on a phone, each as wide as the row
   // (Morrison-Lab/qwx#66), and stay side by side on a wider screen.
   const widths = () => page.locator("div.columns").first().evaluate((row) => {

@@ -80,7 +80,7 @@ They fix the WCAG 2.1 AA failures that axe-core found on the lab's notes sites
 ([csci201#203](https://github.com/Morrison-Lab/csci201/issues/203)):
 collapsible callout headers that a keyboard cannot open,
 links that only colour sets apart from running text,
-and page labels, breadcrumbs, the active contents entry and reference links below 4.5:1 contrast.
+and page labels, breadcrumbs, the active contents entry, unselected tabs, and reference links below 4.5:1 contrast.
 They also wrap long code in a list item or a caption,
 which [ran off the edge of a phone screen](https://github.com/Morrison-Lab/qwx/issues/64).
 Set `qwx-a11y: false` in a page's front matter to turn them off.

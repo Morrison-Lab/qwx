@@ -209,6 +209,18 @@ A `<details>` block, such as folded code, folds with the callouts (`tests/check-
 <details><summary>A details block</summary><p>Its hidden text.</p></details>
 ```
 
+The label of an unselected tab has the page's text color (`tests/check-a11y.js` asserts it):
+
+::: {.panel-tabset}
+#### First tab
+
+The first tab's text.
+
+#### Second tab
+
+The second tab's text.
+:::
+
 Cases for `watch-callouts.lua` (`tests/check.sh` asserts them):
 
 ::: {.videos}
