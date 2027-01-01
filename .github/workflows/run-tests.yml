@@ -42,6 +42,7 @@ jobs:
       - name: Install LaTeX packages
         run: |
           bin="$HOME/.TinyTeX/bin/x86_64-linux"
+          "$bin/tlmgr" update --self
           "$bin/tlmgr" install \
             bookmark caption fontawesome5 koma-script newcomputermodern \
             newunicodechar
@@ -52,15 +53,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends poppler-utils
 
-      # Outside the checkout, where Quarto would take the packages' pages for
-      # pages of the example site.
+      # The tests load Playwright from tests/node_modules, at the version in
+      # tests/package-lock.json.
       - name: Install Playwright
         run: |
-          npm install --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund \
-            playwright@1.66.1
-          npx --prefix "$RUNNER_TEMP/playwright" playwright install --with-deps \
-            chromium
-          echo "NODE_PATH=$RUNNER_TEMP/playwright/node_modules" >> "$GITHUB_ENV"
+          npm ci --prefix tests --no-audit --no-fund
+          npx --prefix tests playwright install --with-deps chromium
 
       - name: Run the tests
         run: bash tests/check.sh
