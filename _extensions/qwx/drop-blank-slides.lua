@@ -14,7 +14,8 @@
 --
 -- Blocks that print nothing are kept, since an empty anchor such as
 -- []{#sec-mvn} is a link target and the presenter reads the notes. They join
--- the next slide; before a heading, they move to just after it.
+-- the next slide; before a heading, they move to just after it, or after the
+-- `##` heading that directly follows a `#` heading.
 
 -- Raw TeX prints nothing in a revealjs deck. Raw HTML may print anything
 -- except comments and style sheets.
@@ -60,18 +61,27 @@ local function is_invisible(el)
   return true
 end
 
--- The lab's decks set `shift-heading-level-by: 1` and `slide-level: 2`, and
--- Quarto shifts headings only after this filter. So a `#` heading here becomes
--- a slide-level heading, and a `##` heading does not start a slide. A filter
--- cannot read the shift, so in a deck without it, blocks that print nothing
--- just before a `##` heading keep their blank slide.
-local function starts_slide(block)
-  return block.t == "Header" and block.level == 1
+-- The lab's decks set `slide-level: 2`, and some also set
+-- `shift-heading-level-by: 1`, which Quarto applies only after this filter and
+-- which a filter cannot read. So a `#` heading always starts a slide, and a
+-- `##` heading starts one only in a deck without the shift. Before a `##`
+-- heading the break therefore stays: with the shift it is what starts the
+-- slide, and without it Pandoc merges the break into the heading's own.
+local function may_start_slide(block)
+  return block.t == "Header" and block.level <= 2
+end
+
+local function is_slide_break(block)
+  return block.t == "HorizontalRule"
 end
 
 function Pandoc(doc)
   if not string.match(FORMAT, "revealjs") then
     return doc
+  end
+
+  local function prints_nothing(block)
+    return not is_slide_break(block)
   end
 
   local kept = pandoc.List()
@@ -81,8 +91,8 @@ function Pandoc(doc)
   -- The first slide needs no break, because the title slide comes before it.
   local slide_is_blank = true
 
-  for _, block in ipairs(doc.blocks) do
-    local is_break = block.t == "HorizontalRule"
+  for i, block in ipairs(doc.blocks) do
+    local is_break = is_slide_break(block)
     if is_break and not slide_is_blank then
       held:insert(block)
       slide_is_blank = true
@@ -91,20 +101,32 @@ function Pandoc(doc)
     elseif slide_is_blank and is_invisible(block) then
       held:insert(block)
     else
-      if slide_is_blank and starts_slide(block) then
+      if slide_is_blank and may_start_slide(block) then
+        if block.level == 2 then
+          kept:extend(held:filter(is_slide_break))
+        end
         kept:insert(block)
-        kept:extend(held:filter(function(b) return b.t ~= "HorizontalRule" end))
+        held = held:filter(prints_nothing)
+        -- In a deck without the shift, blocks between a `#` heading and a `##`
+        -- heading would get a slide of their own, so hold them for the `##`.
+        local next_block = doc.blocks[i + 1]
+        slide_is_blank = block.level == 1 and next_block ~= nil
+          and next_block.t == "Header" and next_block.level == 2
       else
         kept:extend(held)
         kept:insert(block)
+        held = pandoc.List()
+        slide_is_blank = false
       end
-      held = pandoc.List()
-      slide_is_blank = false
+      if not slide_is_blank then
+        kept:extend(held)
+        held = pandoc.List()
+      end
     end
   end
 
   -- Nothing visible follows the last break, so drop it and keep any anchors.
-  kept:extend(held:filter(function(b) return b.t ~= "HorizontalRule" end))
+  kept:extend(held:filter(prints_nothing))
 
   return pandoc.Pandoc(kept, doc.meta)
 end
