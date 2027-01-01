@@ -191,7 +191,7 @@ filters:
     path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
 ```
 
-It is written for decks that set `shift-heading-level-by: 1` and `slide-level: 2`, as the qwt template does.
+It is written for decks that set `slide-level: 2`, with or without `shift-heading-level-by: 1`.
 
 `watch-callouts.lua` makes each Watch (`.videos`) and Read (`.reading`) callout foldable and gives it an anchor id ([qwx#12](https://github.com/Morrison-Lab/qwx/issues/12)).
 It must run before coatless-quarto/custom-callout, which turns the div into a callout and drops its id, so a site lists it by path just before that extension's filters:

@@ -75,4 +75,22 @@ After an empty box with a class.
 
 ---
 
+[]{#anchor-before-second-level}
+
+## A second-level heading after an anchor
+
+Text.
+
+---
+
+[]{#anchor-before-two-headings}
+
+# A heading with another right below
+
+## The heading below
+
+Text.
+
+---
+
 []{#anchor-at-end}
