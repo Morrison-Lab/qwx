@@ -1,0 +1,66 @@
+# Runs tests/check.sh, which renders the example site, the slide decks, and
+# small handouts, and asserts what each filter did to them.
+#
+# The handout tests need a current TeX Live. Ubuntu's own package is years
+# behind, and there the check mark and cross of `handout-symbols.lua` are
+# missing from the PDF (Morrison-Lab/qwx#71), so this job installs TinyTeX.
+name: Run tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: run-tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Quarto and TinyTeX
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+
+      # Quarto installs a missing LaTeX package while it renders, but
+      # `check-handout-symbols.py` renders several pages at once, and their
+      # installs could run into each other. So the packages its pages load come
+      # first.
+      - name: Install LaTeX packages
+        run: |
+          bin="$HOME/.TinyTeX/bin/x86_64-linux"
+          "$bin/tlmgr" install \
+            bookmark caption fontawesome5 koma-script newcomputermodern \
+            newunicodechar
+          echo "$bin" >> "$GITHUB_PATH"
+
+      - name: Install pdftotext
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+
+      # Outside the checkout, where Quarto would take the packages' pages for
+      # pages of the example site.
+      - name: Install Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/playwright" --no-audit --no-fund \
+            playwright@1.66.1
+          npx --prefix "$RUNNER_TEMP/playwright" playwright install --with-deps \
+            chromium
+          echo "NODE_PATH=$RUNNER_TEMP/playwright/node_modules" >> "$GITHUB_ENV"
+
+      - name: Run the tests
+        run: bash tests/check.sh
