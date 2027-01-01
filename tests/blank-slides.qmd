@@ -6,6 +6,12 @@ format:
     shift-heading-level-by: 1
 ---
 
+```{=html}
+<style>
+.styled { color: inherit; }
+</style>
+```
+
 ---
 
 # Two breaks in a row
@@ -39,6 +45,16 @@ Speaker notes alone.
 ---
 
 After notes, a macro, and a comment.
+
+---
+
+```{=html}
+<style>.alone { color: inherit; }</style>
+```
+
+---
+
+After a style sheet.
 
 ---
 

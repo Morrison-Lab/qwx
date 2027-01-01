@@ -181,7 +181,7 @@ format:
 
 `drop-blank-slides.lua` drops the slide breaks that would make a blank slide in a reveal.js deck
 ([qwx#48](https://github.com/Morrison-Lab/qwx/issues/48)):
-two breaks in a row, or a slide that holds only blocks that print nothing, such as macros, an empty anchor, or speaker notes.
+two breaks in a row, or a slide that holds only blocks that print nothing, such as macros, a style sheet, an empty anchor, or speaker notes.
 It keeps those blocks and moves them to the next slide, so a link to an anchor still works.
 It must run after every slide break is resolved, so a site lists it by path, last:
 
