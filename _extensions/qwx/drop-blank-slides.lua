@@ -4,9 +4,9 @@
 --   * two breaks in a row, such as the one that
 --     revealjs-level1-slide-breaks.lua adds after a heading, followed by a
 --     {{< slidebreak >}};
---   * blocks that print nothing (macros, comments, empty anchors, speaker
---     notes) alone on a slide: between two breaks, or before a heading that
---     starts a slide.
+--   * blocks that print nothing (macros, comments, style sheets, empty
+--     anchors, speaker notes) alone on a slide: between two breaks, or before
+--     a heading that starts a slide.
 --
 -- Run this filter `at: post-quarto`, last: before that, a {{< slidebreak >}}
 -- is still an unresolved shortcode, not a HorizontalRule. An object-form entry
@@ -17,13 +17,14 @@
 -- the next slide; before a heading, they move to just after it.
 
 -- Raw TeX prints nothing in a revealjs deck. Raw HTML may print anything
--- except comments.
+-- except comments and style sheets.
 local function raw_is_invisible(el)
   if el.format:match("tex") then
     return true
   end
-  local without_comments = el.text:gsub("<!%-%-.-%-%->", "")
-  return el.format:match("html") ~= nil and not without_comments:find("%S")
+  local rest = el.text:lower():gsub("<!%-%-.-%-%->", "")
+  rest = rest:gsub("<style[^>]*>.-</style>", "")
+  return el.format:match("html") ~= nil and not rest:find("%S")
 end
 
 -- Speaker notes show only in the presenter's view. Quarto adds the other two

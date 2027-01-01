@@ -16,9 +16,10 @@ FILTER = HERE.parent / "_extensions" / "qwx" / "drop-blank-slides.lua"
 FILTER_ENTRY = f"filters:\n  - at: post-quarto\n    path: {FILTER.name}\n"
 
 SLIDE = re.compile(r"<section\b(?P<attrs>[^>]*)>(?P<body>.*?)</section>", re.DOTALL)
-# What a blank slide may hold: comments, speaker notes, and wrappers with no class.
+# What a blank slide may hold: comments, style sheets, speaker notes, and wrappers with no class.
 PRINTS_NOTHING = re.compile(
     r"<!--.*?-->"
+    r"|<style\b.*?</style>"
     r'|<aside class="[^"]*\bnotes\b[^"]*".*?</aside>'
     r'|</?(?:p|span|div)(?: id="[^"]*")?>'
     r"|\s+",
@@ -64,6 +65,7 @@ expected = [
     "After two breaks.",
     "After an anchor.",
     "After notes, a macro, and a comment.",
+    "After a style sheet.",
     "A heading after an anchor</h2>",
     'class="styled"',
     "After an empty box with a class.",
@@ -74,6 +76,8 @@ for number, (slide, text) in enumerate(zip(kept, expected), 1):
 
 check('id="anchor-alone"' in kept[2], "an anchor alone on a slide did not move to the next one")
 check("Speaker notes alone." in kept[3], "speaker notes alone on a slide did not move to the next one")
-check('id="anchor-before-heading"' in kept[4], "an anchor before a heading did not move to its slide")
+check(".styled {" in kept[0], "a style sheet before the first heading was lost")
+check(".alone {" in kept[4], "a style sheet alone on a slide did not move to the next one")
+check('id="anchor-before-heading"' in kept[5], "an anchor before a heading did not move to its slide")
 check('id="anchor-at-end"' in kept[-1], "an anchor at the end was lost")
 print("ok")
