@@ -43,11 +43,12 @@ and an edit made only in a site's copy is lost at the next one.
 - Bump `version` in `_extension.yml` in any PR that changes what a site installs.
 - `tests/check.sh` renders the example site and asserts what `cross-page-refs.lua`, `math-xrefs.lua`, and `watch-callouts.lua` did.
   Add an assertion for each rule you change, and run it before pushing.
-  It also runs `tests/check-code-figures.py`, which holds the cases for `breakable-code-figures.lua`,
+  `.github/workflows/run-tests.yml` runs it on every pull request.
+  `tests/check.sh` also runs `tests/check-code-figures.py`, which holds the cases for `breakable-code-figures.lua`,
   `tests/check-fit-equations.py` (LaTeX and `pdftotext`), which holds those for `fit-equations.lua`,
   `tests/check-handout-numbers.py` (the same two), which holds those for `handout-numbers.lua`,
   `tests/check-handout-symbols.py` (the same two), which holds those for `handout-symbols.lua`,
   `tests/check-handout-links.py`, which holds those for the links in a handout,
   `tests/check-blank-slides.py`, which holds those for `drop-blank-slides.lua`,
-  and `tests/check-a11y.js` (Node and Playwright) on the accessibility cases;
+  and `tests/check-a11y.js` (Node and Playwright, which `npm ci --prefix tests` installs) on the accessibility cases;
   add a case there for each accessibility fix, and check the fix with axe-core on a live site in all four themes.

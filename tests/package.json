@@ -1,0 +1,8 @@
+{
+  "name": "qwx-tests",
+  "private": true,
+  "description": "What the browser tests in this folder need.",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

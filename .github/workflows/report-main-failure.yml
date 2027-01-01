@@ -16,6 +16,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Check repository hygiene
       - Copilot Setup Steps
       - Quarto Publish
+      - Run tests
     types: [completed]
     branches: [main]
 
