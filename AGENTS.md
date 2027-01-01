@@ -43,6 +43,7 @@ and an edit made only in a site's copy is lost at the next one.
 - Bump `version` in `_extension.yml` in any PR that changes what a site installs.
 - `tests/check.sh` renders the example site and asserts what `cross-page-refs.lua`, `math-xrefs.lua`, and `watch-callouts.lua` did.
   Add an assertion for each rule you change, and run it before pushing.
+  `.github/workflows/run-tests.yml` runs it on every pull request.
   It also runs `tests/check-code-figures.py`, which holds the cases for `breakable-code-figures.lua`,
   `tests/check-fit-equations.py` (LaTeX and `pdftotext`), which holds those for `fit-equations.lua`,
   `tests/check-handout-numbers.py` (the same two), which holds those for `handout-numbers.lua`,
